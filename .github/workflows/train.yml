@@ -1,0 +1,88 @@
+# Harrington Weather - one-time freeze of a race model (run by hand from the Actions tab).
+# Downloads the public inputs the race used for its learn (2015-2016), settings (2017-2018) and final-test (2025) years,
+# trains exactly as raced, saves models/<category>.joblib, and checks that the live forecast code reproduces the race's
+# own 2025 forecasts. Patent Pending.
+name: train
+on:
+  workflow_dispatch:
+    inputs:
+      category:
+        description: 'fog, rain or snow'
+        required: true
+        default: 'fog'
+permissions:
+  contents: write
+jobs:
+  hrrr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        year: [2015, 2016, 2017, 2018, 2025]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r pipeline/requirements.txt
+      - name: HRRR inputs for ${{ matrix.year }}
+        run: |
+          mkdir -p work && cp race/${{ inputs.category }}/stations.csv work/ && cd work
+          python ../pipeline/run_race_tool.py hrrr ${{ inputs.category }} ${{ matrix.year }} ${{ matrix.year }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hrrr-${{ matrix.year }}
+          path: work/hrrr_${{ inputs.category }}/
+          retention-days: 7
+  stations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r pipeline/requirements.txt
+      - name: Station reports (ASOS) and NOAA MOS
+        run: |
+          mkdir -p work && cp race/${{ inputs.category }}/stations.csv work/ && cd work
+          Y0=2005 Y1=2018 python ../pipeline/run_race_tool.py fetch ${{ inputs.category }} asos
+          Y0=2025 Y1=2025 python ../pipeline/run_race_tool.py fetch ${{ inputs.category }} asos
+          MOSY=2017,2018,2025 python ../pipeline/run_race_tool.py fetch ${{ inputs.category }} mos
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stations
+          path: |
+            work/asos/
+            work/mos/
+          retention-days: 7
+  freeze:
+    needs: [hrrr, stations]
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r pipeline/requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'hrrr-*', path: work/hrrr_${{ inputs.category }}, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: stations, path: work }
+      - name: Train as raced and freeze
+        run: |
+          cp race/${{ inputs.category }}/stations.csv work/ && cd work
+          python ../pipeline/freeze.py ${{ inputs.category }} ../models/${{ inputs.category }}.joblib | tee ../models/${{ inputs.category }}_freeze_log.txt
+      - name: Check live code against the race's 2025 forecasts
+        run: |
+          cd work
+          for d in $(python -c "import joblib,numpy as np;c=joblib.load('../models/${{ inputs.category }}.joblib')['check'];u=np.unique(c['day']);print(' '.join(u[::max(len(u)//3,1)][:3]))"); do
+            python ../pipeline/live.py ${{ inputs.category }} $d ../models/${{ inputs.category }}.joblib /tmp/chk.csv check | tee -a ../models/${{ inputs.category }}_freeze_log.txt
+          done
+      - name: Save the frozen model
+        run: |
+          git config user.name "harrington-weather-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add models/
+          git commit -m "Frozen ${{ inputs.category }} model"
+          git pull --rebase
+          git push

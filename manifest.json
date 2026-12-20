@@ -1,0 +1,2 @@
+{ "name": "Harrington Weather", "short_name": "H Weather", "start_url": "./", "display": "standalone",
+  "background_color": "#0f2a44", "theme_color": "#0f2a44", "description": "Free weather map: radar, clouds, NOAA alerts and Harrington forecasts. Patent Pending." }

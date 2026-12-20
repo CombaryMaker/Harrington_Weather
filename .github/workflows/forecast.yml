@@ -1,0 +1,38 @@
+# Harrington Weather - tonight's Harrington forecasts for the app, from the frozen race models.
+# Runs after NOAA's HRRR 18 UTC run is out (about 19:30 UTC), the same input the races used. Patent Pending.
+name: forecast
+on:
+  schedule:
+    - cron: '50 19 * * *'
+    - cron: '50 20 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: forecast, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r pipeline/requirements.txt
+      - name: Forecast each frozen category
+        run: |
+          DAY=$(date -u +%Y-%m-%d); MON=$(date -u +%-m); mkdir -p out
+          for cat in fog rain snow; do
+            [ -f models/$cat.joblib ] || { echo "$cat: no frozen model yet"; continue; }
+            if [ $cat = snow ] && [ $MON -ge 5 ] && [ $MON -le 9 ]; then echo "snow: warm season, not forecast"; continue; fi
+            rm -rf w && mkdir w && cp race/$cat/stations.csv w/ && cd w
+            DAYS=$DAY python ../pipeline/run_race_tool.py hrrr $cat 2000 2000 && python ../pipeline/live.py $cat $DAY ../models/$cat.joblib ../out/$cat.csv || echo "$cat failed"
+            cd ..
+          done
+          python pipeline/build_hexes.py out data "$(date -u +%Y-%m-%dT%H:%MZ)"
+      - name: Publish
+        run: |
+          git config user.name "harrington-weather-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/
+          git commit -m "Forecast $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          git pull --rebase && git push

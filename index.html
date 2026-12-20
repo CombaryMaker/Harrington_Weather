@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harrington Weather</title>
+<meta name="theme-color" content="#0f2a44">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+  :root { --bar:#0f2a44; --ink:#1b1f24; --muted:#5b6470; --line:#dfe3e8; --bg:#ffffff; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); }
+  #map { position:absolute; inset:0; }
+  #bar { position:absolute; top:0; left:0; right:0; height:48px; background:var(--bar); color:#fff; display:flex; align-items:center;
+         padding:0 12px; gap:10px; z-index:5; padding-top:env(safe-area-inset-top); }
+  #bar h1 { font-size:17px; margin:0; font-weight:650; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #bar small { opacity:.75; font-weight:400; font-size:11px; margin-left:6px; }
+  #bar button { background:rgba(255,255,255,.14); color:#fff; border:0; border-radius:8px; padding:8px 12px; font-size:14px; cursor:pointer; }
+  #map { top:48px; }
+  #panel { position:absolute; top:56px; left:8px; width:330px; max-width:calc(100% - 16px); max-height:calc(100% - 72px); overflow:auto;
+           background:var(--bg); border-radius:12px; box-shadow:0 4px 18px rgba(0,0,0,.22); z-index:4; padding:10px 12px 12px; }
+  #panel.hide { display:none; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:10px 0 6px; }
+  .row { display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid var(--line); }
+  .row:last-child { border-bottom:0; }
+  .row label.name { flex:1; display:flex; align-items:center; gap:8px; font-size:14px; cursor:pointer; }
+  .ramp { width:46px; height:12px; border-radius:3px; border:1px solid rgba(0,0,0,.15); flex:none; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:7px; overflow:hidden; flex:none; }
+  .seg button { border:0; background:#fff; padding:4px 7px; font-size:11.5px; cursor:pointer; color:var(--ink); }
+  .seg button.on { background:var(--bar); color:#fff; }
+  .seg button:disabled { color:#b5bcc5; cursor:not-allowed; }
+  .note { font-size:11.5px; color:var(--muted); line-height:1.35; margin:6px 0 0; }
+  #status { position:absolute; bottom:22px; left:8px; z-index:4; background:rgba(255,255,255,.92); border-radius:8px; padding:5px 9px;
+            font-size:11.5px; color:var(--muted); box-shadow:0 1px 6px rgba(0,0,0,.15); max-width:calc(100% - 120px); }
+  .maplibregl-popup-content { font-size:13px; line-height:1.4; padding:10px 12px; max-width:270px; }
+  .pop-t { font-weight:650; margin-bottom:2px; }
+  .pop-s { color:var(--muted); font-size:11.5px; }
+  #about { position:absolute; inset:48px 0 0 0; background:rgba(0,0,0,.35); z-index:6; display:none; align-items:center; justify-content:center; padding:16px; }
+  #about .box { background:#fff; border-radius:12px; max-width:440px; padding:16px 18px; font-size:14px; line-height:1.45; max-height:100%; overflow:auto; }
+  #about h3 { margin:0 0 8px; font-size:17px; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <h1>Harrington Weather<small>Patent Pending</small></h1>
+  <button id="btnLayers" aria-label="Layers">Layers</button>
+  <button id="btnAbout" aria-label="About">About</button>
+</div>
+<div id="map"></div>
+
+<div id="panel">
+  <h2>Map layers</h2>
+  <div class="row"><label class="name"><input type="checkbox" id="lyrRadar" checked> Radar <span class="pop-s">(updates every 5 min)</span></label></div>
+  <div class="row"><label class="name"><input type="checkbox" id="lyrClouds"> Cloud cover <span class="pop-s">(satellite)</span></label></div>
+  <h2>Weather to show</h2>
+  <div id="cats"></div>
+  <p class="note">Harrington forecasts are shown where they beat NOAA's own guidance in blind tests: fog, snow, heavy rain, severe wind and hail. Everything else uses NOAA.</p>
+</div>
+
+<div id="status">Loading…</div>
+
+<div id="about"><div class="box">
+  <h3>About Harrington Weather</h3>
+  <p>Free weather map built on Harrington's Sets and Complexity, a patent-pending family of methods by Michael Hugh Harrington.</p>
+  <p>In blind tests on 2019–2024, with a final test on 2025, the Harrington forecasts were more accurate than NOAA's guidance on dense fog, snow, heavy rain, severe thunderstorm wind and hail an inch and larger. Tornadoes and hurricanes use NOAA's forecasts. Heat, cold and fire weather use NOAA's alerts.</p>
+  <p>Radar, satellite, alerts and outlooks come from NOAA (National Weather Service, Storm Prediction Center, National Hurricane Center). This app is not made or endorsed by NOAA. For warnings that affect your safety, always follow your local National Weather Service office.</p>
+  <p>Map data © OpenStreetMap contributors, OpenFreeMap, OpenMapTiles.</p>
+  <p class="pop-s">Patent Pending.</p>
+  <button id="btnAboutClose">Close</button>
+</div></div>
+
+<script>
+// ---------- categories ----------
+// Each category has its own colour family; tones go light -> dark with severity 1..4.
+const CATS = [
+  { id:'fog',       name:'Fog',                 ramp:['#e9e9e9','#b8b8b8','#7d7d7d','#3f3f3f'], ours:true },
+  { id:'snow',      name:'Snow & ice',          ramp:['#eef5ff','#9cc4f2','#3d7fd6','#0b2a6b'], ours:true },
+  { id:'rain',      name:'Heavy rain & flood',  ramp:['#d8f3cf','#86d26f','#2f9a2f','#0c4d12'], ours:true },
+  { id:'wind',      name:'Severe wind',         ramp:['#ffe6c4','#ffb15c','#ef7c00','#8f3c00'], ours:true },
+  { id:'hail',      name:'Hail',                ramp:['#cdf2ee','#6fd3c8','#119c8f','#00544c'], ours:true },
+  { id:'tornado',   name:'Tornado',             ramp:['#fbd3f0','#f07ad0','#c4119a','#6b0052'], ours:false },
+  { id:'hurricane', name:'Hurricane & tropical',ramp:['#e6dcf7','#b393e6','#7442c8','#3a1287'], ours:false },
+  { id:'heat',      name:'Heat',                ramp:['#ffdcd6','#ff8f7f','#e02a1b','#8a0a05'], ours:false },
+  { id:'cold',      name:'Cold & freeze',       ramp:['#dff8ff','#8fdcf2','#21a9cf','#00607e'], ours:false },
+  { id:'fire',      name:'Fire weather',        ramp:['#f6e2cf','#dba57a','#a85b25','#5c2a08'], ours:false },
+];
+const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
+const DEFAULT_ON = new Set(['fog','snow','rain','wind','hail','tornado','hurricane','heat']);
+let state = loadState();
+function loadState() {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem('hw_state') || 'null'); } catch (e) {}
+  const base = { radar:true, clouds:false, cats:{} };
+  for (const c of CATS) base.cats[c.id] = { on: DEFAULT_ON.has(c.id), src: c.ours ? 'ours' : 'noaa' };
+  if (s && s.cats) {
+    base.radar = !!s.radar; base.clouds = !!s.clouds;
+    for (const c of CATS) if (s.cats[c.id]) {
+      base.cats[c.id].on = !!s.cats[c.id].on;
+      base.cats[c.id].src = (c.ours && s.cats[c.id].src !== 'noaa') ? 'ours' : 'noaa';
+    }
+  }
+  return base;
+}
+function saveState() { try { localStorage.setItem('hw_state', JSON.stringify(state)); } catch (e) {} }
+
+// ---------- NOAA product -> category & severity ----------
+function classifyAlert(t) {
+  if (!t) return null;
+  if (/marine|small craft|gale|hazardous seas|freezing spray|brisk wind|rip current|beach|high surf|lakeshore|coastal flood|air quality|avalanche|special weather|hydrologic outlook|ashfall|tsunami/i.test(t)) return null;
+  if (/hurricane force wind|^storm warning|^storm watch/i.test(t)) return null; // marine products
+  let cats = [];
+  if (/tornado/i.test(t)) cats.push('tornado');
+  else if (/hurricane|tropical storm|storm surge|typhoon/i.test(t)) cats.push('hurricane');
+  else if (/severe thunderstorm/i.test(t)) cats.push('wind', 'hail');
+  else if (/winter|blizzard|ice storm|snow|lake effect|freezing rain|sleet/i.test(t)) cats.push('snow');
+  else if (/fog/i.test(t)) cats.push('fog');
+  else if (/flood/i.test(t)) cats.push('rain');
+  else if (/heat/i.test(t)) cats.push('heat');
+  else if (/freeze|frost|cold|wind chill/i.test(t)) cats.push('cold');
+  else if (/red flag|fire/i.test(t)) cats.push('fire');
+  else if (/wind|dust/i.test(t)) cats.push('wind');
+  if (!cats.length) return null;
+  let sev = /emergency|extreme|blizzard/i.test(t) ? 4 : /warning/i.test(t) ? 3 : /watch|advisory/i.test(t) ? 2 : 1;
+  return { cats, sev };
+}
+function spcSev(cat, dn) {
+  const steps = cat === 'tornado' ? [2, 5, 10, 30] : [5, 15, 30, 45];
+  let s = 0; for (let i = 0; i < 4; i++) if (dn >= steps[i]) s = i + 1; return s;
+}
+function oursSev(p) { return p >= 0.75 ? 4 : p >= 0.5 ? 3 : p >= 0.25 ? 2 : p >= 0.10 ? 1 : 0; }
+
+// ---------- map ----------
+const map = new maplibregl.Map({
+  container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty',
+  center: [-96.5, 38.5], zoom: 3.6, minZoom: 2.5, maxZoom: 12, attributionControl: { compact: true }
+});
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+map.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: false }, trackUserLocation: false }), 'top-right');
+map.addControl(new maplibregl.ScaleControl({ unit: 'imperial' }), 'bottom-right');
+
+const WMS = (base, layer, t) => `${base}?service=WMS&version=1.3.0&request=GetMap&layers=${layer}&styles=&format=image/png&transparent=true&crs=EPSG:3857&width=512&height=512&bbox={bbox-epsg-3857}&_t=${t}`;
+const RADAR = t => WMS('https://opengeo.ncep.noaa.gov/geoserver/conus/conus_bref_qcd/ows', 'conus_bref_qcd', t);
+const CLOUDS = t => WMS('https://nowcoast.noaa.gov/geoserver/satellite/wms', 'goes_longwave_imagery', t);
+let firstSymbol;
+function stamp() { return Math.floor(Date.now() / 300000); } // changes every 5 minutes
+
+function setRaster(id, urlFn, opacity, visible) {
+  if (map.getLayer(id)) map.removeLayer(id);
+  if (map.getSource(id)) map.removeSource(id);
+  map.addSource(id, { type: 'raster', tiles: [urlFn(stamp())], tileSize: 512, attribution: 'NOAA' });
+  map.addLayer({ id, type: 'raster', source: id, paint: { 'raster-opacity': opacity, 'raster-fade-duration': 0 },
+                 layout: { visibility: visible ? 'visible' : 'none' } }, polyBelow());
+}
+function polyBelow() { return map.getLayer('wx-fill') ? 'wx-fill' : firstSymbol; }
+
+const EMPTY = { type: 'FeatureCollection', features: [] };
+let alertsFC = EMPTY, spcFC = { tornado: EMPTY, hail: EMPTY, wind: EMPTY }, nhcFC = EMPTY, oursFC = null, oursMeta = null;
+const loaded = { alerts: null, spc: null, nhc: null, ours: null, radar: null };
+
+function colorExpr() {
+  const e = ['match', ['get', 'key']];
+  for (const c of CATS) for (let s = 1; s <= 4; s++) e.push(`${c.id}${s}`, c.ramp[s - 1]);
+  e.push('#888'); return e;
+}
+function buildWx() {
+  // Combine all sources into one collection according to the user's choices.
+  const out = [];
+  const push = (f, cat, sev, src, title, sub) => {
+    if (!sev) return;
+    out.push({ type: 'Feature', geometry: f.geometry,
+      properties: { key: cat + sev, cat, sev, src, title, sub } });
+  };
+  for (const c of CATS) {
+    const st = state.cats[c.id]; if (!st.on) continue;
+    // If the Harrington forecast has not been published yet, fall back to NOAA so the map is never blank.
+    if (st.src === 'ours' && c.ours && oursHas(c.id)) {
+      if (oursFC) for (const f of oursFC.features) if (f.properties.cat === c.id) {
+        const p = f.properties.p;
+        push(f, c.id, oursSev(p), 'Harrington', `${c.name}: ${Math.round(p * 100)}% chance`, f.properties.window || '');
+      }
+      continue;
+    }
+    for (const f of alertsFC.features) {
+      const cl = classifyAlert(f.properties.prod_type); if (!cl || !cl.cats.includes(c.id)) continue;
+      push(f, c.id, cl.sev, 'NOAA NWS', f.properties.prod_type, f.properties.expiration ? 'Until ' + new Date(f.properties.expiration).toLocaleString() : '');
+    }
+    if (spcFC[c.id]) for (const f of spcFC[c.id].features) {
+      const dn = +f.properties.DN; if (!dn) continue;
+      push(f, c.id, spcSev(c.id, dn), 'NOAA Storm Prediction Center', `${c.name} outlook: ${dn}% chance within 25 miles`, 'Today (Day 1 outlook)');
+    }
+    if (c.id === 'hurricane') for (const f of nhcFC.features)
+      push(f, 'hurricane', 3, 'NOAA National Hurricane Center', `Forecast cone: ${f.properties.stormname || f.properties.STORMNAME || 'storm'}`, f.properties.advdate || f.properties.ADVDATE || '');
+  }
+  out.sort((a, b) => a.properties.sev - b.properties.sev);
+  return { type: 'FeatureCollection', features: out };
+}
+function oursHas(cat) { return !!(oursFC && oursMeta && Array.isArray(oursMeta.cats) && oursMeta.cats.includes(cat)); }
+function redraw() {
+  const src = map.getSource('wx'); if (src) src.setData(buildWx());
+  updateStatus();
+}
+
+map.on('load', () => {
+  firstSymbol = map.getStyle().layers.find(l => l.type === 'symbol')?.id;
+  map.addSource('wx', { type: 'geojson', data: EMPTY, attribution: 'NOAA, Harrington Weather' });
+  map.addLayer({ id: 'wx-fill', type: 'fill', source: 'wx', paint: { 'fill-color': colorExpr(), 'fill-opacity': 0.55 } }, firstSymbol);
+  map.addLayer({ id: 'wx-line', type: 'line', source: 'wx', paint: { 'line-color': colorExpr(), 'line-width': ['interpolate', ['linear'], ['get', 'sev'], 1, 0.6, 4, 2.2] } }, firstSymbol);
+  setRaster('clouds', CLOUDS, 0.55, state.clouds);
+  setRaster('radar', RADAR, 0.75, state.radar);
+  loaded.radar = new Date();
+  map.on('click', 'wx-fill', ev => {
+    const fs = map.queryRenderedFeatures(ev.point, { layers: ['wx-fill'] });
+    const seen = new Set(); let html = '';
+    for (const f of fs.reverse()) {
+      const k = f.properties.title + f.properties.src; if (seen.has(k)) continue; seen.add(k);
+      html += `<div style="margin-bottom:6px"><div class="pop-t" style="border-left:6px solid ${CAT[f.properties.cat].ramp[f.properties.sev - 1]};padding-left:6px">${esc(f.properties.title)}</div><div class="pop-s">${esc(f.properties.src)}${f.properties.sub ? ' · ' + esc(f.properties.sub) : ''}</div></div>`;
+      if (seen.size >= 5) break;
+    }
+    new maplibregl.Popup({ maxWidth: '280px' }).setLngLat(ev.lngLat).setHTML(html).addTo(map);
+  });
+  map.on('mouseenter', 'wx-fill', () => map.getCanvas().style.cursor = 'pointer');
+  map.on('mouseleave', 'wx-fill', () => map.getCanvas().style.cursor = '');
+  refreshAll();
+  setInterval(refreshFast, 300000);   // radar, clouds, alerts: every 5 minutes
+  setInterval(refreshSlow, 1800000);  // outlooks, hurricane cones, Harrington forecast: every 30 minutes
+});
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+async function getJSON(url) {
+  const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json();
+}
+async function loadAlerts() {
+  const u = 'https://mapservices.weather.noaa.gov/eventdriven/rest/services/WWA/watch_warn_adv/MapServer/1/query'
+          + '?where=1%3D1&outFields=prod_type,expiration&returnGeometry=true&maxAllowableOffset=0.03&geometryPrecision=3&f=geojson';
+  try { alertsFC = await getJSON(u); loaded.alerts = new Date(); } catch (e) { console.warn('alerts', e); }
+}
+async function loadSPC() {
+  for (const k of ['tornado', 'hail', 'wind']) {
+    const n = { tornado: 'torn', hail: 'hail', wind: 'wind' }[k];
+    try { spcFC[k] = await getJSON(`https://www.spc.noaa.gov/products/outlook/day1otlk_${n}.lyr.geojson`); loaded.spc = new Date(); }
+    catch (e) { console.warn('spc', k, e); }
+  }
+}
+async function loadNHC() {
+  const base = 'https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather/MapServer';
+  try {
+    const meta = await getJSON(base + '?f=json');
+    const ids = meta.layers.filter(l => /Forecast Cone$/i.test(l.name)).map(l => l.id);
+    const feats = [];
+    await Promise.all(ids.map(async id => {
+      try {
+        const fc = await getJSON(`${base}/${id}/query?where=1%3D1&outFields=*&returnGeometry=true&maxAllowableOffset=0.02&f=geojson`);
+        feats.push(...(fc.features || []));
+      } catch (e) {}
+    }));
+    nhcFC = { type: 'FeatureCollection', features: feats }; loaded.nhc = new Date();
+  } catch (e) { console.warn('nhc', e); }
+}
+async function loadOurs() {
+  try {
+    oursFC = await getJSON('data/harrington.geojson');
+    try { oursMeta = await getJSON('data/harrington_meta.json'); } catch (e) { oursMeta = null; }
+    loaded.ours = new Date();
+  } catch (e) { oursFC = null; }
+}
+async function refreshAll() { await Promise.all([loadAlerts(), loadSPC(), loadNHC(), loadOurs()]); redraw(); }
+async function refreshFast() {
+  setRaster('clouds', CLOUDS, 0.55, state.clouds); setRaster('radar', RADAR, 0.75, state.radar); loaded.radar = new Date();
+  await loadAlerts(); redraw();
+}
+async function refreshSlow() { await Promise.all([loadSPC(), loadNHC(), loadOurs()]); redraw(); }
+
+function updateStatus() {
+  const t = d => d ? d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '—';
+  let s = `Radar ${t(loaded.radar)} · Alerts ${t(loaded.alerts)}`;
+  const want = CATS.filter(c => c.ours && state.cats[c.id].on && state.cats[c.id].src === 'ours');
+  const have = want.filter(c => oursHas(c.id)), miss = want.filter(c => !oursHas(c.id));
+  if (have.length) s += ` · Harrington run ${new Date(oursMeta.run).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}`;
+  if (miss.length) s += ` · NOAA shown for ${miss.map(c => c.name.toLowerCase()).join(', ')} until the Harrington forecast is published`;
+  document.getElementById('status').textContent = s;
+}
+
+// ---------- panel ----------
+function buildPanel() {
+  const box = document.getElementById('cats'); box.innerHTML = '';
+  for (const c of CATS) {
+    const st = state.cats[c.id];
+    const row = document.createElement('div'); row.className = 'row';
+    const grad = `linear-gradient(90deg, ${c.ramp.join(',')})`;
+    row.innerHTML = `<label class="name"><input type="checkbox" ${st.on ? 'checked' : ''}><span class="ramp" style="background:${grad}"></span>${c.name}</label>
+      <span class="seg"><button data-s="ours" ${c.ours ? '' : 'disabled title="Not a Harrington win yet - NOAA used"'}>Harrington</button><button data-s="noaa">NOAA</button></span>`;
+    row.querySelector('input').onchange = e => { st.on = e.target.checked; saveState(); redraw(); };
+    row.querySelectorAll('.seg button').forEach(b => {
+      b.classList.toggle('on', b.dataset.s === st.src);
+      b.onclick = () => { if (b.disabled) return; st.src = b.dataset.s; saveState(); buildPanel(); redraw(); };
+    });
+    box.appendChild(row);
+  }
+}
+buildPanel();
+const rr = document.getElementById('lyrRadar'), cc = document.getElementById('lyrClouds');
+rr.checked = state.radar; cc.checked = state.clouds;
+rr.onchange = () => { state.radar = rr.checked; saveState(); if (map.getLayer('radar')) map.setLayoutProperty('radar', 'visibility', rr.checked ? 'visible' : 'none'); };
+cc.onchange = () => { state.clouds = cc.checked; saveState(); if (map.getLayer('clouds')) map.setLayoutProperty('clouds', 'visibility', cc.checked ? 'visible' : 'none'); };
+const panel = document.getElementById('panel');
+if (window.innerWidth < 600) panel.classList.add('hide');
+document.getElementById('btnLayers').onclick = () => panel.classList.toggle('hide');
+const about = document.getElementById('about');
+document.getElementById('btnAbout').onclick = () => about.style.display = 'flex';
+document.getElementById('btnAboutClose').onclick = () => about.style.display = 'none';
+about.onclick = e => { if (e.target === about) about.style.display = 'none'; };
+</script>
+</body>
+</html>
