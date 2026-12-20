@@ -14,14 +14,20 @@ on:
         required: true
         type: choice
         options: [fog, rain, snow]
+      reuse_run:
+        description: 'Optional: number of an earlier train run whose downloads should be reused'
+        required: false
+        default: ''
 permissions: {}
 concurrency:
   group: train-${{ inputs.category }}
   cancel-in-progress: false
 env:
   CAT: ${{ inputs.category }}
+  REUSE: ${{ inputs.reuse_run }}
 jobs:
   hrrr:
+    if: ${{ inputs.reuse_run == '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     permissions:
@@ -54,6 +60,7 @@ jobs:
     timeout-minutes: 350
     permissions:
       contents: read
+      actions: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -62,12 +69,38 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install --require-hashes -r pipeline/requirements.txt
-      - name: Station reports (ASOS) and NOAA MOS
+      - name: Reuse station downloads from an earlier run (if given)
+        if: ${{ inputs.reuse_run != '' }}
+        continue-on-error: true
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: stations
+          path: work
+          run-id: ${{ inputs.reuse_run }}
+          github-token: ${{ github.token }}
+      - name: Station reports (ASOS) and NOAA MOS, repeated until nothing is missing
         run: |
-          mkdir -p work && cp "race/$CAT/stations.csv" work/ && cd work
-          Y0=2005 Y1=2018 python ../pipeline/run_race_tool.py fetch "$CAT" asos
-          Y0=2025 Y1=2025 python ../pipeline/run_race_tool.py fetch "$CAT" asos
-          MOSY=2017,2018,2025 python ../pipeline/run_race_tool.py fetch "$CAT" mos
+          set -o pipefail
+          [[ "$REUSE" =~ ^[0-9]*$ ]] || { echo "reuse_run must be a run number"; exit 1; }
+          mkdir -p work/asos work/mos && cp "race/$CAT/stations.csv" work/ && cd work
+          echo "files already here: asos $(ls asos | wc -l), mos $(ls mos | wc -l)"
+          # a header-only MOS file may be a station without MOS or a failed download: ask for those once more
+          find mos -name '*.csv' -size -200c -delete
+          fetch_until_complete() {  # $1 = asos or mos; each pass downloads only the files still missing
+            for pass in $(seq 1 15); do
+              python ../pipeline/run_race_tool.py fetch "$CAT" "$1" | tee fetch.log
+              n=$(grep -c '^FAIL' fetch.log || true)
+              if [ "$n" = 0 ]; then return 0; fi
+              echo "pass $pass: $n files not downloaded yet; waiting 3 minutes, then retrying only those"
+              sleep 180
+            done
+            echo "station data still incomplete after 15 passes"; return 1
+          }
+          export Y0=2005 Y1=2018; fetch_until_complete asos
+          export Y0=2025 Y1=2025; fetch_until_complete asos
+          export MOSY=2017,2018,2025; fetch_until_complete mos
+          rm -f fetch.log
+          echo "complete: asos $(ls asos | wc -l) files, mos $(ls mos | wc -l) files, of which header-only $(find mos -name '*.csv' -size -200c | wc -l)"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: stations
@@ -77,10 +110,12 @@ jobs:
           retention-days: 7
   freeze:
     needs: [hrrr, stations]
+    if: ${{ !cancelled() && needs.stations.result == 'success' && (needs.hrrr.result == 'success' || needs.hrrr.result == 'skipped') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     permissions:
       contents: read
+      actions: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -94,6 +129,8 @@ jobs:
           pattern: 'hrrr-*'
           path: work/hrrr_${{ inputs.category }}
           merge-multiple: true
+          run-id: ${{ inputs.reuse_run || github.run_id }}
+          github-token: ${{ github.token }}
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: stations
@@ -102,6 +139,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p frozen && cp "race/$CAT/stations.csv" work/ && cd work
+          echo "inputs: HRRR day files $(ls "hrrr_$CAT" | wc -l), asos files $(ls asos | wc -l), mos files $(ls mos | wc -l)"
           python ../pipeline/freeze.py "$CAT" "../frozen/$CAT.joblib" | tee "../frozen/${CAT}_freeze_log.txt"
           cd ../frozen && sha256sum "$CAT.joblib" | cut -d' ' -f1 > "$CAT.joblib.sha256"
       - name: Check live code against the race's 2025 forecasts
@@ -119,6 +157,7 @@ jobs:
           if-no-files-found: error
   publish:
     needs: freeze
+    if: ${{ !cancelled() && needs.freeze.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

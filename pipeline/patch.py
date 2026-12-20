@@ -88,7 +88,10 @@ def fetch_text(cat):
     t = open(race_path(cat, 'fetch')).read()
     a = 'for y in range(2015, 2026)]'
     assert a in t
-    return t.replace(a, "for y in [int(v) for v in os.environ.get('MOSY', '2017,2018,2025').split(',')]]")
+    t = t.replace(a, "for y in [int(v) for v in os.environ.get('MOSY', '2017,2018,2025').split(',')]]")
+    # be gentle with the Iowa Environmental Mesonet's free service: two downloads at a time
+    assert 'ThreadPoolExecutor(3)' in t and 'ThreadPoolExecutor(4)' in t
+    return t.replace('ThreadPoolExecutor(3)', 'ThreadPoolExecutor(2)').replace('ThreadPoolExecutor(4)', 'ThreadPoolExecutor(2)')
 
 # ---------- live: the model section of the race script, run with the frozen models ----------
 REPLAY_HOOKS = r'''
