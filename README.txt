@@ -19,7 +19,7 @@ HOW THE HARRINGTON FORECAST IS MADE
 race/       The race scripts exactly as raced against NOAA (not edited).
 pipeline/   patch.py records the models when a race script trains, and replays them for new days; freeze.py trains once
             on the race's learn and settings years; live.py makes tonight's forecast; build_hexes.py turns it into hex cells;
-            validate_data.py checks the forecast file before it is published; requirements.lock pins every Python package.
+            validate_data.py checks the forecast file before it is published; requirements.txt pins every Python package (made from requirements.in, with hashes).
 app.js, app.css, index.html, vendor/   The app. vendor/ holds the MapLibre map library (BSD licence, see vendor/MAPLIBRE-LICENSE.txt).
 models/     The frozen models, their SHA-256 and their freeze logs. Each freeze also checks that the live code gives the same forecasts
             as the race model on 2025 days.
