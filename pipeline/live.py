@@ -13,11 +13,19 @@ from patch import live_fragments
 
 cat, day, model_path, out_csv = sys.argv[1], dtm.date.fromisoformat(sys.argv[2]), sys.argv[3], sys.argv[4]
 check = len(sys.argv) > 5 and sys.argv[5] == 'check'
+# Integrity: the model file must match the SHA-256 recorded beside it when it was frozen, or it is not loaded.
+import hashlib
+want = open(model_path + '.sha256').read().split()[0].lower()
+got = hashlib.sha256(open(model_path, 'rb').read()).hexdigest()
+if got != want: sys.exit(f'model file {model_path} does not match its recorded SHA-256; not loading it')
 M = joblib.load(model_path)
+if M.get('cat') != cat: sys.exit('model is for a different category')
 ST = pd.read_csv('stations.csv'); NS = len(ST)
 f = f'hrrr_{cat}/{day:%Y%m%d}.npy'
 if not os.path.exists(f): sys.exit(f'no HRRR inputs for {day}: {f}')
-H = np.load(f)[None].astype(np.float32)
+H = np.load(f, allow_pickle=False)[None].astype(np.float32)
+# Complete inputs only: if any HRRR field is missing for every station, no forecast is made (the app then shows NOAA).
+if not check and np.isnan(H[0]).all(0).any(): sys.exit(f'incomplete HRRR inputs for {day}; no forecast made')
 t0 = time.time()
 g = dict(np=np, pd=pd, dtm=dtm, LogisticRegression=LogisticRegression, HistGradientBoostingClassifier=HistGradientBoostingClassifier,
          roc_auc_score=roc_auc_score, ST=ST, NS=NS, H=H, days=[day], D=1, _M=M,

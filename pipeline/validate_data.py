@@ -1,0 +1,54 @@
+# Harrington Weather - checks a freshly computed forecast before it is published to the app.
+# Runs in the publish job, which holds the only write permission and runs no outside code (Python standard library only).
+# Anything unexpected stops the publish, and the app keeps showing NOAA instead.
+# Usage: python3 validate_data.py <incoming folder> <data folder>
+import json, os, re, shutil, sys
+
+CATS = {'fog', 'snow', 'rain', 'wind', 'hail'}
+MAX_BYTES = 8_000_000; MAX_CELLS = 60_000
+ISO = re.compile(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$'); DAY = re.compile(r'^\d{4}-\d{2}-\d{2}$')
+
+def fail(msg): sys.exit('REFUSED: ' + msg)
+
+def main(src, dst):
+    g, m = os.path.join(src, 'harrington.geojson'), os.path.join(src, 'harrington_meta.json')
+    for f in (g, m):
+        if not os.path.isfile(f) or os.path.islink(f): fail(f'missing file {f}')
+        if os.path.getsize(f) > MAX_BYTES: fail(f'{f} is too large')
+    fc = json.load(open(g)); meta = json.load(open(m))
+    if set(fc) != {'type', 'features'} or fc['type'] != 'FeatureCollection' or not isinstance(fc['features'], list): fail('not a feature collection')
+    if len(fc['features']) > MAX_CELLS: fail('too many cells')
+    seen = set()
+    for f in fc['features']:
+        if set(f) != {'type', 'geometry', 'properties'} or f['type'] != 'Feature': fail('unexpected feature')
+        p = f['properties']
+        if set(p) != {'cat', 'p'} or p['cat'] not in CATS: fail('unexpected properties')
+        if not isinstance(p['p'], (int, float)) or isinstance(p['p'], bool) or not (0.0 <= p['p'] <= 1.0): fail('chance outside 0-1')
+        geo = f['geometry']
+        if set(geo) != {'type', 'coordinates'} or geo['type'] != 'Polygon' or len(geo['coordinates']) != 1: fail('unexpected geometry')
+        ring = geo['coordinates'][0]
+        if not (6 <= len(ring) <= 12) or ring[0] != ring[-1]: fail('not a hex cell')  # cells on an icosahedron edge carry extra corners
+        for pt in ring:
+            if len(pt) != 2 or not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in pt): fail('bad coordinate')
+            if not (-180 <= pt[0] <= -50 and 15 <= pt[1] <= 60): fail('cell outside the forecast area')
+        seen.add(p['cat'])
+    if set(meta) != {'run', 'day', 'cells', 'cats'}: fail('unexpected meta fields')
+    if not (isinstance(meta['run'], str) and ISO.match(meta['run'])) or not (isinstance(meta['day'], str) and DAY.match(meta['day'])): fail('bad run time')
+    if meta['cells'] != len(fc['features']): fail('cell count does not match')
+    if not isinstance(meta['cats'], dict) or not set(meta['cats']) <= CATS or not seen <= set(meta['cats']): fail('unexpected categories')
+    for w in meta['cats'].values():
+        if set(w) != {'from', 'to'} or not all(isinstance(v, str) and ISO.match(v) for v in w.values()) or not w['from'] < w['to']: fail('bad forecast window')
+    # An empty forecast never replaces a forecast already published for the same day (for example when a repeat run
+    # could not reach NOAA's files).
+    old = os.path.join(dst, 'harrington_meta.json')
+    if not meta['cats'] and os.path.isfile(old):
+        try: prev = json.load(open(old))
+        except Exception: prev = {}
+        if isinstance(prev, dict) and prev.get('day') == meta['day'] and prev.get('cats'):
+            print('incoming forecast is empty; keeping the forecast already published for', meta['day']); return
+    os.makedirs(dst, exist_ok=True)
+    for f in (g, m): shutil.copyfile(f, os.path.join(dst, os.path.basename(f)))
+    print('forecast accepted:', len(fc['features']), 'cells,', sorted(meta['cats']))
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2])

@@ -1,0 +1,35 @@
+/* Harrington Weather - Patent Pending */
+:root { --bar:#0f2a44; --ink:#1b1f24; --muted:#5b6470; --line:#dfe3e8; --bg:#ffffff; }
+* { box-sizing:border-box; }
+html,body { margin:0; height:100%; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); }
+#bar { position:absolute; top:0; left:0; right:0; height:48px; background:var(--bar); color:#fff; display:flex; align-items:center;
+       padding:0 12px; gap:10px; z-index:5; }
+#bar h1 { font-size:17px; margin:0; font-weight:650; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#bar small { opacity:.75; font-weight:400; font-size:11px; margin-left:6px; }
+#bar button { background:rgba(255,255,255,.14); color:#fff; border:0; border-radius:8px; padding:8px 12px; font-size:14px; cursor:pointer; }
+#map { position:absolute; top:48px; left:0; right:0; bottom:0; }
+#panel { position:absolute; top:56px; left:8px; width:330px; max-width:calc(100% - 16px); max-height:calc(100% - 72px); overflow:auto;
+         background:var(--bg); border-radius:12px; box-shadow:0 4px 18px rgba(0,0,0,.22); z-index:4; padding:10px 12px 12px; }
+#panel.hide { display:none; }
+h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:10px 0 6px; }
+.row { display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid var(--line); }
+.row:last-child { border-bottom:0; }
+.row label.name { flex:1; display:flex; align-items:center; gap:8px; font-size:14px; cursor:pointer; }
+.ramp { width:46px; height:12px; border-radius:3px; border:1px solid rgba(0,0,0,.15); flex:none; }
+.seg { display:inline-flex; border:1px solid var(--line); border-radius:7px; overflow:hidden; flex:none; }
+.seg button { border:0; background:#fff; padding:4px 7px; font-size:11.5px; cursor:pointer; color:var(--ink); }
+.seg button.on { background:var(--bar); color:#fff; }
+.seg button:disabled { color:#b5bcc5; cursor:not-allowed; }
+.note { font-size:11.5px; color:var(--muted); line-height:1.35; margin:6px 0 0; }
+#status { position:absolute; bottom:34px; left:8px; z-index:4; background:rgba(255,255,255,.92); border-radius:8px; padding:5px 9px;
+          font-size:11.5px; color:var(--muted); box-shadow:0 1px 6px rgba(0,0,0,.15); max-width:calc(100% - 120px); }
+.maplibregl-popup-content { font-size:13px; line-height:1.4; padding:10px 12px; max-width:270px; }
+.pop-item { margin-bottom:6px; }
+.pop-item:last-child { margin-bottom:0; }
+.pop-t { font-weight:650; margin-bottom:2px; border-left:6px solid #888; padding-left:6px; }
+.pop-s { color:var(--muted); font-size:11.5px; }
+#about { position:absolute; top:48px; left:0; right:0; bottom:0; background:rgba(0,0,0,.35); z-index:6; display:flex; align-items:center;
+         justify-content:center; padding:16px; }
+#about[hidden] { display:none; }
+#about .box { background:#fff; border-radius:12px; max-width:440px; padding:16px 18px; font-size:14px; line-height:1.45; max-height:100%; overflow:auto; }
+#about h3 { margin:0 0 8px; font-size:17px; }

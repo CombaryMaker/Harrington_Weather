@@ -1,38 +1,70 @@
 # Harrington Weather - tonight's Harrington forecasts for the app, from the frozen race models.
 # Runs after NOAA's HRRR 18 UTC run is out (about 19:30 UTC), the same input the races used. Patent Pending.
+#
+# Security: the job that runs outside packages (compute) can only read the repository. The job that may write (publish)
+# runs no outside code: it checks the new forecast file with the Python standard library and commits it.
+# Actions are pinned to exact commits and Python packages to exact, hash-checked versions.
 name: forecast
 on:
   schedule:
     - cron: '50 19 * * *'
     - cron: '50 20 * * *'
   workflow_dispatch:
-permissions:
-  contents: write
-concurrency: { group: forecast, cancel-in-progress: false }
+permissions: {}
+concurrency:
+  group: forecast
+  cancel-in-progress: false
 jobs:
-  run:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
+  compute:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
-      - run: pip install -r pipeline/requirements.txt
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - run: pip install --require-hashes -r pipeline/requirements.lock
       - name: Forecast each frozen category
         run: |
-          DAY=$(date -u +%Y-%m-%d); MON=$(date -u +%-m); mkdir -p out
+          # the newest day whose HRRR 18 UTC run is complete
+          if [ "$(date -u +%H%M)" -ge 1940 ]; then DAY=$(date -u +%Y-%m-%d); else DAY=$(date -u -d yesterday +%Y-%m-%d); fi
+          MON=$(date -u -d "$DAY" +%-m); mkdir -p out
           for cat in fog rain snow; do
-            [ -f models/$cat.joblib ] || { echo "$cat: no frozen model yet"; continue; }
-            if [ $cat = snow ] && [ $MON -ge 5 ] && [ $MON -le 9 ]; then echo "snow: warm season, not forecast"; continue; fi
-            rm -rf w && mkdir w && cp race/$cat/stations.csv w/ && cd w
-            DAYS=$DAY python ../pipeline/run_race_tool.py hrrr $cat 2000 2000 && python ../pipeline/live.py $cat $DAY ../models/$cat.joblib ../out/$cat.csv || echo "$cat failed"
-            cd ..
+            [ -f "models/$cat.joblib" ] || { echo "$cat: no frozen model yet"; continue; }
+            if [ "$cat" = snow ] && [ "$MON" -ge 5 ] && [ "$MON" -le 9 ]; then echo "snow: warm season, not forecast"; continue; fi
+            rm -rf w && mkdir w && cp "race/$cat/stations.csv" w/
+            ( cd w && DAYS="$DAY" python ../pipeline/run_race_tool.py hrrr "$cat" 2000 2000 \
+                && python ../pipeline/live.py "$cat" "$DAY" "../models/$cat.joblib" "../out/$cat.csv" ) || echo "$cat: no forecast made"
           done
-          python pipeline/build_hexes.py out data "$(date -u +%Y-%m-%dT%H:%MZ)"
-      - name: Publish
+          python pipeline/build_hexes.py out incoming "$DAY" "$(date -u +%Y-%m-%dT%H:%MZ)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: forecast
+          path: incoming/
+          retention-days: 3
+          if-no-files-found: error
+  publish:
+    needs: compute
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: forecast
+          path: incoming
+      - name: Check the forecast file, then publish it
         run: |
+          python3 pipeline/validate_data.py incoming data
+          rm -rf incoming
           git config user.name "harrington-weather-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/
           git commit -m "Forecast $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
-          git pull --rebase && git push
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 7; done; exit 1

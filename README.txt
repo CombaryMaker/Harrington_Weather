@@ -18,8 +18,10 @@ This app is not made or endorsed by NOAA. For warnings that affect your safety, 
 HOW THE HARRINGTON FORECAST IS MADE
 race/       The race scripts exactly as raced against NOAA (not edited).
 pipeline/   patch.py records the models when a race script trains, and replays them for new days; freeze.py trains once
-            on the race's learn and settings years; live.py makes tonight's forecast; build_hexes.py turns it into hex cells.
-models/     The frozen models and their freeze logs. Each freeze also checks that the live code gives the same forecasts
+            on the race's learn and settings years; live.py makes tonight's forecast; build_hexes.py turns it into hex cells;
+            validate_data.py checks the forecast file before it is published; requirements.lock pins every Python package.
+app.js, app.css, index.html, vendor/   The app. vendor/ holds the MapLibre map library (BSD licence, see vendor/MAPLIBRE-LICENSE.txt).
+models/     The frozen models, their SHA-256 and their freeze logs. Each freeze also checks that the live code gives the same forecasts
             as the race model on 2025 days.
 .github/workflows/train.yml     one-time freeze per category (run by hand).
 .github/workflows/forecast.yml  daily forecast after NOAA's HRRR 18 UTC run (about 19:30 UTC).
@@ -28,6 +30,10 @@ DATA SOURCES (all public)
 NOAA HRRR (AWS open data), ASOS station reports and NOAA GFS MOS via the Iowa Environmental Mesonet, NOAA MRMS radar,
 NOAA GOES satellite (nowCOAST), NWS watches/warnings/advisories, SPC Day 1 outlooks, NHC forecast cones.
 Map data (c) OpenStreetMap contributors, OpenFreeMap, OpenMapTiles.
+
+SECURITY
+See SECURITY.md. In short: strict Content-Security-Policy and no third-party script hosts in the app; pinned and
+hash-checked dependencies, least-privilege jobs and checked outputs in the pipeline; no accounts, tracking or secrets.
 
 LICENSE
 Harrington Weather Prediction and Analysis Public Field-of-Use License, see LICENSE.txt.

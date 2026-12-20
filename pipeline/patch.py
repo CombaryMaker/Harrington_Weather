@@ -60,6 +60,10 @@ def train_text(cat, out_model):
     t = open(race_path(cat, 'rt')).read()
     # only the learn, settings and 2025 check years are downloaded, so the 2025 test stands in for the blind period
     t = insert_after(t, 'tr = (yr >= 2015)', 'te = fin.copy()  # Harrington Weather: blind years not downloaded for freezing')
+    # the score table is printed for the 2025 final-test year only (the blind years are not downloaded for freezing)
+    old = "(('BLIND 2019-2024', te), ('FINAL 2025', fin))"
+    assert old in t
+    t = t.replace(old, "(('FINAL 2025', fin),)")
     t = insert_before(t, 'P = {}', TRAIN_HOOKS)
     t = insert_before(t, 'p_mos = lfit(', LFIT_HOOK)
     t += f'''

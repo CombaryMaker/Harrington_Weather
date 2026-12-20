@@ -1,54 +1,74 @@
 # Harrington Weather - one-time freeze of a race model (run by hand from the Actions tab).
 # Downloads the public inputs the race used for its learn (2015-2016), settings (2017-2018) and final-test (2025) years,
-# trains exactly as raced, saves models/<category>.joblib, and checks that the live forecast code reproduces the race's
-# own 2025 forecasts. Patent Pending.
+# trains exactly as raced, saves models/<category>.joblib with its SHA-256, and checks that the live forecast code
+# reproduces the race's own 2025 forecasts. Patent Pending.
+#
+# Security: only the last job (publish) may write to the repository, and it runs no outside code.
+# Actions are pinned to exact commits and Python packages to exact, hash-checked versions.
 name: train
 on:
   workflow_dispatch:
     inputs:
       category:
-        description: 'fog, rain or snow'
+        description: 'Which race model to freeze'
         required: true
-        default: 'fog'
-permissions:
-  contents: write
+        type: choice
+        options: [fog, rain, snow]
+permissions: {}
+concurrency:
+  group: train-${{ inputs.category }}
+  cancel-in-progress: false
+env:
+  CAT: ${{ inputs.category }}
 jobs:
   hrrr:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 350
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
         year: [2015, 2016, 2017, 2018, 2025]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
-      - run: pip install -r pipeline/requirements.txt
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - run: pip install --require-hashes -r pipeline/requirements.lock
       - name: HRRR inputs for ${{ matrix.year }}
+        env:
+          YEAR: ${{ matrix.year }}
         run: |
-          mkdir -p work && cp race/${{ inputs.category }}/stations.csv work/ && cd work
-          python ../pipeline/run_race_tool.py hrrr ${{ inputs.category }} ${{ matrix.year }} ${{ matrix.year }}
-      - uses: actions/upload-artifact@v4
+          mkdir -p work && cp "race/$CAT/stations.csv" work/ && cd work
+          python ../pipeline/run_race_tool.py hrrr "$CAT" "$YEAR" "$YEAR"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: hrrr-${{ matrix.year }}
           path: work/hrrr_${{ inputs.category }}/
           retention-days: 7
   stations:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 350
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
-      - run: pip install -r pipeline/requirements.txt
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - run: pip install --require-hashes -r pipeline/requirements.lock
       - name: Station reports (ASOS) and NOAA MOS
         run: |
-          mkdir -p work && cp race/${{ inputs.category }}/stations.csv work/ && cd work
-          Y0=2005 Y1=2018 python ../pipeline/run_race_tool.py fetch ${{ inputs.category }} asos
-          Y0=2025 Y1=2025 python ../pipeline/run_race_tool.py fetch ${{ inputs.category }} asos
-          MOSY=2017,2018,2025 python ../pipeline/run_race_tool.py fetch ${{ inputs.category }} mos
-      - uses: actions/upload-artifact@v4
+          mkdir -p work && cp "race/$CAT/stations.csv" work/ && cd work
+          Y0=2005 Y1=2018 python ../pipeline/run_race_tool.py fetch "$CAT" asos
+          Y0=2025 Y1=2025 python ../pipeline/run_race_tool.py fetch "$CAT" asos
+          MOSY=2017,2018,2025 python ../pipeline/run_race_tool.py fetch "$CAT" mos
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: stations
           path: |
@@ -57,37 +77,67 @@ jobs:
           retention-days: 7
   freeze:
     needs: [hrrr, stations]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 350
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
-      - run: pip install -r pipeline/requirements.txt
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - run: pip install --require-hashes -r pipeline/requirements.lock
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           pattern: 'hrrr-*'
           path: work/hrrr_${{ inputs.category }}
           merge-multiple: true
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: stations
           path: work
       - name: Train as raced and freeze
         run: |
-          cp race/${{ inputs.category }}/stations.csv work/ && cd work
-          python ../pipeline/freeze.py ${{ inputs.category }} ../models/${{ inputs.category }}.joblib | tee ../models/${{ inputs.category }}_freeze_log.txt
+          set -o pipefail
+          mkdir -p frozen && cp "race/$CAT/stations.csv" work/ && cd work
+          python ../pipeline/freeze.py "$CAT" "../frozen/$CAT.joblib" | tee "../frozen/${CAT}_freeze_log.txt"
+          cd ../frozen && sha256sum "$CAT.joblib" | cut -d' ' -f1 > "$CAT.joblib.sha256"
       - name: Check live code against the race's 2025 forecasts
         run: |
+          set -o pipefail
           cd work
-          for d in $(python -c "import joblib,numpy as np;c=joblib.load('../models/${{ inputs.category }}.joblib')['check'];u=np.unique(c['day']);print(' '.join(u[::max(len(u)//3,1)][:3]))"); do
-            python ../pipeline/live.py ${{ inputs.category }} $d ../models/${{ inputs.category }}.joblib /tmp/chk.csv check | tee -a ../models/${{ inputs.category }}_freeze_log.txt
+          for d in $(python -c "import sys,joblib,numpy as np;c=joblib.load(sys.argv[1])['check'];u=np.unique(c['day']);print(' '.join(u[::max(len(u)//3,1)][:3]))" "../frozen/$CAT.joblib"); do
+            python ../pipeline/live.py "$CAT" "$d" "../frozen/$CAT.joblib" /tmp/chk.csv check | tee -a "../frozen/${CAT}_freeze_log.txt"
           done
-      - name: Save the frozen model
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: frozen-model
+          path: frozen/
+          retention-days: 7
+          if-no-files-found: error
+  publish:
+    needs: freeze
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: frozen-model
+          path: incoming
+      - name: Check the model's SHA-256, then save it
         run: |
+          cd incoming
+          [ "$(ls | sort | tr '\n' ' ')" = "$CAT.joblib $CAT.joblib.sha256 ${CAT}_freeze_log.txt " ] || { echo "unexpected files"; exit 1; }
+          [ "$(sha256sum "$CAT.joblib" | cut -d' ' -f1)" = "$(cut -d' ' -f1 "$CAT.joblib.sha256")" ] || { echo "SHA-256 mismatch"; exit 1; }
+          [ "$(stat -c %s "$CAT.joblib")" -lt 90000000 ] || { echo "model too large"; exit 1; }
+          cd .. && mkdir -p models && mv incoming/* models/ && rmdir incoming
           git config user.name "harrington-weather-bot"
           git config user.email "actions@users.noreply.github.com"
           git add models/
-          git commit -m "Frozen ${{ inputs.category }} model"
-          git pull --rebase
-          git push
+          git commit -m "Frozen $CAT model"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 7; done; exit 1
