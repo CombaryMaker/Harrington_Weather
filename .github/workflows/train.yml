@@ -65,9 +65,14 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install -r pipeline/requirements.txt
       - uses: actions/download-artifact@v4
-        with: { pattern: 'hrrr-*', path: work/hrrr_${{ inputs.category }}, merge-multiple: true }
+        with:
+          pattern: 'hrrr-*'
+          path: work/hrrr_${{ inputs.category }}
+          merge-multiple: true
       - uses: actions/download-artifact@v4
-        with: { name: stations, path: work }
+        with:
+          name: stations
+          path: work
       - name: Train as raced and freeze
         run: |
           cp race/${{ inputs.category }}/stations.csv work/ && cd work
