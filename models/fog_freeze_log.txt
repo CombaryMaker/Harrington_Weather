@@ -1,0 +1,38 @@
+station-nights with truth 659873 dense fog nights 23360 | climatology nights 2005-2014 1288565 75 s
+MOS station-nights 405240 | HRRR days 1732 of 4018 85 s
+rows 625593 learn 237301 choose 250549 blind 129614 final 129614 fog rate 0.0355 86 s
+size point: lines {'visibility': 0.871, 'moisture': 0.911, 'wind': 0.829, 'cloud': 0.874, 'boundary': 0.824, 'flow': 0.855} stack AUC 0.9159 132 s
+size 9 km: lines {'visibility': 0.874, 'moisture': 0.911, 'wind': 0.83, 'cloud': 0.883, 'boundary': 0.826, 'flow': 0.859} stack AUC 0.918 178 s
+size 33 km: lines {'visibility': 0.874, 'moisture': 0.908, 'wind': 0.835, 'cloud': 0.893, 'boundary': 0.824, 'flow': 0.867} stack AUC 0.9181 224 s
+size 93 km: lines {'visibility': 0.87, 'moisture': 0.902, 'wind': 0.84, 'cloud': 0.853, 'boundary': 0.823, 'flow': 0.853} stack AUC 0.9163 270 s
+
+=== DENSE FOG RACE ===
+                                                        method    AUC  Brier_skill_vs_climatology    CSI  hit_rate  false_alarm_ratio  hits  false_alarms  misses
+                     FINAL 2025: Climatology (station x month) 0.7763                      0.0000 0.1252    0.2498             0.7993  1134          4515    3406
+FINAL 2025: NOAA GFS MOS 18Z, raw (category 1 any time 06-12Z) 0.6280                     -0.3884 0.1818    0.2744             0.6500  1246          2314    3294
+                        FINAL 2025: NOAA GFS MOS 18Z, rescaled 0.7505                      0.0317 0.1870    0.3337             0.7015  1515          3561    3025
+       FINAL 2025: NOAA HRRR 18Z visibility, raw (below 805 m) 0.6801                     -0.8964 0.1915    0.3996             0.7312  1814          4934    2726
+                FINAL 2025: NOAA HRRR 18Z visibility, rescaled 0.8267                      0.0425 0.2038    0.3720             0.6894  1689          3748    2851
+                          FINAL 2025: Ours, station point only 0.9159                      0.1506 0.2549    0.4104             0.5979  1863          2770    2677
+                       FINAL 2025: Ours, multi-size Complexity 0.9219                      0.1642 0.2688    0.4593             0.6067  2085          3216    2455
+                                   FINAL 2025: NOAA MOS + ours 0.9234                      0.1673 0.2692    0.4068             0.5570  1847          2322    2693
+done 273 s
+frozen model saved /home/runner/work/Harrington_Weather/Harrington_Weather/frozen/fog.joblib oof models 28 sets 8 274 s
+size point done
+size 9 km done
+size 33 km done
+size 93 km done
+fog 2025-01-01 stations 384 max chance 0.98 0.1 s
+CHECK vs race forecast for 2025-01-01 stations 354 max difference 1.4901161193847656e-07
+size point done
+size 9 km done
+size 33 km done
+size 93 km done
+fog 2025-05-02 stations 384 max chance 0.964 0.1 s
+CHECK vs race forecast for 2025-05-02 stations 359 max difference 1.1920928955078125e-07
+size point done
+size 9 km done
+size 33 km done
+size 93 km done
+fog 2025-08-31 stations 384 max chance 0.569 0.1 s
+CHECK vs race forecast for 2025-08-31 stations 324 max difference 1.4901161193847656e-07
