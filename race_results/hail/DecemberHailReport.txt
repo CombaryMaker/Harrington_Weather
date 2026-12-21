@@ -1,0 +1,91 @@
+DECEMBER HAIL REPORT
+Forecasting severe hail against NOAA's Storm Prediction Center
+Michael Hugh Harrington, December 2026
+Patent Pending (the multi-size Complexity cascade and Sets methods used here)
+
+NEWEST RESULT: REAL-TIME, WITHOUT YESTERDAY'S REPORTS (15 Dec 2026, 21:30)
+To answer the audit's last data-timing concern, yesterday's hail reports were removed entirely. Inputs left: NOAA HRRR's 11 UTC run (archive upload times for 2021-2025 show its files posted 11:52-12:31 UTC, before SPC's 13 UTC outlook) and 2005-2014 climatology. Results held or improved:
+1-inch blind 2019-2024: Brier skill 0.296 vs SPC 0.257, CSI 0.353 vs 0.332, false alarms 5,475 vs 6,921.
+1-inch 2025:            Brier skill 0.293 vs 0.260, CSI 0.350 vs 0.346.
+2-inch blind 2019-2024: Brier skill 0.174 vs 0.147, CSI 0.224 vs SPC raw hatching 0.228 (SPC rescaled 0.214).
+2-inch 2025:            Brier skill 0.194 vs 0.163, CSI 0.246 vs 0.218.
+Details: Notes/NOTES-hail-realtime-noyday-2026-12-15.txt and Results/hail_rt_noyday.csv.
+
+LATEST RESULT: REAL-TIME VERSION (15 Dec 2026, evening)
+After the audit, the model was rebuilt with no reanalysis at all: every input existed before SPC's 13 UTC outlook (NOAA HRRR's 11 UTC run, yesterday's reports, climatology). It uses separate data lines (elevation layers, fuel, wind and rotation, cloud and pressure, storm forecast, morning-to-afternoon flows, history), weather-regime Sets and the multi-size Complexity cascade. It was frozen and then scored on the blind years 2019-2024 and, once, on 2025, a year no earlier version had seen.
+On 2.5-degree areas it beats SPC's outlook on accuracy (Brier skill), ranking and false-alarm ratio at both hail sizes, in the blind years and in 2025:
+1-inch blind: Brier skill 0.296 vs SPC 0.257, CSI 0.350 vs 0.332, false alarms 6,197 vs 6,921.
+1-inch 2025:  Brier skill 0.294 vs 0.260; CSI 0.343 vs 0.346 (SPC edges it by catching more areas with more false alarms).
+2-inch blind: Brier skill 0.175 vs 0.147; CSI 0.226 vs SPC's raw hatching 0.228 (level).
+2-inch 2025:  Brier skill 0.196 vs 0.163; CSI 0.246 vs 0.219.
+Combined with SPC, it is best of all (1-inch blind CSI 0.367, 2-inch blind 0.248). Full tables: Notes/NOTES-hail-realtime-2026-12-15.txt and Results/hail_rt.csv. The sections below describe the earlier rounds.
+
+SUMMARY
+Scored blind on six years (2019-2024) on 2.5-degree areas, our model beats the forecast accuracy (Brier skill) of NOAA's Storm Prediction Center (SPC) 13 UTC Day 1 outlook for both 1-inch and 2-inch hail, and catches more hail areas at both sizes. It also beats SPC's warning score (CSI) at 1 inch. At 2 inch, SPC's own significant-hail hatching, used as issued, still has the better warning score (CSI 0.231 vs 0.206), and SPC issues fewer false alarms at both sizes. Combined with SPC's outlook, our model gives the best forecast of all on nearly every score. An independent audit (section AUDIT) found one real bug, now fixed; it also showed that part of the lead rests on a weather reanalysis that is compiled after the fact, which is being replaced with a real-time source.
+
+THE TEST
+Truth: SPC's own severe hail reports (1 inch and larger, and 2 inch and larger), counted per area per convective day (12 UTC to 12 UTC).
+Opponent: SPC's Day 1 convective outlook issued at 13 UTC, exactly as issued (hail probability and significant-hail hatching). Two days missing from SPC's archive were dropped for every method.
+Fair timing: our model only uses data available before 13 UTC: the 12 UTC weather layers, NOAA's HRRR model run from 11 UTC (finished about 12:15 UTC), and the previous day's hail reports.
+No peeking: models learn on 2005-2016, settings are chosen on 2017-2018, and every result below is scored blind on 2019-2024 (310,980 area-days, 8,874 with 1-inch hail, 1,906 with 2-inch hail). SPC's point probabilities are rescaled to area size on 2017-2018 only, so both sides are measured the same way.
+
+DATA (all public)
+NCEP/NCAR Reanalysis 1 (NOAA PSL): temperature, moisture, wind and height at 8 levels from ground to about 30,000 ft.
+NOAA HRRR 3 km model (AWS archive): storm rotation in the 2-5 km layer and graupel, hour by hour, at 2.5-degree and 0.5-degree detail. HRRR itself takes in radar, surface stations, weather balloons, aircraft and satellite.
+NOAA SPC: hail reports 1955-2024 and the Day 1 outlook archive.
+
+METHOD
+Ingredients and layers: storm fuel (CAPE), moisture, mid-level lapse rate, freezing level height, temperature aloft, wind shear, the SPC Significant Hail Parameter, and the change since yesterday morning.
+16 compass sectors: what the surrounding areas look like in each of 16 directions.
+Sets cascade: separate models per region and season, blended with the all-US model by how much each has seen.
+Multi-size Complexity cascade: the same cascade runs at four sizes at once (0.5, 2.5, 7.5 and 12.5 degrees). Each size cross-checks its neighbour sizes: does the bigger block support the smaller area's signal, and how much of the bigger block's risk does the smaller one hold. The fine squares also feed their support upward into the 2.5-degree forecast.
+
+RESULTS, 2.5-DEGREE AREAS, BLIND 2019-2024
+Scores: AUC (ranking, higher better), Brier skill vs climatology (accuracy, higher better), CSI (warning score, higher better), hits, false alarms.
+
+(after the audit fix; "raw" = SPC's outlook exactly as issued, "rescaled" = SPC's point probability converted to area size on 2017-2018)
+1-inch hail
+NOAA SPC outlook, raw                AUC 0.879  Brier skill 0.087  CSI 0.307  hits 4,154  false alarms 4,654
+NOAA SPC outlook, rescaled           AUC 0.883  Brier skill 0.257  CSI 0.332  hits 5,203  false alarms 6,807
+Ours, final (multi-size + fine)      AUC 0.963  Brier skill 0.272  CSI 0.335  hits 5,323  false alarms 7,011
+NOAA SPC + ours combined             AUC 0.968  Brier skill 0.301  CSI 0.356  hits 5,379  false alarms 6,250
+
+2-inch hail
+NOAA SPC sig-hail hatching, raw      AUC 0.714  Brier skill 0.109  CSI 0.231  hits 788    false alarms 1,513
+NOAA SPC outlook, rescaled           AUC 0.957  Brier skill 0.147  CSI 0.214  hits 903    false alarms 2,311
+Ours, final (multi-size + fine)      AUC 0.978  Brier skill 0.162  CSI 0.206  hits 1,067  false alarms 3,286
+NOAA SPC + ours combined             AUC 0.982  Brier skill 0.191  CSI 0.242  hits 827    false alarms 1,516
+
+RESULTS, 0.5-DEGREE SQUARES (about 35 miles, close to SPC's own 25-mile meaning)
+1-inch: ours AUC 0.970 vs SPC 0.896; CSI 0.104 vs 0.097 (raw SPC 0.090); accuracy about level (Brier skill 0.058 vs 0.056); far fewer false alarms (48,791 vs 71,429); SPC catches more squares (8,917 vs 7,165 hits).
+2-inch: ours ranks better (AUC 0.972 vs 0.951) with far fewer false alarms (8,053 vs 19,553), but SPC leads on accuracy (0.019 vs 0.017) and CSI (0.047, raw 0.049, vs 0.040).
+Combined with SPC, ours gives the best scores at both sizes (1-inch CSI 0.117, 2-inch CSI 0.055).
+
+HOW WE GOT HERE (each step scored the same blind way, 2.5-degree areas, 1-inch hail)
+Round 1, 12 UTC layers only:                     Brier skill 0.159, CSI 0.252 (SPC 0.255 / 0.332)
+Round 2, + HRRR + yesterday's reports:           Brier skill 0.249, CSI 0.318
+Round 3a, + multi-size cascade (coarse sizes):   Brier skill 0.255, CSI 0.320
+Round 3b, + fine size in the cross-check:        Brier skill 0.272, CSI 0.335 (unchanged by the audit fix)
+At 2 inch, the multi-size cascade raised the number of 2-inch areas caught from 741 to 1,067 (after the audit fix).
+
+AUDIT (independent review by ChatGPT, 15 Dec 2026, of hail_cx.py and hail_cx_fine.py)
+It found no answer leakage: the NOAA combination, training years, threshold choice and scoring all passed. Its points and what was done:
+Bug (confirmed, fixed): in hail_cx_fine.py the 1-inch and 2-inch fine climatology shared one duplicate check, so a 2-inch report in a square that already had a 1-inch report that day was dropped from the 2-inch climatology. Fixed with separate checks and rerun. Effect on ours: area 1-inch unchanged (Brier skill 0.2718 -> 0.2717, CSI 0.3349 -> 0.3351); area 2-inch Brier skill 0.1621 -> 0.1615 and CSI 0.2138 -> 0.2055; fine 2-inch Brier skill 0.0179 -> 0.0168. Pre-fix script and results kept (hail_cx_fine_v1).
+Raw NOAA added: the raw comparison showed SPC's 2-inch hatching as issued has the better 2-inch warning score; the earlier "tie" claim at 2 inch is withdrawn.
+Data availability (valid): the NCEP/NCAR Reanalysis is compiled after the fact. Check run with NO reanalysis (only the HRRR 11 UTC run, yesterday's reports and climatology): ours still ranks better than SPC (AUC 1-inch 0.952 vs 0.883; 2-inch 0.968 vs 0.957) but falls behind on accuracy and CSI (1-inch Brier skill 0.239 vs 0.257, CSI 0.312 vs 0.332; 2-inch 0.143 vs 0.148, CSI 0.203 vs 0.213). The fix is to rebuild the 12 UTC layers from a product that existed in real time before 13 UTC (the HRRR's own morning levels). The HRRR 11 UTC run itself is complete about 12:15 UTC.
+Checked and passed: every report is in CST, so the 12 UTC day split is right; no missing days in the record; parent-area index always valid (assert added); the hail mask uses 2005-2016 only, never the blind years.
+Yesterday's reports: the final SPC database is used, which can differ slightly from the preliminary reports forecasters see by 13 UTC. Small, noted.
+Blind years seen more than once (valid): rounds were reported on the same 2019-2024 years. A clean test needs a frozen model scored once on years never looked at (2025).
+Upstream scripts: hail_vs_spc.py builds the feature file, spc_grid.py the SPC grids, hrrr_days.py and hrrr_fine.py the HRRR inputs; all are in Source.
+
+LIMITS
+SPC still issues fewer false alarms on 2.5-degree areas, has the better 2-inch warning score with its raw hatching, and leads on 2-inch hail at the fine 0.5-degree scale.
+Part of the lead rests on a reanalysis compiled after the fact (see AUDIT).
+Reanalysis data is coarse (2.5 degrees); the HRRR hail-size field only starts in mid-2018, so it was not used.
+Results are measured on past seasons. A live daily run would be the next proof.
+Not yet used: hourly surface stations (sudden changes in wind, pressure, temperature), satellite cloud cover and infrared, radar archives, and height-to-height cross-checks.
+
+FILES IN THIS FOLDER
+Source: every script, run_all.sh (rebuilds all results from public NOAA data), requirements.txt and HOW-TO-RUN.txt.
+Results: the result tables (.csv) for each round, including per-year scores.
+Notes: the detailed notes written after each round.

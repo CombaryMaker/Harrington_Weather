@@ -1,0 +1,31 @@
+December Snow Report - 16 Dec 2026
+Design: Michael Hugh Harrington (Sets, cascades, multi-line, multi-size Complexity). Patent Pending. Measured values only.
+
+TARGET: snow tonight at 384 long-running airport stations, cold season (Oct-Apr), 2015-2025: snow reported (SN, not blowing
+snow alone) during 00-06 UTC (6 pm - midnight Central) AND at least 0.10 inch melted (about an inch of snow). Also heavy snow:
+0.25 inch melted (about 2-3 inches).
+FAIR RULES (same as hail, fog, wind, rain): only inputs out before NOAA's guidance (NOAA HRRR 18 UTC run, done ~19:30 UTC;
+NOAA GFS MOS 18 UTC, out ~22 UTC). Learn 2015-2016, settings/thresholds 2017-2018, BLIND 2019-2024, FINAL 2025 scored once.
+NOAA shown raw (as issued) and rescaled. No pumped-up opponents.
+OPPONENTS: NOAA GFS MOS 18Z (6-h amount category + chance, chance of snow, precip type); NOAA HRRR 18Z snow water.
+OURS: data lines at 4 sizes (point, ~9, ~33, ~93 km): precipitation, snow (HRRR snow water, categorical snow, percent frozen),
+elevation temperatures (2 m, 925, 850, 700 mb), freezing rain, moisture/storms, snow on the ground, flows; Sets by temperature x
+precipitation regime and region x season; multi-size cross-check combiner.
+
+SNOW (0.10 in melted)                 CSI    Brier skill  AUC
+ Blind 2019-2024  Ours                0.326  0.306        0.988
+                  NOAA MOS raw        0.291  -0.347       0.767
+                  NOAA MOS rescaled   0.277  0.211        0.979
+                  NOAA HRRR rescaled  0.253  0.189        0.945
+ Final 2025       Ours                0.338  0.315        0.990
+                  NOAA MOS raw        0.289  -0.405       0.776
+                  NOAA MOS rescaled   0.284  0.232        0.984
+ => WIN on every score, both periods. Ours + MOS combined: CSI 0.355 / 0.364.
+
+HEAVY SNOW (0.25 in melted)
+ Blind 2019-2024  Ours CSI 0.218 vs MOS raw 0.217 (tie); Brier skill 0.182 vs best NOAA 0.134 (win); AUC 0.991 vs 0.985
+ Final 2025       Ours CSI 0.195 vs MOS raw 0.237 (NOAA better); Brier skill 0.176 vs 0.162 (win)
+ => accuracy win, warning score not.
+
+DATA: NOAA HRRR (AWS noaa-hrrr-bdp-pds), ASOS reports and GFS MOS via Iowa Environmental Mesonet. 2,335 cold-season days.
+FILES: snow_fetch.py, hrrr_snow.py (+ _rev), snow_rt.py (THR=0.10 / 0.25), result csv and logs, stations.csv.

@@ -1,0 +1,27 @@
+station-nights with truth 849187 snow nights 1656 | climatology nights 726966 117 s
+MOS station-nights 862260 | HRRR days 2286 of 2335 396 s
+rows 831988 learn 138981 choose 144882 blind 455063 final 76395 snow rate 0.0019 396 s
+size point: lines {'precip': 0.981, 'snow': 0.982, 'elevation temps': 0.923, 'ice': 0.769, 'moisture/storms': 0.986, 'ground': 0.889, 'flow': 0.946} stack AUC 0.9878 473 s
+size 9 km: lines {'precip': 0.98, 'snow': 0.983, 'elevation temps': 0.924, 'ice': 0.773, 'moisture/storms': 0.986, 'ground': 0.905, 'flow': 0.945} stack AUC 0.9883 555 s
+size 33 km: lines {'precip': 0.978, 'snow': 0.984, 'elevation temps': 0.923, 'ice': 0.787, 'moisture/storms': 0.986, 'ground': 0.926, 'flow': 0.932} stack AUC 0.9887 634 s
+size 93 km: lines {'precip': 0.983, 'snow': 0.985, 'elevation temps': 0.926, 'ice': 0.808, 'moisture/storms': 0.989, 'ground': 0.941, 'flow': 0.947} stack AUC 0.99 714 s
+
+=== SNOW RACE (0.25 in melted, with snow reported) ===
+                                             method    AUC  Brier_skill_vs_climatology    CSI  hit_rate  false_alarm_ratio  hits  false_alarms  misses
+     BLIND 2019-2024: Climatology (station x month) 0.7495                      0.0000 0.0431    0.1191             0.9367   113          1673     836
+             BLIND 2019-2024: NOAA GFS MOS 18Z, raw 0.7139                     -0.5699 0.2168    0.4299             0.6957   408           933     541
+        BLIND 2019-2024: NOAA GFS MOS 18Z, rescaled 0.9852                      0.1342 0.2014    0.3899             0.7059   370           888     579
+     BLIND 2019-2024: NOAA HRRR 18Z snow water, raw 0.6604                     -0.4527 0.1832    0.3224             0.7020   306           721     643
+BLIND 2019-2024: NOAA HRRR 18Z snow water, rescaled 0.9339                      0.1148 0.1720    0.4046             0.7698   384          1284     565
+          BLIND 2019-2024: Ours, station point only 0.9878                      0.1560 0.2059    0.4932             0.7388   468          1324     481
+       BLIND 2019-2024: Ours, multi-size Complexity 0.9909                      0.1819 0.2184    0.5090             0.7234   483          1263     466
+                   BLIND 2019-2024: NOAA MOS + ours 0.9922                      0.2325 0.2565    0.4563             0.6305   433           739     516
+          FINAL 2025: Climatology (station x month) 0.7373                      0.0000 0.0366    0.1172             0.9495    15           282     113
+                  FINAL 2025: NOAA GFS MOS 18Z, raw 0.7529                     -0.6454 0.2372    0.5078             0.6919    65           146      63
+             FINAL 2025: NOAA GFS MOS 18Z, rescaled 0.9866                      0.1618 0.2368    0.4922             0.6866    63           138      65
+          FINAL 2025: NOAA HRRR 18Z snow water, raw 0.6515                     -0.7084 0.1523    0.3047             0.7665    39           128      89
+     FINAL 2025: NOAA HRRR 18Z snow water, rescaled 0.9425                      0.0776 0.1576    0.4297             0.8007    55           221      73
+               FINAL 2025: Ours, station point only 0.9819                      0.1429 0.1905    0.5000             0.7647    64           208      64
+            FINAL 2025: Ours, multi-size Complexity 0.9866                      0.1763 0.1952    0.5078             0.7593    65           205      63
+                        FINAL 2025: NOAA MOS + ours 0.9909                      0.2255 0.2500    0.4688             0.6512    60           112      68
+done 716 s

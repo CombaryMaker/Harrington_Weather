@@ -1,0 +1,41 @@
+DECEMBER FOG REPORT
+Forecasting dense fog against NOAA's official guidance
+Michael Hugh Harrington, December 2026. Patent Pending (multi-size Complexity cascade and Sets methods).
+
+SUMMARY
+Our forecast of dense fog tonight beats both NOAA forecasts it was raced against, NOAA's GFS MOS station guidance and NOAA's HRRR visibility forecast, on every main score (ranking, accuracy, warning score, false-alarm ratio), in the blind years 2019-2024 and in the final test year 2025. It also catches more fog nights than either.
+
+TEST
+Target: dense fog tonight, meaning any routine or special airport report (ASOS) with visibility below 1/2 mile between 06 and 12 UTC (midnight to 6 am Central), at 384 long-running airport stations spread across the lower 48 states (one per 1.5-degree square). Nights with fewer than 4 reports are dropped. 1.42 million station-nights; dense fog on 3.5% of them.
+Opponents (NOAA), each raw as issued and rescaled to a probability on 2017-2018:
+  GFS MOS from the 18 UTC cycle (out about 22 UTC): visibility category at 06, 09 and 12 UTC (category 1 = below 1/2 mile) and its fog flag.
+  NOAA HRRR's own visibility forecast at the station from its 18 UTC run, every hour 06-12 UTC (where issued).
+Ours: NOAA HRRR 18 UTC run only (out about 19:30 UTC, before MOS). Because HRRR ran only to 15 hours before mid-2016, ours uses only the hours present in every year (through 09 UTC); NOAA's HRRR opponent keeps every hour it issued. Climatology from 2005-2014 station reports.
+Structure: four sizes around each station (the point, about 9 km, 33 km and 93 km), each with separate data lines (visibility, moisture, wind, cloud and ceiling, boundary layer, evening-to-morning flows), Sets cascades (region x season; calm-and-moist regime), multi-size Complexity cross-checks.
+Years: learn 2015-2016 (out-of-fold by year), settings and rescaling 2017-2018, blind 2019-2024, final test 2025 scored once with a frozen design.
+
+RESULTS (AUC / Brier skill vs climatology / CSI / hit rate / false alarm ratio / hits / false alarms)
+Blind 2019-2024 (776,182 station-nights)
+  NOAA GFS MOS raw             0.619 / -0.352 / 0.175 / 0.255 / 0.643 / 6,939 / 12,490
+  NOAA GFS MOS rescaled        0.747 /  0.028 / 0.182 / 0.322 / 0.705 / 8,759 / 20,959
+  NOAA HRRR visibility raw     0.670 / -0.935 / 0.181 / 0.380 / 0.744 / 10,335 / 29,999
+  NOAA HRRR vis rescaled       0.812 /  0.021 / 0.190 / 0.342 / 0.700 / 9,311 / 21,750
+  Ours, station point only     0.908 /  0.138 / 0.240 / 0.374 / 0.600 / 10,165 / 15,236
+  Ours, multi-size Complexity  0.915 /  0.150 / 0.253 / 0.387 / 0.578 / 10,520 / 14,431
+  NOAA MOS + ours              0.917 /  0.156 / 0.253 / 0.366 / 0.549 / 9,942 / 12,077
+Final 2025 (129,614 station-nights)
+  NOAA GFS MOS raw             0.628 / -0.388 / 0.182 / 0.274 / 0.650 / 1,246 / 2,314
+  NOAA GFS MOS rescaled        0.751 /  0.032 / 0.187 / 0.333 / 0.702 / 1,513 / 3,556
+  NOAA HRRR visibility raw     0.680 / -0.896 / 0.192 / 0.400 / 0.731 / 1,814 / 4,934
+  NOAA HRRR vis rescaled       0.827 /  0.043 / 0.204 / 0.372 / 0.689 / 1,689 / 3,748
+  Ours, station point only     0.916 /  0.151 / 0.255 / 0.410 / 0.598 / 1,863 / 2,769
+  Ours, multi-size Complexity  0.922 /  0.164 / 0.270 / 0.424 / 0.574 / 1,924 / 2,597
+  NOAA MOS + ours              0.923 /  0.167 / 0.268 / 0.401 / 0.552 / 1,819 / 2,244
+
+READING
+- Ours wins every score against both NOAA forecasts in both periods, except that MOS raw, which warns far less often, has fewer false alarms in count (12,490 vs 14,431 blind) while catching far fewer fog nights (6,939 vs 10,520); our false-alarm ratio is still lower (0.578 vs 0.643).
+- Accuracy: ours Brier skill 0.150 blind and 0.164 in 2025, against 0.03-0.04 for NOAA's forecasts rescaled (their raw forecasts score below climatology).
+- The multi-size Complexity cross-check adds to every score over the station point alone.
+- Strongest data lines at each size: moisture (dewpoint depression), then cloud/ceiling and visibility.
+- Truth is airport reports (ASOS), which measure fog at one spot; MOS is categorical guidance, which is why it is also shown rescaled.
+Files: fog_fetch.py (station reports and MOS), hrrr_fog.py (HRRR at stations), fog_rt.py (race), stations.csv, fog_rt.csv. Run times: HRRR pull about 70 minutes (4,018 days, about 60 MB a day), race 520 s.

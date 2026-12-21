@@ -1,0 +1,38 @@
+DECEMBER SEVERE WIND REPORT
+Forecasting severe thunderstorm winds against NOAA's Storm Prediction Center (SPC)
+Michael Hugh Harrington, December 2026. Patent Pending (multi-size Complexity cascade and Sets methods).
+
+SUMMARY
+For severe wind (SPC's definition: 50 kt / 58 mph or damage) on 2.5-degree areas, our forecast beats SPC's 13 UTC Day 1 wind outlook on accuracy (Brier skill), ranking (AUC) and false-alarm ratio in the blind years 2019-2024 and in the final test year 2025, and on warning score (CSI) in 2019-2024; in 2025 the warning score is a tie. SPC catches somewhat more wind areas. For significant wind (65 kt+) and on the fine 0.5-degree squares, SPC still leads. Combined with SPC, ours gives the best forecast of all.
+
+TEST
+Same frozen design as the hail race after its audit: only data out before SPC's 13 UTC outlook (NOAA HRRR 11 UTC run: 12 and 18 UTC snapshots of 39 fields plus the hourly storm forecast), no reanalysis, no yesterday's reports, 2005-2014 climatology. Learn 2015-2016, settings 2017-2018, blind 2019-2024, final 2025 once.
+Truth: SPC severe wind reports (database 2005-2024; 2025 from SPC preliminary daily reports, whose speeds are mostly "UNK", so 2025 tests "any severe wind" only).
+Opponent: SPC 13 UTC wind probability and significant-wind hatching, raw as issued and rescaled to area size (2017-2018).
+
+RESULTS, 2.5-DEGREE AREAS (AUC / Brier skill / CSI / hit rate / false alarm ratio / hits / false alarms)
+Any severe wind, blind 2019-2024
+  SPC raw as issued        0.852 / 0.027 / 0.323 / 0.759 / 0.640 / 12,541 / 22,319
+  SPC rescaled             0.857 / 0.265 / 0.380 / 0.626 / 0.509 / 10,340 / 10,715
+  Ours                     0.954 / 0.308 / 0.389 / 0.621 / 0.491 / 10,259 / 9,896
+  SPC + ours               0.958 / 0.338 / 0.413 / 0.635 / 0.459 / 10,492 / 8,902
+Any severe wind, final 2025
+  SPC raw as issued        0.853 / 0.017 / 0.331 / 0.768 / 0.633 / 2,409 / 4,150
+  SPC rescaled             0.859 / 0.274 / 0.391 / 0.642 / 0.500 / 2,013 / 2,014
+  Ours                     0.946 / 0.291 / 0.391 / 0.585 / 0.459 / 1,834 / 1,555
+  SPC + ours               0.951 / 0.327 / 0.408 / 0.601 / 0.441 / 1,885 / 1,489
+Significant wind (65 kt+), blind 2019-2024
+  SPC sig hatching raw     0.589 / 0.039 / 0.141 / 0.175 / 0.582 / 527 / 735
+  SPC rescaled             0.928 / 0.143 / 0.208 / 0.408 / 0.702 / 1,229 / 2,899
+  Ours                     0.956 / 0.126 / 0.186 / 0.343 / 0.710 / 1,034 / 2,536
+  SPC + ours               0.963 / 0.159 / 0.219 / 0.377 / 0.657 / 1,136 / 2,176
+
+0.5-DEGREE SQUARES
+Any severe wind, blind: ours AUC 0.960 vs 0.886; Brier skill 0.093 vs 0.094 (level); CSI 0.151 vs SPC rescaled 0.155 and raw 0.147; ours far fewer false alarms (75,088 vs 90,906 rescaled). 2025: SPC leads (Brier skill 0.105 vs 0.083; CSI 0.163 vs 0.143).
+Significant wind, blind: SPC leads (CSI 0.061 raw / 0.055 rescaled vs 0.038).
+
+READING
+- Severe wind at the 2.5-degree scale is a success on the same terms as hail: better accuracy, ranking and false-alarm ratio than SPC in both periods, a better warning score in the blind years and a tie in 2025; SPC catches more wind areas.
+- Significant wind and the fine scale are not wins.
+- Strongest data lines (any wind, own blind AUC at 2.5 degrees): storm forecast, elevation layers, fuel and flows; the stack 0.951, multi-size 0.954.
+Files: wind_rt.py (race; uses the hail work's HRRR inputs), spc_grid_wind.py, wind_rt.csv. Race run time 856 s.

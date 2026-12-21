@@ -1,0 +1,22 @@
+Hail race vs NOAA SPC, REAL-TIME version WITHOUT yesterday's reports, 15 Dec 2026 (audit follow-up; measured values only).
+Michael Hugh Harrington. Patent Pending.
+Why: the audit noted that 2015-2024 "yesterday's reports" came from SPC's final database, which can include late or corrected reports forecasters did not have at 13 UTC. This run removes yesterday's reports everywhere (areas, blocks, fine squares). Otherwise identical to hail_rt.py (same frozen design, same years). Inputs left: NOAA HRRR 11 UTC run and 2005-2014 climatology only.
+Timing check of the HRRR inputs (archive upload times, live-posted years 2021-2025): 12 UTC snapshot posted 11:52-11:55 UTC, 18 UTC snapshot 12:03-12:08 UTC, last storm-forecast hour 12:25-12:31 UTC, all before SPC's 13 UTC outlook. 2015-2020 archive files were bulk-uploaded in 2020, so their timestamps cannot show live timing; same operational run.
+
+2.5-degree areas, ours (final multi-size Complexity) vs NOAA SPC (rescaled to area; raw as issued where noted)
+                     AUC            Brier skill      CSI              hits             false alarms
+1-inch blind 19-24   0.967 / 0.883  0.296 / 0.257    0.353 / 0.332    5,063 / 5,242    5,475 / 6,921
+1-inch final 2025    0.966 / 0.899  0.293 / 0.260    0.350 / 0.346    880 / 967        972 / 1,256
+2-inch blind 19-24   0.980 / 0.957  0.174 / 0.147    0.224 / 0.214 (raw 0.228)   897 / 905   2,101 / 2,332
+2-inch final 2025    0.981 / 0.966  0.194 / 0.163    0.246 / 0.218    180 / 174        378 / 445
+NOAA SPC + ours: 1-inch blind CSI 0.367, 2025 0.366; 2-inch blind 0.243, 2025 0.257.
+
+0.5-degree squares
+1-inch blind: ours AUC 0.973 vs 0.896, Brier skill 0.062 vs 0.056, CSI 0.107 vs 0.097, false alarms 47,691 vs 71,429.
+1-inch 2025:  ours AUC 0.972 vs 0.916, Brier skill 0.067 vs 0.057, CSI 0.108 vs 0.096, false alarms 8,757 vs 12,859.
+2-inch blind: SPC leads Brier skill (0.020 vs 0.017) and CSI (0.046 vs 0.041); ours AUC 0.983 vs 0.951, false alarms 12,108 vs 21,788.
+2-inch 2025:  ours CSI 0.053 vs 0.044 (raw 0.045); SPC leads Brier skill (0.023 vs 0.021); ours false alarms 2,421 vs 5,576.
+
+Change versus the run WITH yesterday's reports (ours, final): 1-inch blind Brier skill 0.2957 -> 0.2963, CSI 0.3501 -> 0.3528; 1-inch 2025 0.2940 -> 0.2933, CSI 0.3433 -> 0.3502; 2-inch blind 0.1749 -> 0.1743, CSI 0.2264 -> 0.2239; 2-inch 2025 0.1960 -> 0.1943, CSI 0.2457 -> 0.2462; fine 2-inch blind Brier skill 0.0139 -> 0.0166, CSI 0.0357 -> 0.0405.
+Reading: yesterday's reports added nothing measurable; the result stands on HRRR 11 UTC inputs and climatology alone. Ours now beats SPC at 1 inch in both periods on ranking, accuracy, warning score and false alarms; SPC still catches more 1-inch areas (hit rate). At 2 inch ours wins ranking and accuracy in both periods and the 2025 warning score; in the blind years SPC's raw hatching keeps a slightly higher warning score (0.228 vs 0.224) and SPC catches slightly more areas (905 vs 897).
+Note: 2025 had already been scored once with yesterday's reports; this run only removes an input, no other change. Run time 874 s.

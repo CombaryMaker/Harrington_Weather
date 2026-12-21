@@ -1,0 +1,39 @@
+DECEMBER HEAVY RAIN REPORT
+Forecasting heavy rain against NOAA's official guidance
+Michael Hugh Harrington, December 2026. Patent Pending (multi-size Complexity cascade and Sets methods).
+
+SUMMARY
+Our forecast of heavy rain tonight (at least half an inch between 6 pm and midnight Central) beats NOAA's GFS MOS station guidance and NOAA's HRRR rainfall forecast on ranking, accuracy (Brier skill) and warning score (CSI), and catches more heavy-rain nights, in the blind years 2019-2024 and in the final test year 2025. False-alarm ratios are about level with MOS. The multi-size Complexity cross-check is what makes it a win: the station point alone does not beat MOS on warning score.
+
+TEST
+Target: at least 0.50 inch of rain in the 6 hours 00-06 UTC tonight, summed from the routine hourly gauge reports at 384 long-running airport stations (nights with fewer than 5 reports dropped). 1.43 million station-nights; heavy rain on about 1% of them.
+Opponents (NOAA), raw as issued and rescaled to a probability on 2017-2018:
+  GFS MOS from the 18 UTC cycle (out about 22 UTC): 6-hour rain amount category and chance for 00-06 UTC (its first rain period; raw = category of 0.50 inch or more).
+  NOAA HRRR's own 00-06 UTC rainfall at the station from its 18 UTC run (raw = 0.50 inch or more).
+Ours: NOAA HRRR 18 UTC run only (out about 19:30 UTC, before MOS): rain accumulations, precipitable water, CAPE, composite reflectivity, dewpoint and wind at 21, 00, 03 and 06 UTC, at four sizes around each station (point, about 9, 33 and 93 km); separate data lines, Sets cascades (region x season; moisture x instability regime), multi-size Complexity cross-checks; climatology from 2005-2014 station reports.
+Years: learn 2015-2016, settings and rescaling 2017-2018, blind 2019-2024, final 2025 scored once with a frozen design.
+
+RESULTS (AUC / Brier skill vs climatology / CSI / hit rate / false alarm ratio / hits / false alarms)
+Blind 2019-2024 (787,027 station-nights)
+  NOAA GFS MOS raw             0.709 / -0.324 / 0.246 / 0.425 / 0.632 / 3,181 / 5,463
+  NOAA GFS MOS rescaled        0.954 /  0.193 / 0.248 / 0.404 / 0.608 / 3,023 / 4,684
+  NOAA HRRR rain raw           0.690 / -0.300 / 0.232 / 0.387 / 0.633 / 2,900 / 5,006
+  NOAA HRRR rain rescaled      0.916 /  0.166 / 0.233 / 0.435 / 0.665 / 3,256 / 6,469
+  Ours, station point only     0.962 /  0.204 / 0.246 / 0.422 / 0.630 / 3,161 / 5,386
+  Ours, multi-size Complexity  0.968 /  0.235 / 0.268 / 0.449 / 0.601 / 3,359 / 5,065
+  NOAA MOS + ours              0.971 /  0.262 / 0.284 / 0.478 / 0.588 / 3,582 / 5,112
+Final 2025 (132,053 station-nights)
+  NOAA GFS MOS raw             0.704 / -0.339 / 0.239 / 0.414 / 0.640 / 474 / 841
+  NOAA GFS MOS rescaled        0.953 /  0.178 / 0.239 / 0.387 / 0.617 / 444 / 716
+  NOAA HRRR rain raw           0.684 / -0.404 / 0.213 / 0.374 / 0.670 / 429 / 869
+  NOAA HRRR rain rescaled      0.908 /  0.149 / 0.212 / 0.420 / 0.701 / 481 / 1,125
+  Ours, station point only     0.965 /  0.189 / 0.227 / 0.398 / 0.655 / 456 / 865
+  Ours, multi-size Complexity  0.971 /  0.225 / 0.257 / 0.446 / 0.623 / 511 / 844
+  NOAA MOS + ours              0.973 /  0.249 / 0.273 / 0.469 / 0.604 / 537 / 819
+
+READING
+- Ours wins ranking, accuracy, warning score and hits against both NOAA forecasts in both periods.
+- False alarms: ours has a lower false-alarm ratio than MOS raw and HRRR in both periods and than MOS rescaled in the blind years (0.601 vs 0.608); in 2025 MOS rescaled is slightly lower (0.617 vs 0.623) and has fewer false alarms in count.
+- The multi-size Complexity cross-check (sizes from the station point to 93 km checking each other) lifts the warning score from 0.246 to 0.268 (blind) and from 0.227 to 0.257 (2025); the station point alone does not beat MOS.
+- Strongest data lines: rain amounts, then storms (reflectivity) and moisture; the wider sizes are the strongest.
+Files: rain_fetch.py (station rain and MOS), hrrr_rain.py (HRRR at stations), rain_rt.py (race), stations.csv, rain_rt.csv. Race run time 3,612 s (shared machine).

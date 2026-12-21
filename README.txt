@@ -30,6 +30,8 @@ models/     The frozen models, their SHA-256 and their freeze logs. Each freeze 
 .github/workflows/forecast.yml  daily forecasts: hail and wind after NOAA's HRRR 11 UTC run (about 12:30 UTC),
                                 fog, rain and snow after the 18 UTC run (about 19:30 UTC).
 models/FREEZE_CHECK.txt         each frozen model's 2025 scores set against the race's own.
+race_results/                   the races' own result tables and reports: blind years 2019-2024 and final test 2025
+                                (see race_results/README.txt).
 
 DATA SOURCES (all public)
 NOAA HRRR (AWS open data), ASOS station reports and NOAA GFS MOS via the Iowa Environmental Mesonet, NOAA MRMS radar,
