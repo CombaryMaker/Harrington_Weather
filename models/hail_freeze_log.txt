@@ -1,0 +1,49 @@
+area-days 570556 hail 16673 2in 3475 | 2025 report days missing 0 1 s
+HRRR real-time days present 1725 of 4018 2 s
+rows: learn 92868 choose 100252 blind 100252 final 2025 51688 46 s
+fine rows 6123750 features 24 63 s
+fine models done 146 s
+SPC fine gridded 152 s
+1in size 1x1: lines {'elevation': 0.949, 'fuel': 0.948, 'wind': 0.896, 'cloud': 0.897, 'storm': 0.95, 'flow': 0.939, 'history': 0.845} stack AUC 0.962 192 s
+1in size 3x3: lines {'elevation': 0.94, 'fuel': 0.945, 'wind': 0.89, 'cloud': 0.891, 'storm': 0.943, 'flow': 0.939, 'history': 0.844} stack AUC 0.9554 255 s
+1in size 5x5: lines {'elevation': 0.933, 'fuel': 0.944, 'wind': 0.887, 'cloud': 0.885, 'storm': 0.938, 'flow': 0.937, 'history': 0.851} stack AUC 0.9507 331 s
+1in scored 346 s
+2in size 1x1: lines {'elevation': 0.969, 'fuel': 0.969, 'wind': 0.939, 'cloud': 0.927, 'storm': 0.973, 'flow': 0.961, 'history': 0.878} stack AUC 0.9803 386 s
+2in size 3x3: lines {'elevation': 0.955, 'fuel': 0.958, 'wind': 0.922, 'cloud': 0.912, 'storm': 0.965, 'flow': 0.955, 'history': 0.87} stack AUC 0.9712 446 s
+2in size 5x5: lines {'elevation': 0.939, 'fuel': 0.949, 'wind': 0.903, 'cloud': 0.891, 'storm': 0.954, 'flow': 0.944, 'history': 0.863} stack AUC 0.9618 520 s
+2in scored 537 s
+
+=== REAL-TIME HAIL RACE, NO YESTERDAY REPORTS ===
+                                                           method    AUC  Brier_skill_vs_climatology    CSI  hit_rate  false_alarm_ratio  hits  false_alarms  misses
+                                 AREA 1in FINAL 2025: Climatology 0.8514                      0.0000 0.1126    0.2433             0.8266   375          1788    1166
+                 AREA 1in FINAL 2025: NOAA SPC 13Z, raw as issued 0.8941                      0.0880 0.3065    0.4646             0.5261   716           795     825
+              AREA 1in FINAL 2025: NOAA SPC 13Z, rescaled to area 0.8993                      0.2597 0.3457    0.6275             0.5650   967          1256     574
+                    AREA 1in FINAL 2025: Ours real-time, one size 0.9643                      0.2813 0.3440    0.5652             0.5322   871           991     670
+AREA 1in FINAL 2025: Ours real-time, multi-size Complexity + fine 0.9661                      0.2924 0.3485    0.5756             0.5309   887          1004     654
+                             AREA 1in FINAL 2025: NOAA SPC + ours 0.9691                      0.3076 0.3625    0.6392             0.5442   985          1176     556
+                 FINE 1in FINAL 2025: NOAA SPC 13Z, raw as issued 0.9145                      0.0220 0.0892    0.5066             0.9023  1800         16621    1753
+            FINE 1in FINAL 2025: NOAA SPC 13Z, rescaled to square 0.9158                      0.0563 0.0956    0.4416             0.8912  1569         12853    1984
+       FINE 1in FINAL 2025: Ours real-time, multi-size Complexity 0.9725                      0.0650 0.1096    0.3445             0.8615  1224          7616    2329
+                             FINE 1in FINAL 2025: NOAA SPC + ours 0.9761                      0.0712 0.1150    0.3783             0.8582  1344          8131    2209
+                                 AREA 2in FINAL 2025: Climatology 0.8833                      0.0000 0.0523    0.1955             0.9333    69           966     284
+                 AREA 2in FINAL 2025: NOAA SPC 13Z, raw as issued 0.7401                      0.0663 0.2190    0.4646             0.7071   164           396     189
+              AREA 2in FINAL 2025: NOAA SPC 13Z, rescaled to area 0.9656                      0.1625 0.2180    0.4929             0.7189   174           445     179
+                    AREA 2in FINAL 2025: Ours real-time, one size 0.9786                      0.1682 0.2279    0.4023             0.6553   142           270     211
+AREA 2in FINAL 2025: Ours real-time, multi-size Complexity + fine 0.9812                      0.1924 0.2357    0.4193             0.6501   148           275     205
+                             AREA 2in FINAL 2025: NOAA SPC + ours 0.9835                      0.2083 0.2542    0.5099             0.6636   180           355     173
+                 FINE 2in FINAL 2025: NOAA SPC 13Z, raw as issued 0.7505                     -8.6677 0.0453    0.4207             0.9516   252          4959     347
+            FINE 2in FINAL 2025: NOAA SPC 13Z, rescaled to square 0.9641                      0.0221 0.0452    0.4290             0.9520   257          5092     342
+       FINE 2in FINAL 2025: Ours real-time, multi-size Complexity 0.9835                      0.0214 0.0484    0.3222             0.9462   193          3392     406
+                             FINE 2in FINAL 2025: NOAA SPC + ours 0.9879                      0.0292 0.0613    0.3172             0.9294   190          2500     409
+done 537 s
+frozen model saved /home/runner/work/Harrington_Weather/Harrington_Weather/frozen/hail.joblib 539 s
+hail 2025-01-10 areas 142 max chance 0.001 0.2 s
+CHECK vs race forecast for 2025-01-10 areas 142 max difference 7.73070496506989e-12
+hail 2025-05-15 areas 142 max chance 0.882 0.3 s
+CHECK vs race forecast for 2025-05-15 areas 142 max difference 2.384185791015625e-07
+hail 2025-06-20 areas 142 max chance 0.741 0.3 s
+CHECK vs race forecast for 2025-06-20 areas 142 max difference 1.7881393432617188e-07
+hail 2025-08-05 areas 142 max chance 0.815 0.3 s
+CHECK vs race forecast for 2025-08-05 areas 142 max difference 5.960464477539063e-08
+hail 2025-11-02 areas 142 max chance 0.005 0.3 s
+CHECK vs race forecast for 2025-11-02 areas 142 max difference 2.3283064365386963e-10
