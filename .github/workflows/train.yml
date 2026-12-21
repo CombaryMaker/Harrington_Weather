@@ -15,7 +15,11 @@ on:
         type: choice
         options: [fog, rain, snow]
       reuse_run:
-        description: 'Optional: number of an earlier train run whose downloads should be reused'
+        description: 'Optional: number of an earlier train run whose HRRR downloads should be reused'
+        required: false
+        default: ''
+      reuse_stations_run:
+        description: 'Optional: earlier train run whose station downloads should be reused (default: same as above)'
         required: false
         default: ''
 permissions: {}
@@ -24,7 +28,7 @@ concurrency:
   cancel-in-progress: false
 env:
   CAT: ${{ inputs.category }}
-  REUSE: ${{ inputs.reuse_run }}
+  REUSE: ${{ inputs.reuse_run }}${{ inputs.reuse_stations_run }}
 jobs:
   hrrr:
     if: ${{ inputs.reuse_run == '' }}
@@ -70,18 +74,18 @@ jobs:
           python-version: '3.12'
       - run: pip install --require-hashes -r pipeline/requirements.txt
       - name: Reuse station downloads from an earlier run (if given)
-        if: ${{ inputs.reuse_run != '' }}
+        if: ${{ inputs.reuse_run != '' || inputs.reuse_stations_run != '' }}
         continue-on-error: true
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: stations
           path: work
-          run-id: ${{ inputs.reuse_run }}
+          run-id: ${{ inputs.reuse_stations_run || inputs.reuse_run }}
           github-token: ${{ github.token }}
       - name: Station reports (ASOS) and NOAA MOS, repeated until nothing is missing
         run: |
           set -o pipefail
-          [[ "$REUSE" =~ ^[0-9]*$ ]] || { echo "reuse_run must be a run number"; exit 1; }
+          [[ "$REUSE" =~ ^[0-9]*$ ]] || { echo "the reuse fields must be run numbers"; exit 1; }
           mkdir -p work/asos work/mos && cp "race/$CAT/stations.csv" work/ && cd work
           echo "files already here: asos $(ls asos | wc -l), mos $(ls mos | wc -l)"
           # a header-only MOS file may be a station without MOS or a failed download: ask for those once more
@@ -135,12 +139,25 @@ jobs:
         with:
           name: stations
           path: work
+      - name: Fetch once more any HRRR day that has a one-off gap
+        run: |
+          set -o pipefail
+          [[ "$REUSE" =~ ^[0-9]*$ ]] || { echo "the reuse fields must be run numbers"; exit 1; }
+          mkdir -p frozen && cp "race/$CAT/stations.csv" work/ && cd work
+          LOG="../frozen/${CAT}_freeze_log.txt"
+          echo "inputs: HRRR day files $(ls "hrrr_$CAT" | wc -l), asos files $(ls asos | wc -l), mos files $(ls mos | wc -l)" | tee "$LOG"
+          gaps=$(python ../pipeline/hrrr_gaps.py "$CAT")
+          echo "HRRR days with a one-off gap, fetched again: ${gaps:-none}" | tee -a "$LOG"
+          if [ -n "$gaps" ]; then
+            for d in $gaps; do rm -f "hrrr_$CAT/${d//-/}.npy"; done
+            DAYS="${gaps// /,}" python ../pipeline/run_race_tool.py hrrr "$CAT" 2000 2000
+            echo "HRRR days still with a one-off gap after the second fetch: $(python ../pipeline/hrrr_gaps.py "$CAT")" | tee -a "$LOG"
+          fi
       - name: Train as raced and freeze
         run: |
           set -o pipefail
-          mkdir -p frozen && cp "race/$CAT/stations.csv" work/ && cd work
-          echo "inputs: HRRR day files $(ls "hrrr_$CAT" | wc -l), asos files $(ls asos | wc -l), mos files $(ls mos | wc -l)"
-          python ../pipeline/freeze.py "$CAT" "../frozen/$CAT.joblib" | tee "../frozen/${CAT}_freeze_log.txt"
+          cd work
+          python ../pipeline/freeze.py "$CAT" "../frozen/$CAT.joblib" | tee -a "../frozen/${CAT}_freeze_log.txt"
           cd ../frozen && sha256sum "$CAT.joblib" | cut -d' ' -f1 > "$CAT.joblib.sha256"
       - name: Check live code against the race's 2025 forecasts
         run: |
