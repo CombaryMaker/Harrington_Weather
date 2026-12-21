@@ -1,0 +1,62 @@
+# Harrington Weather - one-time download of the HRRR inputs for the hail and severe wind models (run by hand).
+# NOAA HRRR 11 UTC run, exactly as the races used it (race/hail/hrrr_rt.py, hrrr_days.py, hrrr_fine.py, unchanged),
+# for the learn years (2015-2016), settings years (2017-2018) and final test year (2025). Patent Pending.
+# Security: read-only job; actions pinned to exact commits; Python packages pinned with hashes.
+name: storm_inputs
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: storm-inputs
+  cancel-in-progress: false
+jobs:
+  hrrr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        year: [2015, 2016, 2017, 2018, 2025]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - run: pip install --require-hashes -r pipeline/requirements.txt
+      - name: Grid file (hail-prone areas) from the SPC hail report database
+        run: |
+          mkdir -p work/hail && cd work/hail
+          curl -s -f --retry 5 -m 300 -o hail.zip https://www.spc.noaa.gov/wcm/data/1955-2024_hail.csv.zip
+          unzip -o -q hail.zip 1955-2024_hail.csv && rm hail.zip
+          python ../../pipeline/make_feats12.py
+      - name: HRRR 11 UTC inputs for ${{ matrix.year }}
+        env:
+          YEAR: ${{ matrix.year }}
+        run: |
+          cd work/hail
+          fetch_all() {
+            python ../../race/hail/hrrr_days.py "$YEAR" "$YEAR" > days.log 2>&1 &
+            python ../../race/hail/hrrr_fine.py "$YEAR" "$YEAR" > fine.log 2>&1 &
+            python ../../race/hail/hrrr_rt.py "$YEAR" "$YEAR"
+            wait
+            tail -n 2 days.log fine.log
+          }
+          fetch_all
+          # days with a one-off gap are fetched once more
+          python ../../pipeline/storm_gaps.py remove
+          fetch_all
+          python ../../pipeline/storm_gaps.py
+          echo "day files: snapshots $(ls hrrr_rt | wc -l), storm hours $(ls hrrr_cells | wc -l), fine $(ls hrrr_fine | wc -l)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: storm-hrrr-${{ matrix.year }}
+          path: |
+            work/hail/hrrr_rt/
+            work/hail/hrrr_cells/
+            work/hail/hrrr_fine/
+          retention-days: 14
+          if-no-files-found: error
