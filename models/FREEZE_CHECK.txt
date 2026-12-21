@@ -1,0 +1,36 @@
+Harrington Weather - frozen models checked against the races (20 Dec 2026). Patent Pending.
+Design: Michael Hugh Harrington (Sets, cascades, multi-line, multi-size Complexity). Measured values only.
+
+WHAT WAS DONE
+Each race script (race/<category>/, unchanged) was run again on the same public inputs for its learn years (2015-2016),
+settings years (2017-2018) and final test year (2025). The models it fitted were saved (models/<category>.joblib, with
+SHA-256), and the 2025 scores were compared with the race's own 2025 scores. The blind years 2019-2024 were not downloaded
+again, so they are not rescored here. The live forecast code was then checked against the frozen model's own 2025
+forecasts on three days per category.
+Full logs: fog_freeze_log.txt, rain_freeze_log.txt, snow_freeze_log.txt.
+
+FINAL TEST YEAR 2025, OURS (multi-size Complexity): race / this freeze
+                    station-nights       AUC              Brier skill       CSI (warning score)   NOAA's best CSI (this freeze)
+Dense fog           129,614 / 129,614    0.922 / 0.922    0.164 / 0.164     0.270 / 0.269         0.204
+Heavy rain          132,053 / 132,053    0.971 / 0.971    0.225 / 0.225     0.257 / 0.253         0.239
+Snow                 76,395 /  76,395    0.990 / 0.990    0.315 / 0.317     0.338 / 0.331         0.289
+
+READING
+- The test sets are identical in size to the races'.
+- Ranking (AUC) and accuracy (Brier skill) match the races to three decimals, except snow Brier skill (0.317 here, 0.315
+  in the race).
+- The warning score (CSI) is 0.001 to 0.007 lower than in the races. CSI depends on a yes/no cut-off chosen on 2017-2018;
+  the cut-off landed at a slightly different point in this run. The app shows the chance itself and does not use the cut-off.
+- In all three, ours still scores above both NOAA forecasts on AUC, Brier skill and CSI in 2025.
+- NOAA's raw rows (as issued) are identical to the races' in every category. NOAA's rescaled rows differ by a few counts
+  (for example fog MOS rescaled: 1,515 hits here, 1,513 in the race).
+- This is a close reproduction, not a bit-for-bit copy: small numeric differences between the two runs remain.
+
+LIVE CODE CHECK (largest difference between the live forecast code and the frozen model's own forecast, as a probability)
+Dense fog   2025-01-01, 2025-05-02, 2025-08-31:  0.00000015
+Heavy rain  2025-01-01, 2025-05-02, 2025-08-31:  0.00000018
+Snow        2025-01-01, 2025-03-12, 2025-10-22:  0.00000021
+
+NOT FROZEN YET
+Hail and severe wind (the Storm Prediction Center races) use differently built scripts and are not frozen yet.
+The app shows NOAA for those two until they are.
