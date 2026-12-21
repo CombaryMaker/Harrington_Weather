@@ -30,6 +30,7 @@ Go through every function of the live app and confirm it works.
      heat, cold and fire.
    - Radar and cloud cover: on/off; both refresh about every 5 minutes.
    - Tap a coloured area: the pop-up names the hazard, its source (Harrington or NOAA) and its time.
+     Harrington pop-ups give the chance and what it is a chance of.
    - Zoom buttons, the locate button, the scale bar; interstates and highways show when zoomed in.
    - Status line at the bottom; the Layers and About buttons; choices are remembered after a reload.
    - Where to test: an Android phone (Chrome), an iPhone (Safari), and desktop Chrome, Firefox and Edge.
@@ -85,6 +86,7 @@ Wording and behaviour
    - Plain language for the public. No jargon.
    - Defaults stay as they are: Harrington for fog, snow, heavy rain, severe wind and hail; NOAA for everything else.
      A Harrington forecast is shown only while its forecast window is current, otherwise NOAA is shown.
+     Active National Weather Service warnings are always shown, in either mode.
    - Each weather type keeps its own colour family, light for minor and dark for severe.
    - The base map stays free (OpenFreeMap) and must show highways and interstates.
 
