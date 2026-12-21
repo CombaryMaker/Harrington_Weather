@@ -1,10 +1,13 @@
-station-nights with truth 382052 snow nights 2470 | climatology nights 726966 63 s
-MOS station-nights 235744 | HRRR days 1013 of 2335 98 s
-rows 364856 learn 138981 choose 144530 blind 76395 final 76395 snow rate 0.0064 98 s
-size point: lines {'precip': 0.975, 'snow': 0.977, 'elevation temps': 0.93, 'ice': 0.792, 'moisture/storms': 0.984, 'ground': 0.925, 'flow': 0.948} stack AUC 0.9878 139 s
-size 9 km: lines {'precip': 0.974, 'snow': 0.98, 'elevation temps': 0.932, 'ice': 0.798, 'moisture/storms': 0.985, 'ground': 0.936, 'flow': 0.943} stack AUC 0.989 180 s
-size 33 km: lines {'precip': 0.975, 'snow': 0.983, 'elevation temps': 0.928, 'ice': 0.81, 'moisture/storms': 0.984, 'ground': 0.959, 'flow': 0.927} stack AUC 0.989 220 s
-size 93 km: lines {'precip': 0.979, 'snow': 0.984, 'elevation temps': 0.929, 'ice': 0.824, 'moisture/storms': 0.987, 'ground': 0.962, 'flow': 0.943} stack AUC 0.9892 259 s
+inputs: HRRR day files 1061, asos files 480, mos files 1152
+HRRR days with a one-off gap, fetched again: 2015-01-02 2015-01-03 2015-01-28 2015-01-31 2015-02-16 2015-02-18 2015-03-01 2015-03-03 2015-03-06 2015-03-07 2015-03-30 2015-10-02 2015-10-22 2016-01-18 2016-01-19 2016-01-21 2016-01-22 2016-02-02 2016-02-10 2016-03-06 2016-03-11 2016-03-18 2016-03-21 2016-10-05 2016-10-21 2016-11-02 2016-11-05 2016-11-07 2016-11-11 2016-11-24 2016-11-26 2016-11-29 2016-12-14 2016-12-31 2017-01-31 2017-02-02 2017-02-03 2017-02-26 2017-03-04 2017-03-11 2017-03-14 2017-04-27 2017-11-16 2017-12-25 2017-12-29 2018-01-29 2018-04-10
+HRRR days still with a one-off gap after the second fetch: 2015-01-02 2015-01-03 2015-01-28 2015-01-31 2015-02-16 2015-02-18 2015-03-01 2015-03-03 2015-03-06 2015-03-07 2015-03-30 2015-10-02 2015-10-22 2016-01-18 2016-01-19 2016-01-21 2016-01-22 2016-02-02 2016-02-10 2016-03-06 2016-03-11 2016-03-18 2016-03-21 2016-10-05 2016-10-21 2016-11-02 2016-11-05 2016-11-07 2016-11-11 2016-11-24 2016-11-26 2016-11-29 2016-12-14 2016-12-31 2017-01-31 2017-02-02 2017-02-03 2017-02-26 2017-03-04 2017-03-11 2017-03-14 2017-04-27 2017-11-16 2017-12-25 2017-12-29 2018-01-29 2018-04-10
+station-nights with truth 382052 snow nights 2470 | climatology nights 726966 53 s
+MOS station-nights 235744 | HRRR days 1013 of 2335 85 s
+rows 364856 learn 138981 choose 144530 blind 76395 final 76395 snow rate 0.0064 85 s
+size point: lines {'precip': 0.975, 'snow': 0.977, 'elevation temps': 0.93, 'ice': 0.792, 'moisture/storms': 0.984, 'ground': 0.925, 'flow': 0.948} stack AUC 0.9878 118 s
+size 9 km: lines {'precip': 0.974, 'snow': 0.98, 'elevation temps': 0.932, 'ice': 0.798, 'moisture/storms': 0.985, 'ground': 0.936, 'flow': 0.943} stack AUC 0.989 150 s
+size 33 km: lines {'precip': 0.975, 'snow': 0.983, 'elevation temps': 0.928, 'ice': 0.81, 'moisture/storms': 0.984, 'ground': 0.959, 'flow': 0.927} stack AUC 0.989 183 s
+size 93 km: lines {'precip': 0.979, 'snow': 0.984, 'elevation temps': 0.929, 'ice': 0.824, 'moisture/storms': 0.987, 'ground': 0.962, 'flow': 0.943} stack AUC 0.9892 215 s
 
 === SNOW RACE (0.10 in melted, with snow reported) ===
                                         method    AUC  Brier_skill_vs_climatology    CSI  hit_rate  false_alarm_ratio  hits  false_alarms  misses
@@ -16,23 +19,23 @@ FINAL 2025: NOAA HRRR 18Z snow water, rescaled 0.9558                      0.171
           FINAL 2025: Ours, station point only 0.9878                      0.3097 0.3322    0.5996             0.5732   283           380     189
        FINAL 2025: Ours, multi-size Complexity 0.9903                      0.3174 0.3307    0.6123             0.5818   289           402     183
                    FINAL 2025: NOAA MOS + ours 0.9916                      0.3561 0.3651    0.6335             0.5372   299           347     173
-done 262 s
-frozen model saved /home/runner/work/Harrington_Weather/Harrington_Weather/frozen/snow.joblib oof models 32 sets 8 263 s
+done 217 s
+frozen model saved /home/runner/work/Harrington_Weather/Harrington_Weather/frozen/snow.joblib oof models 32 sets 8 218 s
 size point done
 size 9 km done
 size 33 km done
 size 93 km done
-snow 2025-01-01 stations 384 max chance 0.394 0.2 s
+snow 2025-01-01 stations 384 max chance 0.394 0.1 s
 CHECK vs race forecast for 2025-01-01 stations 365 max difference 2.086162567138672e-07
 size point done
 size 9 km done
 size 33 km done
 size 93 km done
-snow 2025-03-12 stations 384 max chance 0.717 0.2 s
+snow 2025-03-12 stations 384 max chance 0.717 0.1 s
 CHECK vs race forecast for 2025-03-12 stations 367 max difference 1.7881393432617188e-07
 size point done
 size 9 km done
 size 33 km done
 size 93 km done
-snow 2025-10-22 stations 384 max chance 0.157 0.2 s
+snow 2025-10-22 stations 384 max chance 0.157 0.1 s
 CHECK vs race forecast for 2025-10-22 stations 360 max difference 5.960464477539063e-08
