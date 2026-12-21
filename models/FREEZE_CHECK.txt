@@ -66,11 +66,12 @@ READING
   0.500), as in the race. The warning score is 0.390 against 0.391 for SPC rescaled: in the race it was a tie at 0.391,
   here SPC is ahead by 0.001. Hits 1,809 and false alarms 1,505 here (1,834 and 1,555 in the race); SPC rescaled: 2,013 and 2,014.
 - Hail 2 inch+ and wind 65 kt+ are frozen in the same model files but are not shown in the app (not clean wins in the races).
-- Close reproduction, not a bit-for-bit copy. The same freeze run on two different machines gave identical tables, so the
-  small differences from the races come from the inputs, not from the software. One known difference: the hail climatology
-  row scores AUC 0.8514 here and 0.8511 in the race (same hits, false alarms and misses), so the rebuilt grid file's
-  2005-2014 hail days differ very slightly from the race's file, which was not kept. Which HRRR days the race's own
-  downloads were missing in 2015-2018 is not recorded either.
+- Close reproduction, not a bit-for-bit copy. The hail freeze was also run on a second machine: the 1-inch area rows
+  agreed to four decimals, other rows differed slightly (2-inch area CSI 0.2344 and 0.2357), so a small part of the
+  difference from the races is numerical. One known input difference: the hail climatology row scores AUC 0.8514 here
+  and 0.8511 in the race (same hits, false alarms and misses), so the rebuilt grid file's 2005-2014 hail days differ very
+  slightly from the race's file, which was not kept. Which HRRR days the race's own downloads were missing in 2015-2018
+  is not recorded either.
 
 LIVE CODE CHECK (largest difference between the live forecast code and the frozen model's own forecast, as a probability)
 Five days each (2025-01-10, 05-15, 06-20, 08-05, 11-02):  hail 0.00000024   severe wind 0.00000060
