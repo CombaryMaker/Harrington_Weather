@@ -111,8 +111,17 @@ function oursWindow(cat) {
 }
 function windowText(w) {
   const tm = d => d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-  return `${w.from.toLocaleDateString([], { weekday: 'short' })} ${tm(w.from)} to ${tm(w.to)}`;
+  const wd = d => d.toLocaleDateString([], { weekday: 'short' });
+  return `${wd(w.from)} ${tm(w.from)} to ${wd(w.to) === wd(w.from) ? '' : wd(w.to) + ' '}${tm(w.to)}`;
 }
+// What each Harrington chance means, exactly as it was scored in the races.
+const OURS_WHAT = {
+  fog: 'dense fog (visibility under half a mile)',
+  snow: 'snow (about an inch or more)',
+  rain: 'heavy rain (half an inch or more)',
+  wind: 'severe thunderstorm wind somewhere in this region',
+  hail: 'hail an inch or larger somewhere in this region',
+};
 function buildWx() {
   // Combine all sources into one collection according to the user's choices.
   const out = [];
@@ -126,7 +135,7 @@ function buildWx() {
     if (w) {
       const sub = windowText(w);
       for (const f of oursFC.features) if (f.properties.cat === c.id)
-        push(f, c.id, oursSev(f.properties.p), 'Harrington', `${c.name}: ${Math.round(f.properties.p * 100)}% chance`, sub);
+        push(f, c.id, oursSev(f.properties.p), 'Harrington', `${Math.round(f.properties.p * 100)}% chance of ${OURS_WHAT[c.id]}`, sub);
       continue;
     }
     // No current Harrington forecast for this category: NOAA is shown so the map is never blank or out of date.

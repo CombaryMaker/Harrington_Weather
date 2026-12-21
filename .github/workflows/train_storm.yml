@@ -1,0 +1,99 @@
+# Harrington Weather - one-time freeze of the hail or severe wind race model (run by hand from the Actions tab).
+# Uses the HRRR 11 UTC inputs downloaded by the storm_inputs job, downloads the Storm Prediction Center data the race
+# used, trains exactly as raced (race/hail/hail_rt_noyday.py or race/wind/wind_rt.py, unchanged) on the learn years
+# 2015-2016 and settings years 2017-2018, saves models/<category>.joblib with its SHA-256, and checks that the live
+# forecast code reproduces the race's own 2025 forecasts. Patent Pending.
+#
+# Security: only the last job (publish) may write to the repository, and it runs no outside code.
+# Actions are pinned to exact commits and Python packages to exact, hash-checked versions.
+name: train_storm
+on:
+  workflow_dispatch:
+    inputs:
+      category:
+        description: 'Which race model to freeze'
+        required: true
+        type: choice
+        options: [hail, wind]
+      inputs_run:
+        description: 'Number of the storm_inputs run whose HRRR downloads are used'
+        required: true
+permissions: {}
+concurrency:
+  group: train-${{ inputs.category }}
+  cancel-in-progress: false
+env:
+  CAT: ${{ inputs.category }}
+  INPUTS_RUN: ${{ inputs.inputs_run }}
+jobs:
+  freeze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - run: pip install --require-hashes -r pipeline/requirements.txt
+      - name: Check the run number
+        run: |
+          [[ "$INPUTS_RUN" =~ ^[0-9]+$ ]] || { echo "inputs_run must be a run number"; exit 1; }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: 'storm-hrrr-*'
+          path: work/hail
+          merge-multiple: true
+          run-id: ${{ inputs.inputs_run }}
+          github-token: ${{ github.token }}
+      - name: Storm Prediction Center reports and outlooks
+        run: |
+          echo "HRRR day files: snapshots $(ls work/hail/hrrr_rt | wc -l), storm hours $(ls work/hail/hrrr_cells | wc -l), fine $(ls work/hail/hrrr_fine | wc -l)"
+          bash pipeline/storm_spc.sh work
+      - name: Train as raced and freeze
+        run: |
+          set -o pipefail
+          mkdir -p frozen && cd "work/$CAT"
+          python ../../pipeline/freeze.py "$CAT" "../../frozen/$CAT.joblib" | tee "../../frozen/${CAT}_freeze_log.txt"
+          cd ../../frozen && sha256sum "$CAT.joblib" | cut -d' ' -f1 > "$CAT.joblib.sha256"
+      - name: Check live code against the race's 2025 forecasts
+        run: |
+          set -o pipefail
+          cd "work/$CAT"
+          for d in 2025-01-10 2025-05-15 2025-06-20 2025-08-05 2025-11-02; do
+            python ../../pipeline/live_storm.py "$CAT" "$d" "../../frozen/$CAT.joblib" /tmp/chk.csv check | tee -a "../../frozen/${CAT}_freeze_log.txt"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: frozen-model
+          path: frozen/
+          retention-days: 7
+          if-no-files-found: error
+  publish:
+    needs: freeze
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: frozen-model
+          path: incoming
+      - name: Check the model's SHA-256, then save it
+        run: |
+          cd incoming
+          [ "$(ls | sort | tr '\n' ' ')" = "$CAT.joblib $CAT.joblib.sha256 ${CAT}_freeze_log.txt " ] || { echo "unexpected files"; exit 1; }
+          [ "$(sha256sum "$CAT.joblib" | cut -d' ' -f1)" = "$(cut -d' ' -f1 "$CAT.joblib.sha256")" ] || { echo "SHA-256 mismatch"; exit 1; }
+          [ "$(stat -c %s "$CAT.joblib")" -lt 90000000 ] || { echo "model too large"; exit 1; }
+          cd .. && mkdir -p models && mv incoming/* models/ && rmdir incoming
+          git config user.name "harrington-weather-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add models/
+          git commit -m "Frozen $CAT model"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 7; done; exit 1

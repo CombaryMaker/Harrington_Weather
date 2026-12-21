@@ -1,5 +1,7 @@
-# Harrington Weather - tonight's Harrington forecasts for the app, from the frozen race models.
-# Runs after NOAA's HRRR 18 UTC run is out (about 19:30 UTC), the same input the races used. Patent Pending.
+# Harrington Weather - the day's Harrington forecasts for the app, from the frozen race models.
+#   hail, severe wind:      after NOAA's HRRR 11 UTC run is out (about 12:30 UTC), the input the races used
+#   fog, heavy rain, snow:  after NOAA's HRRR 18 UTC run is out (about 19:30 UTC), the input the races used
+# pipeline/plan.py decides what to compute in each run; forecasts already published are carried over. Patent Pending.
 #
 # Security: the job that runs outside packages (compute) can only read the repository. The job that may write (publish)
 # runs no outside code: it checks the new forecast file with the Python standard library and commits it.
@@ -7,6 +9,8 @@
 name: forecast
 on:
   schedule:
+    - cron: '50 12 * * *'
+    - cron: '50 13 * * *'
     - cron: '50 19 * * *'
     - cron: '50 20 * * *'
   workflow_dispatch:
@@ -28,19 +32,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install --require-hashes -r pipeline/requirements.txt
-      - name: Forecast each frozen category
-        run: |
-          # the newest day whose HRRR 18 UTC run is complete
-          if [ "$(date -u +%H%M)" -ge 1940 ]; then DAY=$(date -u +%Y-%m-%d); else DAY=$(date -u -d yesterday +%Y-%m-%d); fi
-          MON=$(date -u -d "$DAY" +%-m); mkdir -p out
-          for cat in fog rain snow; do
-            [ -f "models/$cat.joblib" ] || { echo "$cat: no frozen model yet"; continue; }
-            if [ "$cat" = snow ] && [ "$MON" -ge 5 ] && [ "$MON" -le 9 ]; then echo "snow: warm season, not forecast"; continue; fi
-            rm -rf w && mkdir w && cp "race/$cat/stations.csv" w/
-            ( cd w && DAYS="$DAY" python ../pipeline/run_race_tool.py hrrr "$cat" 2000 2000 \
-                && python ../pipeline/live.py "$cat" "$DAY" "../models/$cat.joblib" "../out/$cat.csv" ) || echo "$cat: no forecast made"
-          done
-          python pipeline/build_hexes.py out incoming "$DAY" "$(date -u +%Y-%m-%dT%H:%MZ)"
+      - name: Compute the forecasts that are due
+        run: bash pipeline/forecast_run.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: forecast

@@ -2,14 +2,15 @@
 # Design: Michael Hugh Harrington (Sets, cascades, multi-line, multi-size Complexity). Patent Pending.
 # Measured model outputs only: every hex value is a forecast probability produced by the frozen race models.
 #
-# Usage: python build_hexes.py <in folder> <out folder> <forecast day YYYY-MM-DD (UTC date of the HRRR run)> [run time]
-# Input: one CSV per category in the in folder, written by live.py:
-#   station categories (fog, snow, rain): columns lat, lon, p
-#   area categories (hail, wind; 2.5-degree areas): columns lat0, lon0, lat1, lon1, p
+# Usage: python build_hexes.py <in folder> <out folder> <run time YYYY-MM-DDTHH:MMZ> [published data folder]
+# Input: one CSV per forecast in the in folder, named <category>_<YYYY-MM-DD>.csv (the UTC date of the HRRR run):
+#   station categories (fog, snow, rain; written by live.py):       columns lat, lon, p
+#   area categories (hail, wind; written by live_storm.py):         columns lat0, lon0, lat1, lon1, p  (2.5-degree areas)
 # Output: harrington.geojson (hex cells, properties cat and p) and harrington_meta.json (run time and, per category,
 # the forecast window; the app stops showing a category when its window has ended).
+# Categories not computed in this run are carried over from the published data folder while their window is still open.
 # Hex cells use the open H3 grid (resolution 3, about 12,000 square km per cell).
-import csv, json, os, sys, datetime as dtm
+import csv, json, os, re, sys, glob, datetime as dtm
 import h3
 
 RES = 3
@@ -18,9 +19,13 @@ WINDOWS = {
     'fog': (30, 36),    # 06-12 UTC next morning (midnight to 6 am Central): dense fog
     'snow': (24, 30),   # 00-06 UTC (6 pm to midnight Central): snow, about an inch or more
     'rain': (24, 30),   # 00-06 UTC (6 pm to midnight Central): half an inch of rain or more
-    'wind': (12, 36),   # 12 UTC to 12 UTC: severe thunderstorm wind
-    'hail': (12, 36),   # 12 UTC to 12 UTC: hail one inch and larger
+    'wind': (12, 36),   # 12 UTC to 12 UTC: severe thunderstorm wind in the 2.5-degree area
+    'hail': (12, 36),   # 12 UTC to 12 UTC: hail one inch and larger in the 2.5-degree area
 }
+ISO = '%Y-%m-%dT%H:%MZ'
+def window(cat, day):
+    day0 = dtm.datetime.combine(day, dtm.time(0), dtm.timezone.utc); h0, h1 = WINDOWS[cat]
+    return {'from': (day0 + dtm.timedelta(hours=h0)).strftime(ISO), 'to': (day0 + dtm.timedelta(hours=h1)).strftime(ISO)}
 
 def station_cells(rows):
     # Each station fills its own cell and the ring around it. A cell holding a station keeps that
@@ -35,6 +40,7 @@ def station_cells(rows):
     return {c: v[1] for c, v in best.items()}
 
 def area_cells(rows):
+    # Each hex cell whose centre lies in a 2.5-degree area takes that area's chance.
     best = {}
     for r in rows:
         la0, lo0, la1, lo1 = (float(r[k]) for k in ('lat0', 'lon0', 'lat1', 'lon1')); p = float(r['p'])
@@ -43,27 +49,42 @@ def area_cells(rows):
             best[c] = max(best.get(c, 0.0), p)
     return best
 
-def main(indir, outdir, day, run_time=None):
-    day0 = dtm.datetime.combine(dtm.date.fromisoformat(day), dtm.time(0), dtm.timezone.utc)
-    iso = lambda h: (day0 + dtm.timedelta(hours=h)).strftime('%Y-%m-%dT%H:%MZ')
-    feats = []; cats = {}
-    for cat, (h0, h1) in WINDOWS.items():
-        fn = os.path.join(indir, f'{cat}.csv')
-        if not os.path.exists(fn): continue
+def main(indir, outdir, run_time, published=None):
+    now = dtm.datetime.strptime(run_time, ISO).replace(tzinfo=dtm.timezone.utc)
+    feats = []; cats = {}; days = []
+    for fn in sorted(glob.glob(os.path.join(indir, '*.csv'))):
+        m = re.fullmatch(r'([a-z]+)_(\d{4}-\d{2}-\d{2})\.csv', os.path.basename(fn))
+        if not m or m.group(1) not in WINDOWS: continue
+        cat, day = m.group(1), dtm.date.fromisoformat(m.group(2))
         rows = list(csv.DictReader(open(fn)))
         if not rows: continue
-        cats[cat] = {'from': iso(h0), 'to': iso(h1)}
+        cats[cat] = window(cat, day); days.append(str(day))
         cells = area_cells(rows) if 'lat0' in rows[0] else station_cells(rows)
         for c, p in cells.items():
             if not (0.10 <= p <= 1.0): continue  # the app shows nothing below a 10% chance
             ring = [(round(lng, 4), round(lat, 4)) for lat, lng in h3.cell_to_boundary(c)]; ring.append(ring[0])
             feats.append({'type': 'Feature', 'geometry': {'type': 'Polygon', 'coordinates': [ring]},
                           'properties': {'cat': cat, 'p': round(p, 3)}})
+    new = sorted(cats); old_meta = None
+    if published:
+        try:
+            old_meta = json.load(open(os.path.join(published, 'harrington_meta.json')))
+            old_fc = json.load(open(os.path.join(published, 'harrington.geojson')))
+            for cat, w in old_meta.get('cats', {}).items():
+                if cat in cats or cat not in WINDOWS: continue
+                if now >= dtm.datetime.strptime(w['to'], ISO).replace(tzinfo=dtm.timezone.utc): continue   # window over: dropped
+                cats[cat] = {'from': w['from'], 'to': w['to']}
+                feats += [{'type': 'Feature', 'geometry': f['geometry'], 'properties': {'cat': cat, 'p': f['properties']['p']}}
+                          for f in old_fc['features'] if f['properties'].get('cat') == cat]
+        except (OSError, ValueError, KeyError, TypeError): old_meta = None
+    # with nothing new computed, the published run time and day stay as they were
+    keep_old = not new and old_meta is not None and isinstance(old_meta.get('run'), str) and isinstance(old_meta.get('day'), str)
+    meta = {'run': old_meta['run'] if keep_old else run_time, 'day': old_meta['day'] if keep_old else (max(days) if days else run_time[:10]),
+            'cells': len(feats), 'cats': {c: cats[c] for c in WINDOWS if c in cats}}
     os.makedirs(outdir, exist_ok=True)
     json.dump({'type': 'FeatureCollection', 'features': feats}, open(os.path.join(outdir, 'harrington.geojson'), 'w'), separators=(',', ':'))
-    run = run_time or dtm.datetime.now(dtm.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
-    json.dump({'run': run, 'day': day, 'cells': len(feats), 'cats': cats}, open(os.path.join(outdir, 'harrington_meta.json'), 'w'))
-    print('hex cells written:', len(feats), 'categories:', list(cats))
+    json.dump(meta, open(os.path.join(outdir, 'harrington_meta.json'), 'w'))
+    print('hex cells written:', len(feats), '| new:', new, '| carried over:', [c for c in cats if c not in new])
 
 if __name__ == '__main__':
     main(*sys.argv[1:])

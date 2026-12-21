@@ -6,3 +6,6 @@ requests
 eccodes
 joblib
 h3
+pyshp
+pyproj
+shapely
