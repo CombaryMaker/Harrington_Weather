@@ -136,6 +136,12 @@ function buildWx() {
       const sub = windowText(w);
       for (const f of oursFC.features) if (f.properties.cat === c.id)
         push(f, c.id, oursSev(f.properties.p), 'Harrington', `${Math.round(f.properties.p * 100)}% chance of ${OURS_WHAT[c.id]}`, sub);
+      // Safety: active National Weather Service warnings stay on the map while a Harrington forecast is shown.
+      for (const f of alertsFC.features) {
+        const cl = classifyAlert(f.properties.prod_type); if (!cl || cl.sev < 3 || !cl.cats.includes(c.id)) continue;
+        const exp = Date.parse(f.properties.expiration);
+        push(f, c.id, cl.sev, 'NOAA NWS', f.properties.prod_type, isFinite(exp) ? 'Until ' + new Date(exp).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' }) : '');
+      }
       continue;
     }
     // No current Harrington forecast for this category: NOAA is shown so the map is never blank or out of date.

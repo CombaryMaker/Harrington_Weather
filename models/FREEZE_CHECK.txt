@@ -39,6 +39,38 @@ Dense fog   2025-01-01, 2025-05-02, 2025-08-31:  0.00000015
 Heavy rain  2025-01-01, 2025-05-02, 2025-08-31:  0.00000018
 Snow        2025-01-01, 2025-03-12, 2025-10-22:  0.00000021
 
-NOT FROZEN YET
-Hail and severe wind (the Storm Prediction Center races) use differently built scripts and are not frozen yet.
-The app shows NOAA for those two until they are.
+=====================================================================================================================
+HAIL AND SEVERE WIND (the Storm Prediction Center races), frozen 20 Dec 2026 (21 Dec UTC)
+
+WHAT WAS DONE
+The race scripts (race/hail/hail_rt_noyday.py, race/wind/wind_rt.py, unchanged) were run again on the same public inputs
+for the learn years (2015-2016), settings years (2017-2018) and final test year (2025): NOAA HRRR 11 UTC run (fetched
+again from NOAA's archive by the race fetch scripts), the SPC report database, SPC's 2025 preliminary daily reports and
+SPC's 13 UTC Day 1 outlooks. The blind years 2019-2024 were not downloaded again and are not rescored here.
+The small grid file the scripts read (feats12.npz: 2.5-degree grid, the 142 hail-prone areas, 2005-2014 hail days for
+climatology) was rebuilt from the SPC hail database with the rule in the race history; the reanalysis is not needed for it.
+Full logs: hail_freeze_log.txt, wind_freeze_log.txt.
+
+FINAL TEST YEAR 2025, 2.5-DEGREE AREAS (51,688 area-days: 364 days with an SPC outlook x 142 areas)
+OURS (multi-size Complexity + fine): race / this freeze            NOAA SPC 13 UTC outlook in this freeze: rescaled to area / raw as issued
+                     AUC              Brier skill       CSI (warning score)        AUC             Brier skill     CSI
+Hail, 1 inch+        0.966 / 0.966    0.293 / 0.292     0.350 / 0.349              0.899 / 0.894   0.260 / 0.088   0.346 / 0.307
+Severe wind (any)    0.946 / 0.946    0.291 / 0.291     0.391 / 0.390              0.859 / 0.853   0.274 / 0.017   0.391 / 0.331
+
+READING
+- NOAA's rows (raw as issued and rescaled) are identical to the races' in every column for wind, and for hail except the
+  fourth decimal of one Brier skill, so the test days, the truth and the outlooks are the same as in the races.
+- Hail: ours is above the SPC outlook on ranking, accuracy and warning score in 2025, as in the race. Hits 887 and false
+  alarms 1,004 here (880 and 972 in the race); SPC rescaled: 967 and 1,256.
+- Severe wind: ours is above the SPC outlook on ranking and accuracy and has the lower false-alarm ratio (0.454 against
+  0.500), as in the race. The warning score is 0.390 against 0.391 for SPC rescaled: in the race it was a tie at 0.391,
+  here SPC is ahead by 0.001. Hits 1,809 and false alarms 1,505 here (1,834 and 1,555 in the race); SPC rescaled: 2,013 and 2,014.
+- Hail 2 inch+ and wind 65 kt+ are frozen in the same model files but are not shown in the app (not clean wins in the races).
+- Close reproduction, not a bit-for-bit copy. The same freeze run on two different machines gave identical tables, so the
+  small differences from the races come from the inputs, not from the software. One known difference: the hail climatology
+  row scores AUC 0.8514 here and 0.8511 in the race (same hits, false alarms and misses), so the rebuilt grid file's
+  2005-2014 hail days differ very slightly from the race's file, which was not kept. Which HRRR days the race's own
+  downloads were missing in 2015-2018 is not recorded either.
+
+LIVE CODE CHECK (largest difference between the live forecast code and the frozen model's own forecast, as a probability)
+Five days each (2025-01-10, 05-15, 06-20, 08-05, 11-02):  hail 0.00000024   severe wind 0.00000060
