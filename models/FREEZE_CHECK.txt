@@ -26,6 +26,14 @@ READING
   (for example fog MOS rescaled: 1,515 hits here, 1,513 in the race).
 - This is a close reproduction, not a bit-for-bit copy: small numeric differences between the two runs remain.
 
+ROW COUNTS AGAINST THE RACE LOG (snow is the only race whose log lists them)
+Snow: learn 138,981 here and in the race; final 2025 76,395 here and in the race; settings years 144,530 here against
+144,882 in the race (352 fewer, 0.24%). The cause was not found. Checked: the HRRR days missing here are missing from
+NOAA's archive (12 whole days in the 2017-2018 cold seasons, fetched three times); the 16 stations without MOS in
+2017-2018 have none at the source; no station report file is cut short. The station-data site was limiting requests
+during the downloads, and the freeze job repeats each download until none is missing. The settings rows set only the
+final rescaling and the yes/no cut-off, which is where the small CSI differences above come from.
+
 LIVE CODE CHECK (largest difference between the live forecast code and the frozen model's own forecast, as a probability)
 Dense fog   2025-01-01, 2025-05-02, 2025-08-31:  0.00000015
 Heavy rain  2025-01-01, 2025-05-02, 2025-08-31:  0.00000018
