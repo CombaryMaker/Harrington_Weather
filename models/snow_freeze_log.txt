@@ -1,0 +1,38 @@
+station-nights with truth 382052 snow nights 2470 | climatology nights 726966 63 s
+MOS station-nights 235744 | HRRR days 1013 of 2335 98 s
+rows 364856 learn 138981 choose 144530 blind 76395 final 76395 snow rate 0.0064 98 s
+size point: lines {'precip': 0.975, 'snow': 0.977, 'elevation temps': 0.93, 'ice': 0.792, 'moisture/storms': 0.984, 'ground': 0.925, 'flow': 0.948} stack AUC 0.9878 139 s
+size 9 km: lines {'precip': 0.974, 'snow': 0.98, 'elevation temps': 0.932, 'ice': 0.798, 'moisture/storms': 0.985, 'ground': 0.936, 'flow': 0.943} stack AUC 0.989 180 s
+size 33 km: lines {'precip': 0.975, 'snow': 0.983, 'elevation temps': 0.928, 'ice': 0.81, 'moisture/storms': 0.984, 'ground': 0.959, 'flow': 0.927} stack AUC 0.989 220 s
+size 93 km: lines {'precip': 0.979, 'snow': 0.984, 'elevation temps': 0.929, 'ice': 0.824, 'moisture/storms': 0.987, 'ground': 0.962, 'flow': 0.943} stack AUC 0.9892 259 s
+
+=== SNOW RACE (0.10 in melted, with snow reported) ===
+                                        method    AUC  Brier_skill_vs_climatology    CSI  hit_rate  false_alarm_ratio  hits  false_alarms  misses
+     FINAL 2025: Climatology (station x month) 0.7950                      0.0000 0.0548    0.0975             0.8886    46           367     426
+             FINAL 2025: NOAA GFS MOS 18Z, raw 0.7757                     -0.4045 0.2890    0.5572             0.6248   263           438     209
+        FINAL 2025: NOAA GFS MOS 18Z, rescaled 0.9835                      0.2318 0.2815    0.5911             0.6504   279           519     193
+     FINAL 2025: NOAA HRRR 18Z snow water, raw 0.7683                     -0.4218 0.2810    0.5424             0.6317   256           439     216
+FINAL 2025: NOAA HRRR 18Z snow water, rescaled 0.9558                      0.1719 0.2575    0.5847             0.6849   276           600     196
+          FINAL 2025: Ours, station point only 0.9878                      0.3097 0.3322    0.5996             0.5732   283           380     189
+       FINAL 2025: Ours, multi-size Complexity 0.9903                      0.3174 0.3307    0.6123             0.5818   289           402     183
+                   FINAL 2025: NOAA MOS + ours 0.9916                      0.3561 0.3651    0.6335             0.5372   299           347     173
+done 262 s
+frozen model saved /home/runner/work/Harrington_Weather/Harrington_Weather/frozen/snow.joblib oof models 32 sets 8 263 s
+size point done
+size 9 km done
+size 33 km done
+size 93 km done
+snow 2025-01-01 stations 384 max chance 0.394 0.2 s
+CHECK vs race forecast for 2025-01-01 stations 365 max difference 2.086162567138672e-07
+size point done
+size 9 km done
+size 33 km done
+size 93 km done
+snow 2025-03-12 stations 384 max chance 0.717 0.2 s
+CHECK vs race forecast for 2025-03-12 stations 367 max difference 1.7881393432617188e-07
+size point done
+size 9 km done
+size 33 km done
+size 93 km done
+snow 2025-10-22 stations 384 max chance 0.157 0.2 s
+CHECK vs race forecast for 2025-10-22 stations 360 max difference 5.960464477539063e-08
