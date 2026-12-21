@@ -1,0 +1,97 @@
+TYSON'S TASKS - Harrington Weather (Patent Pending)
+For: Tyson Popynick        Project owner: Michael Hugh Harrington
+Draft of 20 Dec 2026. Michael sets the order of work and has the final say on every change.
+
+THE PROJECT
+Harrington Weather is a free public weather map. It shows NOAA radar, cloud cover and alerts, plus Harrington forecasts
+for the weather types where they beat NOAA's own guidance in blind tests (fog, snow, heavy rain, severe wind, hail).
+Live app:  https://combarymaker.github.io/Harrington_Weather/
+Code:      https://github.com/CombaryMaker/Harrington_Weather
+Read README.txt and SECURITY.md first.
+
+The app is a plain static page: index.html, app.css, app.js, with the MapLibre map library in vendor/. No framework,
+no build step. The forecast side (race/, pipeline/, models/, the GitHub jobs) makes one data file a day that the app reads.
+Your work is the app side.
+
+HOW WE WORK
+1. Michael adds you to the repository as a collaborator with write access. Accept the invitation GitHub sends you.
+2. Make one branch per task. Do not push straight to "main": the live app is served from main, so every change
+   to main goes through a pull request.
+3. Open a pull request to "main" when a task is ready. One task per pull request. Michael reviews and merges.
+4. Bugs, questions and ideas go in GitHub Issues, one issue each.
+To run the app on your own machine: from the repository folder run "python -m http.server 8000" and open
+http://localhost:8000 (opening index.html straight from disk will not work).
+
+YOUR TASKS
+
+A. CHECK FUNCTIONS (start here)
+Go through every function of the live app and confirm it works.
+   - Each weather type: on/off switch; Harrington/NOAA switch; the switch is locked to NOAA for tornado, hurricane,
+     heat, cold and fire.
+   - Radar and cloud cover: on/off; both refresh about every 5 minutes.
+   - Tap a coloured area: the pop-up names the hazard, its source (Harrington or NOAA) and its time.
+   - Zoom buttons, the locate button, the scale bar; interstates and highways show when zoomed in.
+   - Status line at the bottom; the Layers and About buttons; choices are remembered after a reload.
+   - Where to test: an Android phone (Chrome), an iPhone (Safari), and desktop Chrome, Firefox and Edge.
+   - Browser console: no errors and no Content-Security-Policy messages.
+Expected output: one GitHub issue per problem, with the steps to repeat it, the device and browser, what you expected,
+what happened, and a screenshot. Then one closing issue titled "Function check complete" listing what was tested and
+on which devices. If everything passes on a device, say so plainly.
+
+B. EXAMINE LAYOUT
+Review how the app looks and reads, mostly on phones: the Layers panel, the status line, pop-ups, the About box,
+the colour scales against the map (the lightest tones are hard to see), touch-target sizes, small and large screens.
+Expected output: one issue titled "Layout review" with screenshots and a short numbered list of proposed changes.
+Michael picks which to do. Each agreed change is then its own pull request with before and after screenshots.
+
+C. ADD FUNCTIONS
+Proposed list. Michael decides the order, and whether each one is wanted. Ask in an issue before starting anything
+that is not on this list.
+   1. Legend: a small key showing what each colour tone means for the weather types that are switched on.
+   2. Phone install groundwork: app icons (192 and 512 px) in manifest.json and a simple offline shell, as the first
+      step toward the Google Play version.
+   3. Radar loop: play the last hour of radar.
+   4. Opacity sliders for radar and cloud cover.
+   5. Remember the map position between visits.
+   6. Place search (city or ZIP). This needs an outside lookup service, so first open an issue comparing the options;
+      Michael must approve any new outside host before code is written.
+Expected output for each: one pull request that says what was added, how you tested it (devices and browsers),
+and includes screenshots. Keep each pull request small enough to review in one sitting.
+
+RULES
+
+Files you may change or add
+   index.html, app.js, app.css, manifest.json, favicon.svg, and new files that belong to the app (icons, a service
+   worker, extra .js or .css files).
+
+Files you must not change
+   race/  pipeline/  models/  data/  .github/  vendor/  LICENSE.txt  SECURITY.md  README.txt  TysonsTasks.txt
+   If you think one of these needs a change, open an issue and describe it. Do not include it in a pull request.
+
+Security (see SECURITY.md)
+   - The Content-Security-Policy in index.html stays strict. No inline scripts, no inline style attributes,
+     no eval. Styles go in .css files or are set from JavaScript.
+   - No new outside hosts and no new libraries without Michael's approval in an issue. An approved library is copied
+     into vendor/ at a fixed version with its licence file; it is never loaded from a CDN.
+   - Text that comes from outside the app (NOAA, forecast files) is written with textContent, never as HTML.
+     Check outside data before using it.
+   - No analytics, tracking, ads, cookies or accounts. No secrets or keys in the repository.
+
+Wording and behaviour
+   - "Patent Pending" stays where it is shown.
+   - Do not change the accuracy statements or the NOAA wording. Nothing may suggest NOAA made or endorses the app.
+     No NOAA logos.
+   - Measured values only. The app never shows an estimated, placeholder or made-up number.
+   - Plain language for the public. No jargon.
+   - Defaults stay as they are: Harrington for fog, snow, heavy rain, severe wind and hail; NOAA for everything else.
+     A Harrington forecast is shown only while its forecast window is current, otherwise NOAA is shown.
+   - Each weather type keeps its own colour family, light for minor and dark for severe.
+   - The base map stays free (OpenFreeMap) and must show highways and interstates.
+
+CONTRIBUTIONS
+The project is released under the Harrington Weather Prediction and Analysis Public Field-of-Use License
+(LICENSE.txt). By contributing you agree that your contribution may be used in this project under that
+licence. Contributors are credited in README.txt.
+
+CONTACT
+Questions about a task: comment on its issue. Anything else: message Michael.
