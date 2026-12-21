@@ -1,0 +1,38 @@
+station-nights with truth 657512 heavy rain nights 6694 | climatology nights 1257810 47 s
+MOS station-nights 405880 | HRRR days 1732 of 4018 53 s
+rows 624244 learn 234626 choose 248688 blind 132053 final 132053 heavy-rain rate 0.0102 53 s
+size point: lines {'rain': 0.95, 'moisture': 0.922, 'instability': 0.833, 'storms': 0.939, 'wind': 0.882, 'flow': 0.905} stack AUC 0.9649 90 s
+size 9 km: lines {'rain': 0.949, 'moisture': 0.922, 'instability': 0.833, 'storms': 0.942, 'wind': 0.885, 'flow': 0.897} stack AUC 0.9644 126 s
+size 33 km: lines {'rain': 0.954, 'moisture': 0.925, 'instability': 0.833, 'storms': 0.949, 'wind': 0.883, 'flow': 0.886} stack AUC 0.9664 164 s
+size 93 km: lines {'rain': 0.965, 'moisture': 0.924, 'instability': 0.849, 'storms': 0.951, 'wind': 0.883, 'flow': 0.913} stack AUC 0.971 201 s
+
+=== HEAVY RAIN RACE ===
+                                                      method    AUC  Brier_skill_vs_climatology    CSI  hit_rate  false_alarm_ratio  hits  false_alarms  misses
+                   FINAL 2025: Climatology (station x month) 0.7326                      0.0000 0.0227    0.1492             0.9740   171          6403     975
+FINAL 2025: NOAA GFS MOS 18Z, raw (00-06Z category 0.50 in+) 0.7036                     -0.3392 0.2386    0.4136             0.6395   474           841     672
+                      FINAL 2025: NOAA GFS MOS 18Z, rescaled 0.9530                      0.1781 0.2385    0.3874             0.6172   444           716     702
+       FINAL 2025: NOAA HRRR 18Z 00-06Z rain, raw (0.50 in+) 0.6839                     -0.4038 0.2129    0.3743             0.6695   429           869     717
+             FINAL 2025: NOAA HRRR 18Z 00-06Z rain, rescaled 0.9082                      0.1488 0.2115    0.4197             0.7011   481          1128     665
+                        FINAL 2025: Ours, station point only 0.9649                      0.1888 0.2269    0.3988             0.6551   457           868     689
+                     FINAL 2025: Ours, multi-size Complexity 0.9709                      0.2246 0.2532    0.4511             0.6341   517           896     629
+                                 FINAL 2025: NOAA MOS + ours 0.9733                      0.2486 0.2738    0.4599             0.5965   527           779     619
+done 204 s
+frozen model saved /home/runner/work/Harrington_Weather/Harrington_Weather/frozen/rain.joblib oof models 28 sets 8 204 s
+size point done
+size 9 km done
+size 33 km done
+size 93 km done
+rain 2025-01-01 stations 384 max chance 0.117 0.1 s
+CHECK vs race forecast for 2025-01-01 stations 365 max difference 4.470348358154297e-08
+size point done
+size 9 km done
+size 33 km done
+size 93 km done
+rain 2025-05-02 stations 384 max chance 0.625 0.1 s
+CHECK vs race forecast for 2025-05-02 stations 366 max difference 1.7881393432617188e-07
+size point done
+size 9 km done
+size 33 km done
+size 93 km done
+rain 2025-08-31 stations 384 max chance 0.128 0.1 s
+CHECK vs race forecast for 2025-08-31 stations 335 max difference 5.960464477539063e-08
