@@ -1,0 +1,292 @@
+{
+ "rule": "every forecast station within 100 miles of the city",
+ "targets": [
+  "fog",
+  "snow",
+  "rain",
+  "cold",
+  "ice"
+ ],
+ "cities": [
+  {
+   "city": "Seattle",
+   "lat": 47.6062,
+   "lon": -122.3321,
+   "stations": [
+    {
+     "sid": "TCM",
+     "name": "Mc Chord Afb/Tacoma",
+     "st": "WA",
+     "lat": 47.1377,
+     "lon": -122.4765,
+     "miles": 33
+    },
+    {
+     "sid": "NOW",
+     "name": "Port Angeles",
+     "st": "WA",
+     "lat": 48.1413,
+     "lon": -123.414,
+     "miles": 62
+    },
+    {
+     "sid": "BLI",
+     "name": "Bellingham Intl",
+     "st": "WA",
+     "lat": 48.7927,
+     "lon": -122.5375,
+     "miles": 83
+    },
+    {
+     "sid": "HQM",
+     "name": "Hoquiam/Bowerman",
+     "st": "WA",
+     "lat": 46.9712,
+     "lon": -123.9366,
+     "miles": 87
+    }
+   ]
+  },
+  {
+   "city": "Dallas-Fort Worth",
+   "lat": 32.8998,
+   "lon": -97.0403,
+   "stations": [
+    {
+     "sid": "GVT",
+     "name": "Greenville/Majors",
+     "st": "TX",
+     "lat": 33.0678,
+     "lon": -96.0653,
+     "miles": 58
+    },
+    {
+     "sid": "SEP",
+     "name": "Stephenville/Clark",
+     "st": "TX",
+     "lat": 32.2153,
+     "lon": -98.1777,
+     "miles": 81
+    },
+    {
+     "sid": "ACT",
+     "name": "Waco",
+     "st": "TX",
+     "lat": 31.618,
+     "lon": -97.2283,
+     "miles": 89
+    }
+   ]
+  },
+  {
+   "city": "New York",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "stations": [
+    {
+     "sid": "EWR",
+     "name": "Newark Intl",
+     "st": "NJ",
+     "lat": 40.6827,
+     "lon": -74.1693,
+     "miles": 9
+    },
+    {
+     "sid": "TTN",
+     "name": "Trenton/Mercer Co.",
+     "st": "NJ",
+     "lat": 40.2768,
+     "lon": -74.8159,
+     "miles": 52
+    },
+    {
+     "sid": "ABE",
+     "name": "Allentown-Bethlehem",
+     "st": "PA",
+     "lat": 40.6508,
+     "lon": -75.4492,
+     "miles": 76
+    },
+    {
+     "sid": "PHL",
+     "name": "Philadelphia Intl",
+     "st": "PA",
+     "lat": 39.8734,
+     "lon": -75.2266,
+     "miles": 87
+    }
+   ]
+  },
+  {
+   "city": "Chicago",
+   "lat": 41.8781,
+   "lon": -87.6298,
+   "stations": [
+    {
+     "sid": "MDW",
+     "name": "Chicago",
+     "st": "IL",
+     "lat": 41.786,
+     "lon": -87.7524,
+     "miles": 9
+    },
+    {
+     "sid": "SBN",
+     "name": "South Bend",
+     "st": "IN",
+     "lat": 41.7072,
+     "lon": -86.3164,
+     "miles": 69
+    },
+    {
+     "sid": "MKE",
+     "name": "Milwaukee",
+     "st": "WI",
+     "lat": 42.9472,
+     "lon": -87.8967,
+     "miles": 75
+    }
+   ]
+  },
+  {
+   "city": "Madison",
+   "lat": 43.0731,
+   "lon": -89.4012,
+   "stations": [
+    {
+     "sid": "MSN",
+     "name": "Madison",
+     "st": "WI",
+     "lat": 43.1406,
+     "lon": -89.3453,
+     "miles": 5
+    },
+    {
+     "sid": "LNR",
+     "name": "Lone Rock",
+     "st": "WI",
+     "lat": 43.2119,
+     "lon": -90.1798,
+     "miles": 40
+    },
+    {
+     "sid": "MKE",
+     "name": "Milwaukee",
+     "st": "WI",
+     "lat": 42.9472,
+     "lon": -87.8967,
+     "miles": 77
+    }
+   ]
+  },
+  {
+   "city": "Atlanta",
+   "lat": 33.749,
+   "lon": -84.388,
+   "stations": [
+    {
+     "sid": "ATL",
+     "name": "Atlanta Intl Arpt",
+     "st": "GA",
+     "lat": 33.6301,
+     "lon": -84.4418,
+     "miles": 9
+    },
+    {
+     "sid": "MCN",
+     "name": "Macon/Lewis Wilson",
+     "st": "GA",
+     "lat": 32.6928,
+     "lon": -83.6492,
+     "miles": 85
+    }
+   ]
+  },
+  {
+   "city": "Denver",
+   "lat": 39.7392,
+   "lon": -104.9903,
+   "stations": [
+    {
+     "sid": "BKF",
+     "name": "Buckley Angb/Denver",
+     "st": "CO",
+     "lat": 39.7017,
+     "lon": -104.7517,
+     "miles": 13
+    },
+    {
+     "sid": "COS",
+     "name": "Colorado Springs",
+     "st": "CO",
+     "lat": 38.8058,
+     "lon": -104.7008,
+     "miles": 66
+    },
+    {
+     "sid": "LXV",
+     "name": "Leadville/Lake Co.",
+     "st": "CO",
+     "lat": 39.2281,
+     "lon": -106.3161,
+     "miles": 79
+    },
+    {
+     "sid": "CYS",
+     "name": "Cheyenne/Warren Afb",
+     "st": "WY",
+     "lat": 41.1556,
+     "lon": -104.8105,
+     "miles": 98
+    },
+    {
+     "sid": "AKO",
+     "name": "Akron/Washington Co",
+     "st": "CO",
+     "lat": 40.1756,
+     "lon": -103.222,
+     "miles": 98
+    }
+   ]
+  },
+  {
+   "city": "Salt Lake City",
+   "lat": 40.7608,
+   "lon": -111.891,
+   "stations": [
+    {
+     "sid": "SLC",
+     "name": "Salt Lake City Intl",
+     "st": "UT",
+     "lat": 40.78,
+     "lon": -111.97,
+     "miles": 4
+    },
+    {
+     "sid": "PVU",
+     "name": "Provo Muni (Awos)",
+     "st": "UT",
+     "lat": 40.2192,
+     "lon": -111.7234,
+     "miles": 38
+    },
+    {
+     "sid": "U16",
+     "name": "Eagle View",
+     "st": "UT",
+     "lat": 41.05,
+     "lon": -113.0667,
+     "miles": 65
+    },
+    {
+     "sid": "DPG",
+     "name": "Dugway Prvg Ground",
+     "st": "UT",
+     "lat": 40.1974,
+     "lon": -112.935,
+     "miles": 67
+    }
+   ]
+  }
+ ]
+}

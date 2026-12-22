@@ -52,3 +52,11 @@ def main(src, dst):
 
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2])
+    # The city watch log is checked by its own rules (pipeline/watch_pages.py); a log that fails them is left out and
+    # the published log stays as it is.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        import watch_pages
+        watch_pages.accept(sys.argv[1], sys.argv[2])
+    except Exception as e:                      # a problem with the log must never stop the forecasts from being published
+        print('WATCH LOG REFUSED: the check itself failed:', str(e)[:200])

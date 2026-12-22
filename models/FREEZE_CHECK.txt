@@ -121,3 +121,34 @@ stations (none above 6%); the publish check accepted the file (111 hex cells).
 The afternoon HRRR inputs were fetched once for 22 Dec (12 UTC run 65 of 65 fields and its extra layers 20 of 20;
 09 UTC run 6 of 6; 06 UTC run 4 of 4), with the same layout as in the races. Thunderstorms, heat and humidity are
 issued from May, so no afternoon forecast has been published yet.
+
+CITY WATCH LOG CHECKS (22 Dec 2026; pipeline/watch.py, pipeline/watch_pages.py)
+The log covers eight cities through the 27 forecast stations within 100 miles of them, for the five night forecasts.
+
+Cut-offs (pipeline/watch_cuts.json). Each frozen model's freeze log gives how many 2025 rows its yes/no cut-off warned;
+the model file holds its own 2025 forecasts for the same rows; the cut-off is the lowest chance that was still a yes.
+  fog 0.1772 (5,301 yes of 129,614 rows)    snow 0.2360 (691 of 76,395)    heavy rain 0.1852 (1,413 of 132,053)
+  cold 0.3769 (5,516 of 75,919)             freezing rain 0.2367 (247 of 76,894)
+  Checked where the race's station files are at hand (cold, freezing rain): with the recovered cut-off the frozen
+  models score exactly the freeze log's 2025 hits, false alarms and misses (cold 4,654 / 862 / 708; freezing rain
+  104 / 143 / 154). The log holds chances to four decimals; at four decimals one freezing-rain row of 76,894 changes
+  from yes to no, and none for cold.
+
+NOAA's forecast as issued (GFS MOS, 18 UTC cycle). The log's MOS rules were run on the race's own MOS files for 2025 at
+the 27 watch stations and set against the race's arrays and formulas: the same yes/no in 5,300 of 5,300 station-nights
+for cold (339 yes) and 5,300 of 5,300 for freezing rain (12 yes). The fog, snow and rain rules are the same lines as
+in race/fog/fog_rt.py, race/snow/snow_rt.py and race/rain/rain_rt.py; their race MOS files were not at hand to compare.
+
+What happened (station reports). The reports of four 2025 nights (10 Jan, 19 Feb, 15 Nov, 10 Dec) were downloaded again
+and reduced by the log's code: report counts, freezing rain and lowest wind chill equal the race's files in 104 of 104
+station-nights each. For fog, snow and rain, every station-night the race scored on those nights (98, 97 and 97) has
+enough reports in the new download; spot checks of the highest-chance 2025 nights gave events with matching reports
+(for example snow at Milwaukee on 14 Feb 2025: 0.28 inch melted, snow reported; ours 66%, MOS yes).
+
+Real data, night of 21 Dec 2026 (a test, not published): 54 forecasts logged for cold and freezing rain; the next
+morning 50 were scored with NOAA's MOS and the station reports (one event: Leadville, wind chill -7 F, ours 54% yes,
+MOS yes); two stations have no NOAA MOS (Eagle View and Dugway, Utah), and Dugway had too few reports that night.
+
+The publish check: eight ways of changing a published log were tried (a changed chance, a changed yes/no, a removed
+row, a changed outcome, a changed NOAA call, changed text in a closed row, a forecast dated after its window started,
+a station outside the list). All eight were refused; a proper new forecast was accepted.

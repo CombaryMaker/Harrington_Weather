@@ -9,10 +9,15 @@
 name: forecast
 on:
   schedule:
+    # GitHub often starts scheduled jobs late and sometimes skips one, so each forecast has several chances. A run that
+    # finds nothing due only checks the city watch log and stops.
     - cron: '50 12 * * *'
     - cron: '50 13 * * *'
+    - cron: '50 14 * * *'
     - cron: '50 19 * * *'
     - cron: '50 20 * * *'
+    - cron: '50 21 * * *'
+    - cron: '50 22 * * *'
   workflow_dispatch:
 permissions: {}
 concurrency:

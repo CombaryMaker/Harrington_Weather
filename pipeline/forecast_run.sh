@@ -40,5 +40,9 @@ while read -r cat day <&3; do
           && $PY "$R/pipeline/live_heat.py" "$day" "$R/models/heat.joblib" "$R/out/heat_$day.csv" ) || echo "heat: no forecast made" ;;
   esac
 done 3< plan.txt
-$PY pipeline/build_hexes.py out incoming "$(date -u +%Y-%m-%dT%H:%MZ)" data
+RUN=$(date -u +%Y-%m-%dT%H:%MZ)
+$PY pipeline/build_hexes.py out incoming "$RUN" data
+# The city watch log: adds the forecasts just made for the eight watch cities, and fills in NOAA's forecast and what
+# happened for the nights that are over. A problem here never stops the forecasts themselves.
+$PY pipeline/watch.py run out data incoming "$RUN" || echo "watch: the log was not updated in this run"
 rm -rf plan.txt work_fc

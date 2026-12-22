@@ -20,6 +20,24 @@ warnings stay on the map in either mode.
 
 This app is not made or endorsed by NOAA. For warnings that affect your safety, follow your local National Weather Service office.
 
+THE CITY WATCH LOG (added 22 December 2026)
+Log page: https://combarymaker.github.io/Harrington_Weather/watch.html      The log itself: data/watch/log.csv
+A public record for eight cities (Seattle, Dallas-Fort Worth, New York, Chicago, Madison, Atlanta, Denver, Salt Lake
+City). Each city is covered by every one of the 384 forecast stations within 100 miles of it: 27 stations in all
+(data/watch/cities.json). Every evening the Harrington forecasts for those stations are written to the log before
+their window starts. NOAA's GFS MOS forecast of the same night comes out about two hours after ours; the next morning
+it is added beside ours, as issued, together with what the station reported. The log page shows the last two nights
+and can open the whole log; anyone can download the file.
+  - In the log now: the five night forecasts (dense fog, snow, heavy rain, dangerous cold, freezing rain).
+    Not in the log yet: hail, severe wind, the three summer forecasts, and NOAA's HRRR model as a second NOAA column.
+  - Our yes/no is the chance against a cut-off fixed in advance (pipeline/watch_cuts.json): the cut-off each frozen
+    model's own freeze run chose on 2017-2018. NOAA's yes/no and the outcome use the same rules as the races.
+  - Nothing already written can be changed: the publish job refuses a log in which a published forecast, NOAA call or
+    outcome differs, a row is missing, or a new forecast was made after its window started. The file's history on
+    GitHub therefore shows when every line was added.
+  - Checked on 22 December 2026 (models/FREEZE_CHECK.txt, last section): the cut-offs, NOAA's calls and the outcome
+    rules against the race data of 2025.
+
 HOW THE HARRINGTON FORECAST IS MADE
 race/       The race scripts exactly as raced against NOAA (not edited). All ten are frozen:
             fog, heavy rain and snow (HRRR 18 UTC run), hail and severe wind (HRRR 11 UTC run), and in race/five/
@@ -30,7 +48,9 @@ pipeline/   patch.py records the models when a race script trains, and replays t
             day's forecasts. For the five newer forecasts the same is done by patch5.py, freeze5.py and freeze_heat.py,
             obs5.py (the station reports), live5.py and live_heat.py. plan.py decides which forecasts are due;
             build_hexes.py turns them into hex cells;
+            watch.py keeps the city watch log (watch_pages.py checks it and builds the two small files its page reads);
             validate_data.py checks the forecast file before it is published; requirements.txt pins every Python package (made from requirements.in, with hashes).
+watch.html, watch.js, watch.css        The city watch log page.
 app.js, app.css, index.html, vendor/   The app. vendor/ holds the MapLibre map library (BSD licence, see vendor/MAPLIBRE-LICENSE.txt).
 models/     The frozen models, their SHA-256 and their freeze logs. Each freeze also checks that the live code gives the same forecasts
             as the race model on 2025 days.

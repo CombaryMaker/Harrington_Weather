@@ -13,7 +13,10 @@ READY = {'hail': dtm.time(12, 40), 'wind': dtm.time(12, 40), 'fog': dtm.time(19,
          'cold': dtm.time(19, 40), 'ice': dtm.time(19, 40), 'thunder': dtm.time(13, 25), 'heat': dtm.time(13, 25), 'humid': dtm.time(13, 25)}
 COLD_MONTHS = (10, 11, 12, 1, 2, 3, 4); WARM_MONTHS = (5, 6, 7, 8, 9)      # each forecast runs only in the months it was raced in
 SEASON = {'snow': COLD_MONTHS, 'cold': COLD_MONTHS, 'ice': COLD_MONTHS, 'thunder': WARM_MONTHS, 'heat': WARM_MONTHS, 'humid': WARM_MONTHS}
-def plan(now, published, have_model):
+class _ALL:                                           # stands for 'every forecast is already logged'
+    def __contains__(self, x): return True
+WATCH = ('fog', 'snow', 'rain', 'cold', 'ice')      # the forecasts kept in the city watch log (pipeline/watch.py)
+def plan(now, published, have_model, logged=frozenset()):
     out = []
     for cat in WINDOWS:
         if not have_model(cat): continue
@@ -21,7 +24,10 @@ def plan(now, published, have_model):
         if cat in SEASON and day.month not in SEASON[cat]: continue
         w = window(cat, day)
         if now >= dtm.datetime.strptime(w['to'], '%Y-%m-%dT%H:%MZ').replace(tzinfo=dtm.timezone.utc): continue    # window already over
-        if published.get(cat, {}).get('from') == w['from']: continue                                                # already published
+        if published.get(cat, {}).get('from') == w['from']:                                                         # already published
+            # ... but compute it again when the city watch log has no row for it yet and its window has not started,
+            # so the log never misses a night because a forecast was published by an earlier run (the result is the same)
+            if not (cat in WATCH and (str(day), cat) not in logged and now < dtm.datetime.strptime(w['from'], '%Y-%m-%dT%H:%MZ').replace(tzinfo=dtm.timezone.utc)): continue
         out.append((cat, str(day)))
     return out
 if __name__ == '__main__':
@@ -29,4 +35,10 @@ if __name__ == '__main__':
     try: pub = json.load(open(os.path.join(data, 'harrington_meta.json'))).get('cats', {})
     except Exception: pub = {}
     if not isinstance(pub, dict): pub = {}
-    for cat, day in plan(dtm.datetime.now(dtm.timezone.utc), pub, lambda c: os.path.isfile(os.path.join(models, c + '.joblib'))): print(cat, day)
+    logged = set()
+    try:
+        import csv
+        with open(os.path.join(data, 'watch', 'log.csv'), newline='', encoding='utf-8') as f: logged = {(r['day'], r['target']) for r in csv.DictReader(f)}
+    except Exception: logged = None                                                       # no log file: do not recompute anything for it
+    for cat, day in plan(dtm.datetime.now(dtm.timezone.utc), pub, lambda c: os.path.isfile(os.path.join(models, c + '.joblib')),
+                         logged if logged is not None else _ALL()): print(cat, day)

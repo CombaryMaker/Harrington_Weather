@@ -6,7 +6,9 @@ html,body { margin:0; height:100%; font-family:system-ui,-apple-system,"Segoe UI
        padding:0 12px; gap:10px; z-index:5; }
 #bar h1 { font-size:17px; margin:0; font-weight:650; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 #bar small { opacity:.75; font-weight:400; font-size:11px; margin-left:6px; }
-#bar button { background:rgba(255,255,255,.14); color:#fff; border:0; border-radius:8px; padding:8px 12px; font-size:14px; cursor:pointer; }
+#bar button, #bar a { background:rgba(255,255,255,.14); color:#fff; border:0; border-radius:8px; padding:8px 12px; font-size:14px; cursor:pointer; text-decoration:none; white-space:nowrap; font-family:inherit; line-height:normal; }
+#about a, #panel a { color:#0f4c81; font-weight:700; }
+@media (max-width:640px) { #lnkWatch { display:none; } }   /* on phones the link to the watch log is in the Layers panel and the About box */
 #map { position:absolute; top:48px; left:0; right:0; bottom:0; }
 #panel { position:absolute; top:56px; left:8px; width:330px; max-width:calc(100% - 16px); max-height:calc(100% - 132px); overflow:auto;
          background:var(--bg); border-radius:12px; box-shadow:0 4px 18px rgba(0,0,0,.22); z-index:4; padding:10px 12px 12px; }

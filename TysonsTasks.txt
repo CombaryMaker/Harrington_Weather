@@ -57,13 +57,15 @@ that is not on this list.
    5. Remember the map position between visits.
    6. Place search (city or ZIP). This needs an outside lookup service, so first open an issue comparing the options;
       Michael must approve any new outside host before code is written.
+   7. City watch log page (watch.html, watch.js, watch.css; added 22 Dec 2026): check it on phones and desktop the
+      same way as the app, and propose layout changes. The log file and the code that writes it are not yours to change.
 Expected output for each: one pull request that says what was added, how you tested it (devices and browsers),
 and includes screenshots. Keep each pull request small enough to review in one sitting.
 
 RULES
 
 Files you may change or add
-   index.html, app.js, app.css, manifest.json, favicon.svg, and new files that belong to the app (icons, a service
+   index.html, app.js, app.css, watch.html, watch.js, watch.css, manifest.json, favicon.svg, and new files that belong to the app (icons, a service
    worker, extra .js or .css files).
 
 Files you must not change

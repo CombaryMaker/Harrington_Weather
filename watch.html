@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harrington Weather: city watch log</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="A public log of the Harrington Weather forecasts for eight cities, written before the weather happens, with NOAA's forecast and what the stations reported. Patent Pending.">
+<meta name="theme-color" content="#0f2a44">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="watch.css">
+</head>
+<body>
+<header class="top">
+  <h1>Harrington Weather <span class="sub">city watch log</span> <span class="pp">Patent Pending</span></h1>
+  <nav><a class="btn" href="index.html">Open the map</a><a class="btn" href="data/watch/log.csv" download="harrington-weather-watch-log.csv">Download the full log</a></nav>
+</header>
+<main>
+<section class="intro">
+<p>Every evening the Harrington forecasts for eight cities are written here <b>before the weather happens</b>. NOAA issues its own station forecast for the same night about two hours later. The next morning NOAA's forecast and what the airport stations reported are added beside ours.</p>
+<p>Nothing already written is ever changed. The log is a plain file that anyone can copy, and <a href="https://github.com/CombaryMaker/Harrington_Weather/commits/main/data/watch/log.csv" rel="noopener" target="_blank">its public history</a> shows when every line was added.</p>
+</section>
+<section>
+<div class="cities" id="cities" role="tablist" aria-label="Pick a city"></div>
+<div class="score" id="score" aria-live="polite"></div>
+</section>
+<section>
+<div class="bar"><h2 id="tabletitle">The last two nights</h2><button type="button" class="btn" id="full">Show the full log</button></div>
+<div class="tablewrap"><table id="log"><thead><tr><th>Night of</th><th>Forecast</th><th>Station</th><th>Ours</th><th>NOAA</th><th>What happened</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="msg" id="msg">Loading…</p>
+</section>
+<section class="notes">
+<h2>How to read it</h2>
+<ul>
+<li><b>Ours</b> is the chance from the Harrington forecast, and a yes or no. It is a yes when the chance reaches that forecast's cut-off, which was fixed on the years 2017 and 2018 and is shown under the chance.</li>
+<li><b>NOAA</b> is NOAA's GFS MOS station forecast from its 18 UTC cycle, exactly as issued, read with the same rule the test races used. It comes out after ours, so it is added the next morning.</li>
+<li><b>What happened</b> is read from the airport station's own reports. A night with too few reports is not scored.</li>
+<li><b>The score</b> counts only the forecasts where ours, NOAA's and the outcome are all known, so both are scored on the same nights.</li>
+</ul>
+<h2>The five forecasts in the log</h2>
+<ul id="defs"></ul>
+<p>Each city is covered by every one of the 384 forecast stations within 100 miles of it. Hail, severe wind and the three summer forecasts are not in the log yet.</p>
+<p class="small">Station reports and NOAA's MOS are read from the public Iowa Environmental Mesonet archive of NOAA data. The methods (Sets, Cascades, Multi-Line and multi-size Complexity) are Michael Hugh Harrington's. <b>Patent Pending.</b> Free for weather-related use under the <a href="LICENSE.txt" target="_blank" rel="noopener">Harrington Weather License</a>.</p>
+</section>
+</main>
+<script src="watch.js"></script>
+</body>
+</html>

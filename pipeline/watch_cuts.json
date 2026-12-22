@@ -1,0 +1,125 @@
+{
+ "note": "yes/no cut-off of each frozen model: chosen on 2017-2018 in its freeze run, recovered by watch.py setup",
+ "cuts": {
+  "fog": {
+   "cut": 0.1772,
+   "cut_exact": 0.17717154324054718,
+   "next_lower_2025_forecast": 0.1770312786102295,
+   "warned_2025": 5301,
+   "rows_2025": 129614,
+   "hits_2025": 2085,
+   "false_alarms_2025": 3216,
+   "misses_2025": 2455,
+   "yes_at_4_decimals_2025": 5301,
+   "source": "models/fog_freeze_log.txt, row \"FINAL 2025: Ours, multi-size Complexity\""
+  },
+  "snow": {
+   "cut": 0.236,
+   "cut_exact": 0.23594756424427032,
+   "next_lower_2025_forecast": 0.23556815087795258,
+   "warned_2025": 691,
+   "rows_2025": 76395,
+   "hits_2025": 289,
+   "false_alarms_2025": 402,
+   "misses_2025": 183,
+   "yes_at_4_decimals_2025": 690,
+   "source": "models/snow_freeze_log.txt, row \"FINAL 2025: Ours, multi-size Complexity\""
+  },
+  "rain": {
+   "cut": 0.1852,
+   "cut_exact": 0.18510186672210693,
+   "next_lower_2025_forecast": 0.18502312898635864,
+   "warned_2025": 1413,
+   "rows_2025": 132053,
+   "hits_2025": 517,
+   "false_alarms_2025": 896,
+   "misses_2025": 629,
+   "yes_at_4_decimals_2025": 1412,
+   "source": "models/rain_freeze_log.txt, row \"FINAL 2025: Ours, multi-size Complexity\""
+  },
+  "cold": {
+   "cut": 0.3769,
+   "cut_exact": 0.3768533170223236,
+   "next_lower_2025_forecast": 0.37652796506881714,
+   "warned_2025": 5516,
+   "rows_2025": 75919,
+   "hits_2025": 4654,
+   "false_alarms_2025": 862,
+   "misses_2025": 708,
+   "yes_at_4_decimals_2025": 5516,
+   "source": "models/cold_freeze_log.txt, row \"FINAL 2025: Ours, multi-size Complexity\""
+  },
+  "ice": {
+   "cut": 0.2367,
+   "cut_exact": 0.236607164144516,
+   "next_lower_2025_forecast": 0.23445765674114227,
+   "warned_2025": 247,
+   "rows_2025": 76894,
+   "hits_2025": 104,
+   "false_alarms_2025": 143,
+   "misses_2025": 154,
+   "yes_at_4_decimals_2025": 246,
+   "source": "models/ice_freeze_log.txt, row \"FINAL 2025: Ours, multi-size Complexity\""
+  },
+  "thunder": {
+   "cut": 0.3152,
+   "cut_exact": 0.3151339888572693,
+   "next_lower_2025_forecast": 0.3149374723434448,
+   "warned_2025": 7675,
+   "rows_2025": 54297,
+   "hits_2025": 4224,
+   "false_alarms_2025": 3451,
+   "misses_2025": 2396,
+   "yes_at_4_decimals_2025": 7674,
+   "source": "models/thunder_freeze_log.txt, row \"FINAL 2025: Ours, multi-size Complexity\""
+  },
+  "heat": {
+   "cut": 0.3962,
+   "cut_exact": 0.3961801826953888,
+   "next_lower_2025_forecast": 0.39584657549858093,
+   "warned_2025": 5377,
+   "rows_2025": 55130,
+   "hits_2025": 4725,
+   "false_alarms_2025": 652,
+   "misses_2025": 1118,
+   "yes_at_4_decimals_2025": 5377,
+   "source": "models/heat_freeze_log.txt, row \"FINAL 2025: Ours, version 2\""
+  },
+  "humid": {
+   "cut": 0.4713,
+   "cut_exact": 0.4712039828300476,
+   "next_lower_2025_forecast": 0.47113755345344543,
+   "warned_2025": 10985,
+   "rows_2025": 55130,
+   "hits_2025": 10105,
+   "false_alarms_2025": 880,
+   "misses_2025": 1521,
+   "yes_at_4_decimals_2025": 10984,
+   "source": "models/humid_freeze_log.txt, row \"FINAL 2025: Ours, multi-size Complexity\""
+  },
+  "hail": {
+   "cut": 0.2734,
+   "cut_exact": 0.27336379885673523,
+   "next_lower_2025_forecast": 0.2728481590747833,
+   "warned_2025": 1891,
+   "rows_2025": 51688,
+   "hits_2025": 887,
+   "false_alarms_2025": 1004,
+   "misses_2025": 654,
+   "yes_at_4_decimals_2025": 1891,
+   "source": "models/hail_freeze_log.txt, row \"AREA 1in FINAL 2025: Ours real-time, multi-size Complexity + fine\""
+  },
+  "wind": {
+   "cut": 0.2685,
+   "cut_exact": 0.2684099078178406,
+   "next_lower_2025_forecast": 0.2682560682296753,
+   "warned_2025": 3314,
+   "rows_2025": 51688,
+   "hits_2025": 1809,
+   "false_alarms_2025": 1505,
+   "misses_2025": 1326,
+   "yes_at_4_decimals_2025": 3313,
+   "source": "models/wind_freeze_log.txt, row \"AREA any FINAL 2025: Ours real-time, multi-size Complexity + fine\""
+  }
+ }
+}

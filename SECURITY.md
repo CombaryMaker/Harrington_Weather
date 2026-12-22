@@ -17,6 +17,7 @@ App page
 Forecast pipeline
 - GitHub Actions are pinned to exact commits. Python packages are pinned to exact versions with hash checking.
 - Least privilege: jobs that download data or run outside packages can only read the repository. Only a small publish job can write, and it runs no outside code; it checks the new forecast file (allowed fields, value ranges, size, location) before committing it.
+- The city watch log (data/watch/log.csv) is append-only in effect: the publish job, using only the Python standard library, refuses a new log in which a published forecast, NOAA call or outcome was changed, a published row is missing, a forecast is dated after its window started, or a station is outside the fixed list. The log page (watch.html) has the same strict Content-Security-Policy as the app and writes all log text with textContent.
 - Workflows run only on a schedule or when started by hand by the repository owner. They do not run on pull requests.
 - Each frozen model is stored with its SHA-256, and the forecast code refuses to load a model that does not match.
 - No secrets are stored in this repository; none are needed.
