@@ -1,0 +1,28 @@
+thunder_freeze station-periods with truth 626725 events 71473 | climatology periods 2005-2014 559428 1 s
+MOS station-periods 618608 | HRRR days 1633 of 1683 47 s
+rows 608304 learn 100781 choose 104645 blind 333238 final 54297 event rate 0.114 47 s
+size point: lines {'temperature': 0.831, 'moisture': 0.863, 'heat index': 0.827, 'wind/mixing': 0.818, 'cloud/sun': 0.809, 'storms': 0.899, 'flows': 0.858, 'station reports': 0.785} stack AUC 0.9036 with station Sets 0.9033 333 s
+size 9 km: lines {'temperature': 0.831, 'moisture': 0.864, 'heat index': 0.826, 'wind/mixing': 0.82, 'cloud/sun': 0.817, 'storms': 0.904, 'flows': 0.862, 'station reports': 0.785} stack AUC 0.9063 with station Sets 0.9061 1372 s
+size 33 km: lines {'temperature': 0.833, 'moisture': 0.87, 'heat index': 0.826, 'wind/mixing': 0.839, 'cloud/sun': 0.826, 'storms': 0.911, 'flows': 0.867, 'station reports': 0.785} stack AUC 0.9128 with station Sets 0.9125 1441 s
+size 93 km: lines {'temperature': 0.836, 'moisture': 0.876, 'heat index': 0.824, 'wind/mixing': 0.826, 'cloud/sun': 0.831, 'storms': 0.916, 'flows': 0.869, 'station reports': 0.785} stack AUC 0.9164 with station Sets 0.9161 1500 s
+
+=== THUNDER_FREEZE RACE (threshold 0.0) ===
+                                                                method    AUC  Brier_skill_vs_climatology    CSI  hit_rate  false_alarm_ratio  hits  false_alarms  misses
+                        BLIND 2019-2024: Climatology (station x month) 0.7130                      0.0000 0.1855    0.4389             0.7568 16195         50390   20706
+            BLIND 2019-2024: NOAA GFS MOS 12Z thunderstorm chance, raw 0.8968                      0.2002 0.3565    0.6819             0.5725 25164         33695   11737
+       BLIND 2019-2024: NOAA GFS MOS 12Z thunderstorm chance, rescaled 0.8954                      0.2152 0.3526    0.6726             0.5743 24820         33482   12081
+     BLIND 2019-2024: NOAA HRRR 12Z storms (40 dBZ within ~16 km), raw 0.7491                     -0.5192 0.3240    0.6070             0.5900 22400         32234   14501
+BLIND 2019-2024: NOAA HRRR 12Z storms (40 dBZ within ~16 km), rescaled 0.8593                      0.1852 0.3271    0.5658             0.5633 20877         26932   16024
+                             BLIND 2019-2024: Ours, station point only 0.9036                      0.2581 0.3727    0.6227             0.5187 22980         24765   13921
+                          BLIND 2019-2024: Ours, multi-size Complexity 0.9183                      0.2978 0.4023    0.6386             0.4791 23566         21679   13335
+                                      BLIND 2019-2024: NOAA MOS + ours 0.9252                      0.3204 0.4200    0.6694             0.4701 24702         21910   12199
+                             FINAL 2025: Climatology (station x month) 0.7240                      0.0000 0.2104    0.4604             0.7208  3048          7870    3572
+                 FINAL 2025: NOAA GFS MOS 12Z thunderstorm chance, raw 0.8945                      0.2166 0.3775    0.6775             0.5398  4485          5260    2135
+            FINAL 2025: NOAA GFS MOS 12Z thunderstorm chance, rescaled 0.8922                      0.2150 0.3702    0.6693             0.5470  4431          5350    2189
+          FINAL 2025: NOAA HRRR 12Z storms (40 dBZ within ~16 km), raw 0.7458                     -0.4613 0.3352    0.6023             0.5695  3987          5275    2633
+     FINAL 2025: NOAA HRRR 12Z storms (40 dBZ within ~16 km), rescaled 0.8459                      0.1768 0.3374    0.5640             0.5436  3734          4448    2886
+                                  FINAL 2025: Ours, station point only 0.9027                      0.2670 0.3934    0.6245             0.4847  4134          3888    2486
+                               FINAL 2025: Ours, multi-size Complexity 0.9168                      0.3102 0.4194    0.6381             0.4496  4224          3451    2396
+                                           FINAL 2025: NOAA MOS + ours 0.9234                      0.3268 0.4318    0.6609             0.4452  4375          3511    2245
+done 1503 s
+frozen model saved models/thunder.joblib oof models 33 sets 12 1505 s

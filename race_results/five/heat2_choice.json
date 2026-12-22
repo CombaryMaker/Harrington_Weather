@@ -1,0 +1,26 @@
+{
+ "results": {
+  "A version 1 lines": {
+   "AUC": 0.9875,
+   "Brier_skill": 0.5462,
+   "best_CSI": 0.6786,
+   "false_alarm_ratio_at_80pct_hits": 0.1898,
+   "false_alarms_at_80pct_hits": 1811
+  },
+  "B all new lines": {
+   "AUC": 0.9896,
+   "Brier_skill": 0.5845,
+   "best_CSI": 0.7019,
+   "false_alarm_ratio_at_80pct_hits": 0.1601,
+   "false_alarms_at_80pct_hits": 1474
+  },
+  "C all new lines + second turn": {
+   "AUC": 0.9896,
+   "Brier_skill": 0.5848,
+   "best_CSI": 0.7022,
+   "false_alarm_ratio_at_80pct_hits": 0.1607,
+   "false_alarms_at_80pct_hits": 1480
+  }
+ },
+ "chosen": "C all new lines + second turn"
+}

@@ -1,0 +1,312 @@
+FIVE NEW RACES AGAINST NOAA: HEAT, HUMIDITY, THUNDERSTORMS, COLD, FREEZING RAIN
+Michael Hugh Harrington, 22 December 2026. Patent Pending (multi-size Complexity cascade, Sets and multi-line methods).
+Implementation: built with Claude (Anthropic). Measured values only.
+
+SUMMARY
+All five new forecasts come out ahead of NOAA's guidance when the three main scores are judged together, in the blind
+years 2019-2024 and in the final test year 2025. Of the 30 main scores (5 races, 2 periods, 3 scores), 28 are ahead of
+NOAA's best forecast on that score. The 2 exceptions: cold ranking in 2025 (99.9% of NOAA's best); freezing rain
+warning score in 2025 (98.3% of NOAA's best).
+
+Each score of ours as a percentage of NOAA's best forecast on that score (NOAA = 100%):
+                                               BLIND 2019-2024                            FINAL 2025              
+                                       ranking    accuracy   warning score     ranking    accuracy   warning score
+Heat (heat index 100 F or more)         100.3%      108.0%          102.6%      100.2%      108.7%          102.1%
+Humidity (dew point 70 F or more)       100.2%      104.8%          101.2%      100.1%      102.8%          100.5%
+Humidity (dew point 75 F or more)       100.2%      108.0%          102.7%      100.1%      102.0%          100.2%
+Thunderstorms                           102.4%      138.4%          112.8%      102.5%      143.2%          111.1%
+Cold (wind chill 0 F or lower)          100.1%      104.3%          103.1%       99.9%      100.4%          100.4%
+Freezing rain                           102.8%      158.7%          112.1%      101.8%      114.8%           98.3%
+Ranking = AUC. Accuracy = Brier skill against climatology. Warning score = CSI.
+
+HEAT VERSION 2: A BETTER FORECAST, SO FEWER FALSE ALARMS AT THE SAME CATCH RATE (22 Dec, asked for after version 1)
+Version 2 keeps the test and the structure of version 1 and adds more of the methods' reach: more elevation layers
+above the station (925, 850, 700 mb temperature, moisture aloft, 850 mb wind); this morning's own reports at the
+station (dew point, temperature, wind) checked against the state the 12 UTC run started from; how far the forecast
+missed at this station yesterday and over the last 3 and 7 days; the earlier runs of the same morning (09 and 06 UTC)
+for the same afternoon hours; ring 1 and ring 2 neighbour stations, plain and weighted toward the stations the air is
+coming from; and a second Complexity turn in which each station's first forecast is re-weighed against its neighbours'
+first forecasts. Every input is still out before the 12 UTC run is complete.
+What stayed was chosen on the settings years 2017-2018 only (cross-validated by year), by accuracy (Brier skill):
+version 1 lines 0.5462; all new lines 0.5845; all new lines plus the second turn 0.5848 (chosen). False alarms at 80%
+of heat afternoons caught, same years: 1,811; 1,474; 1,480. The second turn added almost nothing. The blind years and
+2025 were then scored once for the chosen design. This is the second heat design scored on those years.
+  Scores (AUC / Brier skill / CSI / hit rate / false-alarm ratio / hits / false alarms)
+  BLIND 2019-2024
+    NOAA GFS MOS, raw                  0.810 /  0.254 / 0.590 / 0.627 / 0.092 / 22,068 /  2,225
+    NOAA GFS MOS, rescaled             0.986 /  0.551 / 0.695 / 0.849 / 0.206 / 29,887 /  7,772
+    NOAA HRRR, raw                     0.830 /  0.300 / 0.620 / 0.669 / 0.105 / 23,558 /  2,767
+    NOAA HRRR, rescaled                0.987 /  0.541 / 0.700 / 0.823 / 0.176 / 28,993 /  6,208
+    Ours, version 1                    0.990 /  0.596 / 0.718 / 0.831 / 0.159 / 29,261 /  5,538
+    Ours, version 2                    0.992 /  0.635 / 0.743 / 0.853 / 0.147 / 30,019 /  5,168
+    NOAA MOS + ours (version 2)        0.993 /  0.655 / 0.756 / 0.863 / 0.140 / 30,374 /  4,951
+  FINAL 2025
+    NOAA GFS MOS, raw                  0.825 /  0.279 / 0.609 / 0.659 / 0.110 /  3,848 /    474
+    NOAA GFS MOS, rescaled             0.985 /  0.521 / 0.673 / 0.897 / 0.270 /  5,242 /  1,940
+    NOAA HRRR, raw                     0.780 /  0.175 / 0.540 / 0.567 / 0.082 /  3,313 /    295
+    NOAA HRRR, rescaled                0.987 /  0.501 / 0.684 / 0.784 / 0.157 /  4,583 /    852
+    Ours, version 1                    0.989 /  0.566 / 0.699 / 0.791 / 0.142 /  4,621 /    768
+    Ours, version 2                    0.991 /  0.603 / 0.728 / 0.809 / 0.121 /  4,725 /    652
+    NOAA MOS + ours (version 2)        0.992 /  0.636 / 0.750 / 0.850 / 0.135 /  4,964 /    775
+Version 2 as a percentage of NOAA's best (NOAA = 100%), ranking / accuracy / warning score: blind 100.5% / 115.1% /
+106.2%; 2025 100.4% / 115.8% / 106.3%.
+  False alarms when every forecast is set to catch the same share of heat afternoons (like for like)
+                                                    BLIND 2019-2024                        FINAL 2025             
+    share of heat afternoons caught             60%      70%      80%      90%      60%      70%      80%      90%
+    NOAA GFS MOS, rescaled                    1,801    3,139    5,767   11,432      382      650    1,035    1,995
+    NOAA HRRR, rescaled                       1,996    3,246    5,466   10,194      357      562      927    1,653
+    Ours, version 1                           1,232    2,362    4,542    9,491      248      460      803    1,575
+    Ours, version 2                           1,006    1,824    3,540    7,449      195      338      622    1,248
+    BLIND 2019-2024: NOAA GFS MOS raw as issued catches 62.7% with 2,225 false alarms. At that same catch rate: version 1 1,465, version 2 1,171 (47% fewer than NOAA).
+    BLIND 2019-2024: NOAA HRRR raw as issued catches 66.9% with 2,767 false alarms. At that same catch rate: version 1 1,941, version 2 1,496 (46% fewer than NOAA).
+    FINAL 2025: NOAA GFS MOS raw as issued catches 65.9% with 474 false alarms. At that same catch rate: version 1 357, version 2 261 (45% fewer than NOAA).
+    FINAL 2025: NOAA HRRR raw as issued catches 56.7% with 295 false alarms. At that same catch rate: version 1 204, version 2 167 (43% fewer than NOAA).
+Reading: at the same catch rate version 2 makes 22% fewer false alarms than version 1 in the blind years and 23% fewer
+in 2025 (at 80% caught), and 43% to 47% fewer than NOAA's raw forecasts at their own catch rates. On the settings
+years the strongest single new line was yesterday's misses (AUC 0.989 on its own, against 0.986 for the model's heat
+index line); then the neighbours, the earlier runs and the layers above.
+
+THE TEST
+Same fair-test rules, stations and years as the fog, heavy-rain and snow races. 384 long-running airport stations
+(ASOS). Learn 2015-2016, settings, rescaling and cut-offs 2017-2018, blind 2019-2024, final test 2025 scored once.
+Only inputs that were out before NOAA's own guidance. NOAA's forecasts are scored raw (as issued) and rescaled on
+2017-2018. Climatology from 2005-2014 station reports. Periods with fewer than 5 reports dropped.
+Targets (truth is the station reports, routine and special):
+  Heat           heat index of 100 F or more at any report this afternoon, 18-00 UTC (noon to 6 pm Central). May-September.
+  Humidity       dew point of 70 F or more at any report this afternoon (also scored at 75 F). May-September.
+  Thunderstorms  thunder reported at the station or in its vicinity this afternoon. May-September.
+  Cold           wind chill of 0 F or lower at any report tonight, 06-12 UTC (midnight to 6 am Central). October-April.
+  Freezing rain  freezing rain or freezing drizzle reported this evening, 00-06 UTC (6 pm to midnight Central). October-April.
+Ours, afternoon races: NOAA HRRR 12 UTC run (complete about 13:15 UTC). NOAA's opponents: GFS MOS station guidance
+from the 12 UTC cycle (out about 16-17 UTC, so later than ours) and HRRR's own forecast of the same event from the
+same run.
+Ours, night races: NOAA HRRR 18 UTC run (complete about 19:30 UTC), only the hours present in every year (through 09
+UTC). NOAA's opponents: GFS MOS from the 18 UTC cycle (out about 22 UTC) and HRRR's own forecast, every hour it
+issued.
+Structure: separate data lines at four sizes around each station (the point, about 9, 33 and 93 km), each its own
+model. Afternoon lines: temperature, moisture, heat index, wind and mixing, cloud and sun, storms, morning-to-
+afternoon flows. Night lines: temperature, wind, wind chill, elevation temperatures, precipitation, precipitation
+type, moisture and cloud, ground, flows. One more line from the station's own reports made before the run (yesterday
+afternoon, last evening, this morning; nothing later). Sets by weather regime, by region and season, and by station,
+each shrunk toward its parent by how much data it has seen. Multi-size Complexity cross-checks between the sizes. The
+design was fixed before any blind year was scored.
+NOAA's raw rows (as issued, no rescaling):
+  Heat           MOS: heat index of 100 F or more from its temperature and dew point at 18, 21 or 00 UTC. HRRR: the same from its hourly values, 18-00 UTC.
+  Humidity       MOS: dew point of 70 F (75 F) or more at 18, 21 or 00 UTC. HRRR: the same from its hourly values at the station point.
+  Thunderstorms  MOS: its 6-hour thunderstorm chance for 18-00 UTC, a probability, scored with its own cut-off set on 2017-2018.
+                 HRRR: simulated storms of 40 dBZ or more within about 16 km of the station in any hour, 18-00 UTC.
+  Cold           MOS: wind chill of 0 F or lower from its temperature and wind at 06, 09 or 12 UTC, or from its overnight low. HRRR: from its hourly values, 06-12 UTC.
+  Freezing rain  MOS: measurable precipitation expected for 00-06 UTC and precipitation type freezing at 00, 03 or 06 UTC. HRRR: freezing rain at the station point in any hour.
+Heat index and wind chill use the National Weather Service formulas, applied the same way to the station reports, to
+MOS and to HRRR. MOS and HRRR do not issue those two directly; they are worked out from NOAA's own temperature, dew
+point and wind.
+
+RESULTS (AUC / Brier skill / CSI / hit rate / false-alarm ratio / hits / false alarms)
+HEAT (HEAT INDEX 100 F OR MORE)
+  BLIND 2019-2024 (35,211 events)
+    Climatology                                        0.922 /  0.000 / 0.421 / 0.625 / 0.436 / 22,008 / 17,023
+    NOAA GFS MOS 12Z heat index, raw                   0.810 /  0.254 / 0.590 / 0.627 / 0.092 / 22,068 /  2,225
+    NOAA GFS MOS 12Z heat index, rescaled              0.986 /  0.551 / 0.695 / 0.849 / 0.206 / 29,887 /  7,772
+    NOAA HRRR 12Z heat index, raw                      0.830 /  0.300 / 0.620 / 0.669 / 0.105 / 23,558 /  2,767
+    NOAA HRRR 12Z heat index, rescaled                 0.987 /  0.541 / 0.700 / 0.823 / 0.176 / 28,993 /  6,208
+    Ours, station point only                           0.989 /  0.575 / 0.714 / 0.830 / 0.164 / 29,224 /  5,715
+    Ours, multi-size Complexity                        0.990 /  0.596 / 0.718 / 0.831 / 0.159 / 29,261 /  5,538
+    NOAA MOS + ours                                    0.991 /  0.630 / 0.738 / 0.843 / 0.145 / 29,697 /  5,049
+  FINAL 2025 (5,843 events)
+    Climatology                                        0.922 /  0.000 / 0.437 / 0.640 / 0.421 /  3,737 /  2,713
+    NOAA GFS MOS 12Z heat index, raw                   0.825 /  0.279 / 0.609 / 0.659 / 0.110 /  3,848 /    474
+    NOAA GFS MOS 12Z heat index, rescaled              0.985 /  0.521 / 0.673 / 0.897 / 0.270 /  5,242 /  1,940
+    NOAA HRRR 12Z heat index, raw                      0.780 /  0.175 / 0.540 / 0.567 / 0.082 /  3,313 /    295
+    NOAA HRRR 12Z heat index, rescaled                 0.987 /  0.501 / 0.684 / 0.784 / 0.157 /  4,583 /    852
+    Ours, station point only                           0.989 /  0.530 / 0.693 / 0.785 / 0.146 /  4,589 /    783
+    Ours, multi-size Complexity                        0.989 /  0.566 / 0.699 / 0.791 / 0.142 /  4,621 /    768
+    NOAA MOS + ours                                    0.990 /  0.612 / 0.729 / 0.842 / 0.155 /  4,919 /    906
+HUMIDITY (DEW POINT 70 F OR MORE)
+  BLIND 2019-2024 (64,609 events)
+    Climatology                                        0.932 /  0.000 / 0.536 / 0.794 / 0.378 / 51,301 / 31,163
+    NOAA GFS MOS 12Z dew point, raw                    0.877 /  0.305 / 0.724 / 0.770 / 0.077 / 49,774 /  4,179
+    NOAA GFS MOS 12Z dew point, rescaled               0.986 /  0.545 / 0.764 / 0.862 / 0.129 / 55,695 /  8,252
+    NOAA HRRR 12Z dew point, raw                       0.852 /  0.166 / 0.671 / 0.721 / 0.093 / 46,587 /  4,798
+    NOAA HRRR 12Z dew point, rescaled                  0.979 /  0.424 / 0.703 / 0.776 / 0.119 / 50,170 /  6,766
+    Ours, station point only                           0.987 /  0.568 / 0.772 / 0.856 / 0.113 / 55,306 /  7,042
+    Ours, multi-size Complexity                        0.987 /  0.571 / 0.773 / 0.853 / 0.107 / 55,095 /  6,631
+    NOAA MOS + ours                                    0.989 /  0.597 / 0.778 / 0.837 / 0.082 / 54,067 /  4,844
+  FINAL 2025 (11,626 events)
+    Climatology                                        0.935 /  0.000 / 0.565 / 0.785 / 0.331 /  9,123 /  4,515
+    NOAA GFS MOS 12Z dew point, raw                    0.890 /  0.395 / 0.756 / 0.794 / 0.059 /  9,230 /    575
+    NOAA GFS MOS 12Z dew point, rescaled               0.990 /  0.625 / 0.804 / 0.886 / 0.104 / 10,302 /  1,190
+    NOAA HRRR 12Z dew point, raw                       0.848 /  0.196 / 0.676 / 0.708 / 0.062 /  8,227 /    547
+    NOAA HRRR 12Z dew point, rescaled                  0.983 /  0.469 / 0.721 / 0.773 / 0.084 /  8,983 /    826
+    Ours, station point only                           0.991 /  0.652 / 0.808 / 0.874 / 0.085 / 10,158 /    943
+    Ours, multi-size Complexity                        0.991 /  0.642 / 0.808 / 0.869 / 0.080 / 10,105 /    880
+    NOAA MOS + ours                                    0.992 /  0.665 / 0.813 / 0.856 / 0.058 /  9,950 /    615
+HUMIDITY (DEW POINT 75 F OR MORE)
+  BLIND 2019-2024 (25,434 events)
+    Climatology                                        0.945 /  0.000 / 0.439 / 0.677 / 0.445 / 17,212 / 13,797
+    NOAA GFS MOS 12Z dew point, raw                    0.735 /  0.009 / 0.448 / 0.474 / 0.108 / 12,058 /  1,463
+    NOAA GFS MOS 12Z dew point, rescaled               0.983 /  0.414 / 0.614 / 0.761 / 0.239 / 19,366 /  6,093
+    NOAA HRRR 12Z dew point, raw                       0.751 / -0.048 / 0.454 / 0.514 / 0.202 / 13,062 /  3,315
+    NOAA HRRR 12Z dew point, rescaled                  0.974 /  0.266 / 0.532 / 0.658 / 0.266 / 16,749 /  6,069
+    Ours, station point only                           0.985 /  0.439 / 0.622 / 0.764 / 0.231 / 19,441 /  5,839
+    Ours, multi-size Complexity                        0.985 /  0.448 / 0.631 / 0.793 / 0.245 / 20,161 /  6,535
+    NOAA MOS + ours                                    0.987 /  0.477 / 0.643 / 0.765 / 0.199 / 19,469 /  4,821
+  FINAL 2025 (4,704 events)
+    Climatology                                        0.937 /  0.000 / 0.411 / 0.607 / 0.440 /  2,857 /  2,247
+    NOAA GFS MOS 12Z dew point, raw                    0.746 /  0.072 / 0.466 / 0.499 / 0.124 /  2,347 /    332
+    NOAA GFS MOS 12Z dew point, rescaled               0.983 /  0.448 / 0.616 / 0.788 / 0.262 /  3,708 /  1,315
+    NOAA HRRR 12Z dew point, raw                       0.701 / -0.095 / 0.378 / 0.410 / 0.172 /  1,930 /    400
+    NOAA HRRR 12Z dew point, rescaled                  0.972 /  0.245 / 0.490 / 0.576 / 0.233 /  2,709 /    823
+    Ours, station point only                           0.983 /  0.450 / 0.606 / 0.740 / 0.231 /  3,481 /  1,044
+    Ours, multi-size Complexity                        0.984 /  0.456 / 0.617 / 0.768 / 0.241 /  3,612 /  1,148
+    NOAA MOS + ours                                    0.986 /  0.496 / 0.637 / 0.758 / 0.200 /  3,564 /    890
+THUNDERSTORMS
+  BLIND 2019-2024 (36,901 events)
+    Climatology                                        0.713 /  0.000 / 0.185 / 0.439 / 0.757 / 16,195 / 50,390
+    NOAA GFS MOS 12Z thunderstorm chance, raw          0.897 /  0.200 / 0.356 / 0.682 / 0.573 / 25,164 / 33,695
+    NOAA GFS MOS 12Z thunderstorm chance, rescaled     0.895 /  0.215 / 0.353 / 0.673 / 0.574 / 24,820 / 33,482
+    NOAA HRRR 12Z storms, raw                          0.749 / -0.519 / 0.324 / 0.607 / 0.590 / 22,400 / 32,234
+    NOAA HRRR 12Z storms, rescaled                     0.859 /  0.185 / 0.327 / 0.566 / 0.563 / 20,877 / 26,932
+    Ours, station point only                           0.904 /  0.258 / 0.373 / 0.623 / 0.519 / 22,980 / 24,765
+    Ours, multi-size Complexity                        0.918 /  0.298 / 0.402 / 0.639 / 0.479 / 23,566 / 21,679
+    NOAA MOS + ours                                    0.925 /  0.320 / 0.420 / 0.669 / 0.470 / 24,702 / 21,910
+  FINAL 2025 (6,620 events)
+    Climatology                                        0.724 /  0.000 / 0.210 / 0.460 / 0.721 /  3,048 /  7,870
+    NOAA GFS MOS 12Z thunderstorm chance, raw          0.894 /  0.217 / 0.378 / 0.677 / 0.540 /  4,485 /  5,260
+    NOAA GFS MOS 12Z thunderstorm chance, rescaled     0.892 /  0.215 / 0.370 / 0.669 / 0.547 /  4,431 /  5,350
+    NOAA HRRR 12Z storms, raw                          0.746 / -0.461 / 0.335 / 0.602 / 0.570 /  3,987 /  5,275
+    NOAA HRRR 12Z storms, rescaled                     0.846 /  0.177 / 0.337 / 0.564 / 0.544 /  3,734 /  4,448
+    Ours, station point only                           0.903 /  0.267 / 0.393 / 0.625 / 0.485 /  4,134 /  3,888
+    Ours, multi-size Complexity                        0.917 /  0.310 / 0.419 / 0.638 / 0.450 /  4,224 /  3,451
+    NOAA MOS + ours                                    0.923 /  0.327 / 0.432 / 0.661 / 0.445 /  4,375 /  3,511
+COLD (WIND CHILL 0 F OR LOWER)
+  BLIND 2019-2024 (28,142 events)
+    Climatology                                        0.906 /  0.000 / 0.281 / 0.612 / 0.658 / 17,213 / 33,169
+    NOAA GFS MOS 18Z wind chill, raw                   0.932 /  0.332 / 0.645 / 0.888 / 0.298 / 24,986 / 10,610
+    NOAA GFS MOS 18Z wind chill, rescaled              0.992 /  0.633 / 0.681 / 0.851 / 0.227 / 23,948 /  7,028
+    NOAA HRRR 18Z wind chill, raw                      0.867 /  0.477 / 0.659 / 0.742 / 0.144 / 20,875 /  3,510
+    NOAA HRRR 18Z wind chill, rescaled                 0.990 /  0.613 / 0.667 / 0.762 / 0.157 / 21,439 /  3,993
+    Ours, station point only                           0.992 /  0.648 / 0.689 / 0.813 / 0.181 / 22,867 /  5,058
+    Ours, multi-size Complexity                        0.992 /  0.660 / 0.702 / 0.839 / 0.189 / 23,620 /  5,516
+    NOAA MOS + ours                                    0.994 /  0.695 / 0.727 / 0.852 / 0.168 / 23,970 /  4,833
+  FINAL 2025 (5,362 events)
+    Climatology                                        0.934 /  0.000 / 0.349 / 0.654 / 0.572 /  3,508 /  4,689
+    NOAA GFS MOS 18Z wind chill, raw                   0.948 /  0.400 / 0.703 / 0.920 / 0.252 /  4,935 /  1,660
+    NOAA GFS MOS 18Z wind chill, rescaled              0.994 /  0.674 / 0.745 / 0.891 / 0.181 /  4,778 /  1,055
+    NOAA HRRR 18Z wind chill, raw                      0.899 /  0.546 / 0.733 / 0.806 / 0.111 /  4,323 /    540
+    NOAA HRRR 18Z wind chill, rescaled                 0.993 /  0.652 / 0.736 / 0.824 / 0.127 /  4,419 /    640
+    Ours, station point only                           0.994 /  0.671 / 0.739 / 0.844 / 0.144 /  4,525 /    759
+    Ours, multi-size Complexity                        0.994 /  0.677 / 0.748 / 0.868 / 0.156 /  4,654 /    862
+    NOAA MOS + ours                                    0.996 /  0.718 / 0.773 / 0.886 / 0.141 /  4,751 /    783
+FREEZING RAIN
+  BLIND 2019-2024 (1,727 events)
+    Climatology                                        0.824 /  0.000 / 0.026 / 0.068 / 0.960 /    117 /  2,774
+    NOAA GFS MOS 18Z freezing precipitation, raw       0.594 / -0.008 / 0.159 / 0.188 / 0.494 /    324 /    317
+    NOAA GFS MOS 18Z freezing precipitation, rescaled  0.952 /  0.121 / 0.201 / 0.316 / 0.644 /    545 /    985
+    NOAA HRRR 18Z freezing rain, raw                   0.720 / -1.376 / 0.160 / 0.448 / 0.800 /    773 /  3,100
+    NOAA HRRR 18Z freezing rain, rescaled              0.721 /  0.103 / 0.174 / 0.350 / 0.743 /    605 /  1,753
+    Ours, station point only                           0.977 /  0.161 / 0.192 / 0.444 / 0.748 /    767 /  2,272
+    Ours, multi-size Complexity                        0.979 /  0.193 / 0.225 / 0.328 / 0.581 /    566 /    785
+    NOAA MOS + ours                                    0.981 /  0.223 / 0.268 / 0.452 / 0.604 /    780 /  1,188
+  FINAL 2025 (258 events)
+    Climatology                                        0.836 /  0.000 / 0.025 / 0.070 / 0.962 /     18 /    455
+    NOAA GFS MOS 18Z freezing precipitation, raw       0.624 /  0.019 / 0.203 / 0.248 / 0.471 /     64 /     57
+    NOAA GFS MOS 18Z freezing precipitation, rescaled  0.964 /  0.188 / 0.264 / 0.426 / 0.591 /    110 /    159
+    NOAA HRRR 18Z freezing rain, raw                   0.715 / -1.006 / 0.179 / 0.434 / 0.766 /    112 /    367
+    NOAA HRRR 18Z freezing rain, rescaled              0.715 /  0.133 / 0.197 / 0.345 / 0.684 /     89 /    193
+    Ours, station point only                           0.980 /  0.171 / 0.187 / 0.469 / 0.763 /    121 /    389
+    Ours, multi-size Complexity                        0.982 /  0.215 / 0.259 / 0.403 / 0.579 /    104 /    143
+    NOAA MOS + ours                                    0.984 /  0.264 / 0.279 / 0.500 / 0.614 /    129 /    205
+
+SIDE TABLE: HEAT VERSION 1 AT STRICTER CUT-OFFS (no change to the forecast; not the answer to the false-alarm request, which is version 2 above)
+The table above uses the yes/no cut-off that gives the best warning score. A stricter cut-off warns less often. Each
+cut-off below was set on the settings years 2017-2018 (the lowest cut-off whose false-alarm ratio there met the
+target) and then used unchanged. NOAA's raw forecasts are listed as issued.
+  BLIND 2019-2024                                   false-alarm ratio  hit rate     hits  false alarms
+    NOAA GFS MOS 12Z heat index, raw, as issued                    0.092     0.627   22,068         2,225
+    NOAA HRRR 12Z heat index, raw, as issued                       0.105     0.669   23,558         2,767
+    Ours, cut-off 0.583 (target 0.15 on 2017-2018)                 0.108     0.748   26,319         3,192
+    Ours, cut-off 0.671 (target 0.12 on 2017-2018)                 0.085     0.692   24,365         2,258
+    Ours, cut-off 0.725 (target 0.10 on 2017-2018)                 0.071     0.655   23,051         1,755
+    Ours, cut-off 0.794 (target 0.07 on 2017-2018)                 0.054     0.594   20,930         1,187
+    Ours, cut-off 0.862 (target 0.05 on 2017-2018)                 0.038     0.517   18,190           718
+    Ours at the same false-alarm ratio as NOAA MOS raw             0.091     0.708   24,937         2,495
+    Ours at the same false-alarm ratio as NOAA HRRR raw            0.105     0.738   25,996         3,038
+  FINAL 2025                                   false-alarm ratio  hit rate     hits  false alarms
+    NOAA GFS MOS 12Z heat index, raw, as issued                    0.110     0.659    3,848           474
+    NOAA HRRR 12Z heat index, raw, as issued                       0.082     0.567    3,313           295
+    Ours, cut-off 0.583 (target 0.15 on 2017-2018)                 0.093     0.678    3,964           408
+    Ours, cut-off 0.671 (target 0.12 on 2017-2018)                 0.069     0.614    3,589           267
+    Ours, cut-off 0.725 (target 0.10 on 2017-2018)                 0.057     0.565    3,301           200
+    Ours, cut-off 0.794 (target 0.07 on 2017-2018)                 0.047     0.499    2,917           143
+    Ours, cut-off 0.862 (target 0.05 on 2017-2018)                 0.033     0.414    2,421            82
+    Ours at the same false-alarm ratio as NOAA MOS raw             0.110     0.729    4,258           524
+    Ours at the same false-alarm ratio as NOAA HRRR raw            0.082     0.650    3,797           338
+Reading: at the same false-alarm ratio as NOAA's raw forecasts, ours catches more heat afternoons: 24,937 against
+22,068 (MOS) and 25,996 against 23,558 (HRRR) in the blind years; 4,258 against 3,848 and 3,797 against 3,313 in 2025.
+The realised false-alarm ratio runs below each target. One reason: heat afternoons were more frequent in 2019-2024
+(10.7% of station afternoons) and 2025 (10.8%) than in the settings years 2017-2018 (9.3%). Full table, including
+NOAA's rescaled forecasts and NOAA MOS + ours at every target: heat_lowfa.csv.
+
+WITHOUT THE STATION-REPORT LINE (HRRR inputs only, as in the fog, heavy-rain and snow races)
+                                     BLIND: ranking / accuracy / warning score    2025: ranking / accuracy / warning score  
+  Heat, with station reports              0.9895 / 0.5957 / 0.7181             0.9892 / 0.5663 / 0.6990
+  Heat, HRRR only                         0.9886 / 0.5757 / 0.7070             0.9879 / 0.5274 / 0.6812
+  Heat, NOAA's best                       0.9870 / 0.5515 / 0.7000             0.9870 / 0.5208 / 0.6845
+  Humidity, with station reports          0.9874 / 0.5709 / 0.7734             0.9907 / 0.6424 / 0.8080
+  Humidity, HRRR only                     0.9868 / 0.5571 / 0.7697             0.9904 / 0.6259 / 0.8035
+  Humidity, NOAA's best                   0.9857 / 0.5450 / 0.7644             0.9895 / 0.6248 / 0.8038
+  Thunderstorms, with station reports      0.9183 / 0.2978 / 0.4023             0.9168 / 0.3102 / 0.4194
+  Thunderstorms, HRRR only                0.9181 / 0.2967 / 0.4022             0.9163 / 0.3089 / 0.4181
+  Thunderstorms, NOAA's best              0.8968 / 0.2152 / 0.3565             0.8945 / 0.2166 / 0.3775
+  Cold, with station reports              0.9922 / 0.6601 / 0.7018             0.9939 / 0.6771 / 0.7478
+  Cold, HRRR only                         0.9919 / 0.6565 / 0.6987             0.9938 / 0.6771 / 0.7455
+  Cold, NOAA's best                       0.9916 / 0.6331 / 0.6809             0.9944 / 0.6743 / 0.7446
+  Freezing rain, with station reports      0.9788 / 0.1928 / 0.2253             0.9821 / 0.2152 / 0.2594
+  Freezing rain, HRRR only                0.9788 / 0.1959 / 0.2278             0.9821 / 0.2188 / 0.2571
+  Freezing rain, NOAA's best              0.9520 / 0.1215 / 0.2010             0.9644 / 0.1875 / 0.2638
+These are comparison runs, not a choice between designs. HRRR only, the scores behind NOAA's best are: heat warning
+score in 2025 (99.52%); humidity warning score in 2025 (99.96%); cold ranking in 2025 (99.94%); freezing rain warning
+score in 2025 (97.46%). Thunderstorms and freezing rain barely change without the station reports; heat gains the most
+from them.
+
+READING
+Thunderstorms and freezing rain are the large margins. Heat and humidity are ahead on all three scores in both periods
+by smaller margins. Cold is ahead in the blind years and about level with NOAA's rescaled MOS in 2025.
+Hit rate: NOAA's rescaled MOS catches more events than ours for heat, humidity and cold, and NOAA's raw MOS catches
+more thunderstorm afternoons, in each case with more false alarms. NOAA's raw yes/no forecasts for heat, humidity and
+cold have lower false-alarm ratios than ours at the best-warning-score cut-off, with fewer hits; see the heat section
+above for ours at their false-alarm level.
+Multi-size Complexity against the station point alone, blind warning score: heat 0.714 to 0.718; humidity 0.772 to
+0.773; thunderstorms 0.373 to 0.402; cold 0.689 to 0.702; freezing rain 0.192 to 0.225.
+Combined with NOAA's MOS, the forecast is better again on every race (the NOAA MOS + ours rows). For the afternoon
+races that combination could only be issued after MOS arrives, about 16-17 UTC.
+
+LIMITS
+- NOAA's National Blend of Models (NBM), which forecasters now start from, was not raced. The opponents are the same
+  two as in the fog, heavy-rain and snow races.
+- NOAA's 12 UTC MOS carries no forecast of the day's high, so its heat index and dew point come from its 18, 21 and 00
+  UTC values. That holds its raw row down; the rescaled row corrects for it.
+- Thunder counts reports in the vicinity as well as at the station. 16 of the 384 stations never reported thunder in
+  2005-2025 and count as no-thunder for every method.
+- Afternoon races cover May-September only and night races October-April only.
+- Days missing from NOAA's HRRR archive are dropped for every method: 1,633 of 1,683 afternoon days and 2,286 of 2,335
+  nights were used.
+- HRRR's total cloud cover changed with the December 2020 model version (yearly mean 19-31% before, 42-45% after at
+  these stations). The models were learned on 2015-2016 and not adjusted.
+- 2025 is one year. Freezing rain has 258 events in 2025, so its 2025 scores move with a handful of events.
+- Station reports passed simple checks (impossible temperatures, dew point above temperature or above 90 F, wind above
+  100 kt); a few bad reports remain.
+- These are race results. The models are not frozen for live use and nothing here is in the app.
+
+FILES
+  wxcalc.py    heat index and wind chill (NWS formulas)          fetch5.py   station reports and NOAA GFS MOS (Iowa Environmental Mesonet)
+  hrrr5.py     NOAA HRRR at the stations, four sizes (AWS)       prep5.py    gathers the downloads into arrays
+  heat2.py     heat version 2: python3 heat2.py lines ; eval ; final   (needs fetch5b.py, prep5b.py and hrrr5.py pm2 / lag09 / lag06 first)
+  race5.py     the race: python3 race5.py heat | humid | thunder | cold | ice   (THR=75 TAG=humid75 for the second humidity threshold;
+               OBS=0 for HRRR only; RESUME=1 FAR_TARGETS=0.15,0.12,0.10,0.07,0.05 for the fewer-false-alarm table)
+  make_notes.py  writes this file from the result tables
+  Heat version 2 results: heat2_rt.csv, heat2_false_alarms.csv, heat2_choice.json (the settings-year choice), heat2_*_race_log.txt
+  Results: heat_rt.csv, humid_rt.csv, humid75_rt.csv, thunder_rt.csv, cold_rt.csv, ice_rt.csv, the five *_hrrronly_rt.csv, heat_lowfa.csv,
+  and what each race run printed (*_race_log.txt). Raw data is not included; the scripts download it again.
+  Run order: fetch5.py asos ; fetch5.py mos ; hrrr5.py pm 0 1 ; hrrr5.py night 0 1 ; prep5.py ; race5.py <target>
+  Heat version 2 after that: fetch5b.py ; prep5b.py ; hrrr5.py pm2 0 1 ; hrrr5.py lag09 0 1 ; hrrr5.py lag06 0 1 ; heat2.py lines ; heat2.py eval ; heat2.py final

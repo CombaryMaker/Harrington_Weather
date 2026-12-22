@@ -1,0 +1,27 @@
+heat station-periods with truth 623794 events 63932 | climatology periods 2005-2014 557248 0 s
+MOS station-periods 621984 | HRRR days 1633 of 1683 2 s
+rows 605453 learn 100338 choose 104196 blind 333693 final 55130 event rate 0.1024 2 s
+size point: lines {'temperature': 0.982, 'moisture': 0.953, 'heat index': 0.988, 'wind/mixing': 0.936, 'cloud/sun': 0.926, 'storms': 0.957, 'flows': 0.945, 'station reports': 0.973} stack AUC 0.9891 with station Sets 0.9889 423 s
+size 9 km: lines {'temperature': 0.982, 'moisture': 0.957, 'heat index': 0.988, 'wind/mixing': 0.937, 'cloud/sun': 0.927, 'storms': 0.959, 'flows': 0.945, 'station reports': 0.973} stack AUC 0.9891 with station Sets 0.989 914 s
+size 33 km: lines {'temperature': 0.982, 'moisture': 0.96, 'heat index': 0.988, 'wind/mixing': 0.937, 'cloud/sun': 0.928, 'storms': 0.96, 'flows': 0.945, 'station reports': 0.973} stack AUC 0.9889 with station Sets 0.9888 1382 s
+size 93 km: lines {'temperature': 0.983, 'moisture': 0.962, 'heat index': 0.987, 'wind/mixing': 0.937, 'cloud/sun': 0.929, 'storms': 0.963, 'flows': 0.946, 'station reports': 0.973} stack AUC 0.9888 with station Sets 0.9887 1799 s
+
+=== HEAT RACE (threshold 100.0) ===
+                                                                                     method    AUC  Brier_skill_vs_climatology    CSI  hit_rate  false_alarm_ratio  hits  false_alarms  misses
+                                             BLIND 2019-2024: Climatology (station x month) 0.9219                      0.0000 0.4213    0.6250             0.4361 22008         17023   13203
+     BLIND 2019-2024: NOAA GFS MOS 12Z heat index (from its temperature and dew point), raw 0.8096                      0.2541 0.5895    0.6267             0.0916 22068          2225   13143
+BLIND 2019-2024: NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled 0.9864                      0.5515 0.6953    0.8488             0.2064 29887          7772    5324
+                              BLIND 2019-2024: NOAA HRRR 12Z heat index at the station, raw 0.8299                      0.3001 0.6203    0.6691             0.1051 23558          2767   11653
+                         BLIND 2019-2024: NOAA HRRR 12Z heat index at the station, rescaled 0.9870                      0.5406 0.7000    0.8234             0.1764 28993          6208    6218
+                                                  BLIND 2019-2024: Ours, station point only 0.9891                      0.5751 0.7141    0.8300             0.1636 29224          5715    5987
+                                               BLIND 2019-2024: Ours, multi-size Complexity 0.9895                      0.5957 0.7181    0.8310             0.1591 29261          5538    5950
+                                                           BLIND 2019-2024: NOAA MOS + ours 0.9912                      0.6299 0.7376    0.8434             0.1453 29697          5049    5514
+                                                  FINAL 2025: Climatology (station x month) 0.9223                      0.0000 0.4368    0.6396             0.4206  3737          2713    2106
+          FINAL 2025: NOAA GFS MOS 12Z heat index (from its temperature and dew point), raw 0.8245                      0.2790 0.6091    0.6586             0.1097  3848           474    1995
+     FINAL 2025: NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled 0.9853                      0.5208 0.6735    0.8971             0.2701  5242          1940     601
+                                   FINAL 2025: NOAA HRRR 12Z heat index at the station, raw 0.7805                      0.1750 0.5398    0.5670             0.0818  3313           295    2530
+                              FINAL 2025: NOAA HRRR 12Z heat index at the station, rescaled 0.9870                      0.5008 0.6845    0.7844             0.1568  4583           852    1260
+                                                       FINAL 2025: Ours, station point only 0.9888                      0.5299 0.6926    0.7854             0.1458  4589           783    1254
+                                                    FINAL 2025: Ours, multi-size Complexity 0.9892                      0.5663 0.6990    0.7909             0.1425  4621           768    1222
+                                                                FINAL 2025: NOAA MOS + ours 0.9903                      0.6121 0.7288    0.8419             0.1555  4919           906     924
+done 1804 s

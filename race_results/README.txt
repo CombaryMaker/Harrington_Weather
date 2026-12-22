@@ -52,6 +52,24 @@ Heavy snow (0.25 inch melted): the warning score is a tie in the blind years (0.
 Hit rate: SPC catches more areas for one-inch hail and for severe wind.
 Heavy rain: in 2025 MOS rescaled has a slightly lower false-alarm ratio (0.617 against 0.623).
 
+THE FIVE RACES OF 22 DECEMBER 2026 (folder five/)
+Afternoon thunderstorms, freezing rain, dangerous heat, high humidity and dangerous cold, raced the same way (learn
+2015-2016, settings 2017-2018, blind 2019-2024, final 2025) against NOAA GFS MOS and NOAA HRRR at 384 airport stations.
+In the blind years ours is ahead of NOAA's best on AUC, Brier skill and CSI in all five. In 2025 it is ahead on 13 of
+the 15 scores; the two exceptions are the freezing-rain CSI (98.3% of NOAA's best) and the cold AUC (99.9%).
+These five races were run once, on 22 December 2026, and have not been run a second time from a fresh download.
+five/  <target>_rt.csv             thunder, ice (freezing rain), humid, cold: from race/five/race5.py
+       <target>_hrrronly_rt.csv    the same without the station-report line (HRRR only)
+       humid75_rt.csv              humidity at a dew point of 75 F or more
+       heat_rt.csv                 heat, version 1 (race5.py)
+       heat2_rt.csv                heat, version 2 (race/five/heat2.py): the forecast the app uses
+       heat2_false_alarms.csv      false alarms of each heat forecast at the same catch rate
+       heat2_choice.json           the choice of the version 2 design, made on the settings years only
+       *_race_log.txt              what the race runs printed
+       NOTES-five-new-races-2026-12-22.txt   the test, the opponents, the results and where NOAA leads
+Heat was scored on the blind years and on 2025 twice: version 1 first, then version 2, whose additions were chosen on
+the settings years only.
+
 HOW THIS RELATES TO THE FROZEN MODELS
 The frozen models in models/ were fitted again from the same race scripts on 2015-2018 and scored on 2025 only.
 models/FREEZE_CHECK.txt sets those 2025 scores against the FINAL 2025 rows here. The blind years 2019-2024 were not

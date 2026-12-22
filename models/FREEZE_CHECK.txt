@@ -75,3 +75,49 @@ READING
 
 LIVE CODE CHECK (largest difference between the live forecast code and the frozen model's own forecast, as a probability)
 Five days each (2025-01-10, 05-15, 06-20, 08-05, 11-02):  hail 0.00000024   severe wind 0.00000060
+
+=====================================================================================================================
+THUNDERSTORMS, FREEZING RAIN, HEAT, HUMIDITY AND COLD (the five races of 22 Dec 2026), frozen 22 Dec 2026
+
+WHAT WAS DONE
+The race scripts (race/five/race5.py and, for heat, race/five/heat2.py, unchanged) were run again with the recording
+hooks of pipeline/patch5.py on the races' own input files. Nothing was downloaded again. The models fitted on the learn
+years were saved (models/<category>.joblib, with SHA-256). Heat is version 2 of the heat race: heat2.py was run in its
+three steps (lines, eval, final), and the design chosen on the settings years came out the same as in the race.
+Full logs: thunder_freeze_log.txt, ice_freeze_log.txt, heat_freeze_log.txt, humid_freeze_log.txt, cold_freeze_log.txt.
+
+RESULT TABLES, THIS FREEZE AGAINST THE RACE
+Every row of every result table is identical to the race's (blind years 2019-2024 and final test 2025, every method,
+every column; largest difference 0): thunderstorms 16 rows, freezing rain 16, humidity 16, cold 16, heat version 2
+16 rows and the 44 rows of its false-alarm table.
+Because the inputs are the same files, this repeats the same calculation. It is not an independent second run: these
+five races have been run once from a fresh download (22 Dec 2026). For the first five, the learn, settings and final-test
+years were downloaded and run a second time for their freeze (above); their blind years were not.
+
+LIVE CODE CHECK (largest difference between the live forecast code and the race's own 2025 forecast, as a probability)
+Thunderstorms   2025-05-15, 2025-07-04, 2025-08-20, 2025-09-30:               0.00000009
+Humidity        2025-05-15, 2025-07-04, 2025-08-20, 2025-09-30:               0.00000015
+Cold            2025-01-10, 2025-02-19, 2025-11-15, 2025-12-10:               0.00000024
+Freezing rain   2025-01-10, 2025-02-19, 2025-11-15, 2025-12-10:               0
+Heat            2025-05-03, 2025-06-20, 2025-07-04, 2025-08-20, 2025-09-30:   0.00000018  (the stations the race had rows for)
+
+HEAT IN DAILY USE
+The second turn of the heat forecast averages the first forecasts of neighbouring stations. In the race only the
+stations that later had afternoon reports were in those averages. A daily run cannot know that in advance and uses
+every station with HRRR inputs. Measured on all 2025 race rows (152 days, 55,130 station-afternoons, 5,843 with
+dangerous heat): the largest difference in the chance is 0.030, the mean difference 0.00007, and 0.01% of the rows
+differ by more than 0.01. AUC is 0.9914 for both and the mean squared error 0.02466 for both.
+
+STATION REPORTS: LIVE DOWNLOAD AGAINST THE RACE FILES
+The daily download of the station reports (pipeline/obs5.py) was run for two past days and set against the race's own
+files: 2025-12-10 (the days d-2 and d-1 that cold, freezing rain, thunderstorms and humidity read) and 2025-07-04 in the
+longer form the heat forecast reads (days d-8 to d-1, 32,694 values; this morning's reports, 6,683 values). Every value
+was equal, and none was present in one and missing in the other.
+
+REAL RUNS WITH LIVE NOAA DATA (22 Dec 2026)
+Night of 21 Dec: HRRR 18 UTC inputs, 87 of 87 fields; station reports, 32 of 32 requests answered (376 stations with
+yesterday-afternoon reports); cold forecast for 384 stations (11 at 50% or more), freezing-rain forecast for 384
+stations (none above 6%); the publish check accepted the file (111 hex cells).
+The afternoon HRRR inputs were fetched once for 22 Dec (12 UTC run 65 of 65 fields and its extra layers 20 of 20;
+09 UTC run 6 of 6; 06 UTC run 4 of 4), with the same layout as in the races. Thunderstorms, heat and humidity are
+issued from May, so no afternoon forecast has been published yet.

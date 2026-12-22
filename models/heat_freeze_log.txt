@@ -1,0 +1,87 @@
+rows 605453 learn 100338 settings 104196 blind 333693 final 55130 event rate 0.1024 | HRRR days: 12Z 1633 extra layers 1635 09Z run 1640 06Z run 1637 19 s
+station line station reports 8 values | settings-year AUC 0.9711 35 s
+station line this morning 13 values | settings-year AUC 0.963 49 s
+station line yesterday's misses 14 values | settings-year AUC 0.9892 65 s
+station line around 25 values | settings-year AUC 0.9867 85 s
+size 0 lines, settings-year AUC {'temperature': 0.978, 'moisture': 0.957, 'heat index': 0.986, 'wind/mixing': 0.936, 'cloud/sun': 0.933, 'storms': 0.96, 'flows': 0.943, 'above': 0.984, 'earlier runs': 0.986} 204 s
+size 1 lines, settings-year AUC {'temperature': 0.978, 'moisture': 0.959, 'heat index': 0.985, 'wind/mixing': 0.935, 'cloud/sun': 0.934, 'storms': 0.961, 'flows': 0.943, 'above': 0.984, 'earlier runs': 0.986} 337 s
+size 2 lines, settings-year AUC {'temperature': 0.978, 'moisture': 0.962, 'heat index': 0.985, 'wind/mixing': 0.936, 'cloud/sun': 0.934, 'storms': 0.962, 'flows': 0.944, 'above': 0.984, 'earlier runs': 0.985} 471 s
+size 3 lines, settings-year AUC {'temperature': 0.978, 'moisture': 0.963, 'heat index': 0.985, 'wind/mixing': 0.936, 'cloud/sun': 0.935, 'storms': 0.965, 'flows': 0.944, 'above': 0.985, 'earlier runs': 0.985} 598 s
+line forecasts saved 598 s
+step lines done: models recorded 40 Sets cascades 0
+rows 605453 learn 100338 settings 104196 blind 333693 final 55130 event rate 0.1024 | HRRR days: 12Z 1633 extra layers 1635 09Z run 1640 06Z run 1637 2 s
+SETTINGS YEARS 2017-2018 (cross-validated) A version 1 lines {'AUC': 0.9875, 'Brier_skill': 0.5462, 'best_CSI': 0.6786, 'false_alarm_ratio_at_80pct_hits': 0.1898, 'false_alarms_at_80pct_hits': 1811} 75 s
+SETTINGS YEARS 2017-2018 (cross-validated) B all new lines {'AUC': 0.9896, 'Brier_skill': 0.5845, 'best_CSI': 0.7019, 'false_alarm_ratio_at_80pct_hits': 0.1601, 'false_alarms_at_80pct_hits': 1474} 152 s
+SETTINGS YEARS 2017-2018 (cross-validated) C all new lines + second turn {'AUC': 0.9896, 'Brier_skill': 0.5848, 'best_CSI': 0.7022, 'false_alarm_ratio_at_80pct_hits': 0.1607, 'false_alarms_at_80pct_hits': 1480} 250 s
+chosen on the settings years (highest Brier skill): C all new lines + second turn 250 s
+step eval done: models recorded 13 Sets cascades 37
+rows 605453 learn 100338 settings 104196 blind 333693 final 55130 event rate 0.1024 | HRRR days: 12Z 1633 extra layers 1635 09Z run 1640 06Z run 1637 2 s
+
+=== HEAT RACE, VERSION 2 (chosen design: C all new lines + second turn) ===
+                                                                                     method    AUC  Brier_skill_vs_climatology    CSI  hit_rate  false_alarm_ratio  hits  false_alarms  misses
+                                             BLIND 2019-2024: Climatology (station x month) 0.9219                      0.0000 0.4213    0.6250             0.4361 22008         17023   13203
+     BLIND 2019-2024: NOAA GFS MOS 12Z heat index (from its temperature and dew point), raw 0.8096                      0.2541 0.5895    0.6267             0.0916 22068          2225   13143
+BLIND 2019-2024: NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled 0.9864                      0.5515 0.6953    0.8488             0.2064 29887          7772    5324
+                              BLIND 2019-2024: NOAA HRRR 12Z heat index at the station, raw 0.8299                      0.3001 0.6203    0.6691             0.1051 23558          2767   11653
+                         BLIND 2019-2024: NOAA HRRR 12Z heat index at the station, rescaled 0.9870                      0.5406 0.7000    0.8234             0.1764 28993          6208    6218
+                                                           BLIND 2019-2024: Ours, version 1 0.9895                      0.5957 0.7181    0.8310             0.1591 29261          5538    5950
+                                                           BLIND 2019-2024: Ours, version 2 0.9917                      0.6349 0.7434    0.8525             0.1469 30019          5168    5192
+                                               BLIND 2019-2024: NOAA MOS + ours (version 2) 0.9925                      0.6553 0.7563    0.8626             0.1402 30374          4951    4837
+                                                  FINAL 2025: Climatology (station x month) 0.9223                      0.0000 0.4368    0.6396             0.4206  3737          2713    2106
+          FINAL 2025: NOAA GFS MOS 12Z heat index (from its temperature and dew point), raw 0.8245                      0.2790 0.6091    0.6586             0.1097  3848           474    1995
+     FINAL 2025: NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled 0.9853                      0.5208 0.6735    0.8971             0.2701  5242          1940     601
+                                   FINAL 2025: NOAA HRRR 12Z heat index at the station, raw 0.7805                      0.1750 0.5398    0.5670             0.0818  3313           295    2530
+                              FINAL 2025: NOAA HRRR 12Z heat index at the station, rescaled 0.9870                      0.5008 0.6845    0.7844             0.1568  4583           852    1260
+                                                                FINAL 2025: Ours, version 1 0.9892                      0.5663 0.6990    0.7909             0.1425  4621           768    1222
+                                                                FINAL 2025: Ours, version 2 0.9914                      0.6030 0.7275    0.8087             0.1213  4725           652    1118
+                                                    FINAL 2025: NOAA MOS + ours (version 2) 0.9918                      0.6362 0.7501    0.8496             0.1350  4964           775     879
+
+=== FALSE ALARMS AT THE SAME CATCH RATE ===
+         period  hit_rate                                                                            method  false_alarm_ratio  false_alarms  hits
+BLIND 2019-2024    0.6000        NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled             0.0785          1801 21148
+BLIND 2019-2024    0.6000                                 NOAA HRRR 12Z heat index at the station, rescaled             0.0863          1996 21127
+BLIND 2019-2024    0.6000                                                                   Ours, version 1             0.0551          1232 21127
+BLIND 2019-2024    0.6000                                                                   Ours, version 2             0.0455          1006 21127
+BLIND 2019-2024    0.7000        NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled             0.1128          3139 24701
+BLIND 2019-2024    0.7000                                 NOAA HRRR 12Z heat index at the station, rescaled             0.1164          3246 24648
+BLIND 2019-2024    0.7000                                                                   Ours, version 1             0.0874          2362 24648
+BLIND 2019-2024    0.7000                                                                   Ours, version 2             0.0689          1824 24648
+BLIND 2019-2024    0.8000        NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled             0.1697          5767 28210
+BLIND 2019-2024    0.8000                                 NOAA HRRR 12Z heat index at the station, rescaled             0.1625          5466 28169
+BLIND 2019-2024    0.8000                                                                   Ours, version 1             0.1389          4542 28169
+BLIND 2019-2024    0.8000                                                                   Ours, version 2             0.1116          3540 28169
+BLIND 2019-2024    0.9000        NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled             0.2651         11432 31692
+BLIND 2019-2024    0.9000                                 NOAA HRRR 12Z heat index at the station, rescaled             0.2434         10194 31690
+BLIND 2019-2024    0.9000                                                                   Ours, version 1             0.2305          9491 31690
+BLIND 2019-2024    0.9000                                                                   Ours, version 2             0.1903          7449 31690
+BLIND 2019-2024    0.6267 NOAA GFS MOS 12Z heat index (from its temperature and dew point), raw (as issued)             0.0916          2225 22068
+BLIND 2019-2024    0.6267                                              Ours, version 1 at the same hit rate             0.0623          1465 22068
+BLIND 2019-2024    0.6267                                              Ours, version 2 at the same hit rate             0.0504          1171 22068
+BLIND 2019-2024    0.6691                          NOAA HRRR 12Z heat index at the station, raw (as issued)             0.1051          2767 23558
+BLIND 2019-2024    0.6691                                              Ours, version 1 at the same hit rate             0.0761          1941 23558
+BLIND 2019-2024    0.6691                                              Ours, version 2 at the same hit rate             0.0597          1496 23558
+     FINAL 2025    0.6000        NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled             0.0982           382  3508
+     FINAL 2025    0.6000                                 NOAA HRRR 12Z heat index at the station, rescaled             0.0924           357  3506
+     FINAL 2025    0.6000                                                                   Ours, version 1             0.0661           248  3506
+     FINAL 2025    0.6000                                                                   Ours, version 2             0.0527           195  3506
+     FINAL 2025    0.7000        NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled             0.1371           650  4090
+     FINAL 2025    0.7000                                 NOAA HRRR 12Z heat index at the station, rescaled             0.1208           562  4090
+     FINAL 2025    0.7000                                                                   Ours, version 1             0.1011           460  4090
+     FINAL 2025    0.7000                                                                   Ours, version 2             0.0763           338  4090
+     FINAL 2025    0.8000        NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled             0.1813          1035  4674
+     FINAL 2025    0.8000                                 NOAA HRRR 12Z heat index at the station, rescaled             0.1655           927  4674
+     FINAL 2025    0.8000                                                                   Ours, version 1             0.1466           803  4674
+     FINAL 2025    0.8000                                                                   Ours, version 2             0.1174           622  4674
+     FINAL 2025    0.9000        NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled             0.2751          1995  5258
+     FINAL 2025    0.9000                                 NOAA HRRR 12Z heat index at the station, rescaled             0.2392          1653  5258
+     FINAL 2025    0.9000                                                                   Ours, version 1             0.2305          1575  5258
+     FINAL 2025    0.9000                                                                   Ours, version 2             0.1918          1248  5258
+     FINAL 2025    0.6586 NOAA GFS MOS 12Z heat index (from its temperature and dew point), raw (as issued)             0.1097           474  3848
+     FINAL 2025    0.6586                                              Ours, version 1 at the same hit rate             0.0849           357  3848
+     FINAL 2025    0.6586                                              Ours, version 2 at the same hit rate             0.0635           261  3848
+     FINAL 2025    0.5670                          NOAA HRRR 12Z heat index at the station, raw (as issued)             0.0818           295  3313
+     FINAL 2025    0.5670                                              Ours, version 1 at the same hit rate             0.0580           204  3313
+     FINAL 2025    0.5670                                              Ours, version 2 at the same hit rate             0.0480           167  3313
+done 9 s
+step final done: models recorded 0 Sets cascades 0
+frozen model saved models/heat.joblib | design: C all new lines + second turn

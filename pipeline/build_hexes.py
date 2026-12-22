@@ -4,7 +4,8 @@
 #
 # Usage: python build_hexes.py <in folder> <out folder> <run time YYYY-MM-DDTHH:MMZ> [published data folder]
 # Input: one CSV per forecast in the in folder, named <category>_<YYYY-MM-DD>.csv (the UTC date of the HRRR run):
-#   station categories (fog, snow, rain; written by live.py):       columns lat, lon, p
+#   station categories (fog, snow, rain; written by live.py; thunder, heat, humid, cold, ice; written by live5.py and
+#   live_heat.py):                                                  columns lat, lon, p
 #   area categories (hail, wind; written by live_storm.py):         columns lat0, lon0, lat1, lon1, p  (2.5-degree areas)
 # Output: harrington.geojson (hex cells, properties cat and p) and harrington_meta.json (run time and, per category,
 # the forecast window; the app stops showing a category when its window has ended).
@@ -21,6 +22,11 @@ WINDOWS = {
     'rain': (24, 30),   # 00-06 UTC (6 pm to midnight Central): half an inch of rain or more
     'wind': (12, 36),   # 12 UTC to 12 UTC: severe thunderstorm wind in the 2.5-degree area
     'hail': (12, 36),   # 12 UTC to 12 UTC: hail one inch and larger in the 2.5-degree area
+    'thunder': (18, 24),  # 18-00 UTC (noon to 6 pm Central): thunder reported at or near the station
+    'heat': (18, 24),     # 18-00 UTC: heat index of 100 F or more
+    'humid': (18, 24),    # 18-00 UTC: dew point of 70 F or more
+    'ice': (24, 30),      # 00-06 UTC (6 pm to midnight Central): freezing rain or freezing drizzle
+    'cold': (30, 36),     # 06-12 UTC next morning (midnight to 6 am Central): wind chill of 0 F or lower
 }
 ISO = '%Y-%m-%dT%H:%MZ'
 def window(cat, day):

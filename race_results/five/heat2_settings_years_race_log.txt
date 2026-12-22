@@ -1,0 +1,5 @@
+rows 605453 learn 100338 settings 104196 blind 333693 final 55130 event rate 0.1024 | HRRR days: 12Z 1633 extra layers 1635 09Z run 1640 06Z run 1637 5 s
+SETTINGS YEARS 2017-2018 (cross-validated) A version 1 lines {'AUC': 0.9875, 'Brier_skill': 0.5462, 'best_CSI': 0.6786, 'false_alarm_ratio_at_80pct_hits': 0.1898, 'false_alarms_at_80pct_hits': 1811} 67 s
+SETTINGS YEARS 2017-2018 (cross-validated) B all new lines {'AUC': 0.9896, 'Brier_skill': 0.5845, 'best_CSI': 0.7019, 'false_alarm_ratio_at_80pct_hits': 0.1601, 'false_alarms_at_80pct_hits': 1474} 133 s
+SETTINGS YEARS 2017-2018 (cross-validated) C all new lines + second turn {'AUC': 0.9896, 'Brier_skill': 0.5848, 'best_CSI': 0.7022, 'false_alarm_ratio_at_80pct_hits': 0.1607, 'false_alarms_at_80pct_hits': 1480} 210 s
+chosen on the settings years (highest Brier skill): C all new lines + second turn 210 s

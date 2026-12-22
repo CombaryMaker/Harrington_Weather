@@ -1,0 +1,10 @@
+rows 605453 learn 100338 settings 104196 blind 333693 final 55130 event rate 0.1024 | HRRR days: 12Z 1633 extra layers 1635 09Z run 1640 06Z run 1637 2 s
+station line station reports 8 values | settings-year AUC 0.9711 16 s
+station line this morning 13 values | settings-year AUC 0.963 26 s
+station line yesterday's misses 14 values | settings-year AUC 0.9892 35 s
+station line around 25 values | settings-year AUC 0.9867 47 s
+size 0 lines, settings-year AUC {'temperature': 0.978, 'moisture': 0.957, 'heat index': 0.986, 'wind/mixing': 0.936, 'cloud/sun': 0.933, 'storms': 0.96, 'flows': 0.943, 'above': 0.984, 'earlier runs': 0.986} 135 s
+size 1 lines, settings-year AUC {'temperature': 0.978, 'moisture': 0.959, 'heat index': 0.985, 'wind/mixing': 0.935, 'cloud/sun': 0.934, 'storms': 0.961, 'flows': 0.943, 'above': 0.984, 'earlier runs': 0.986} 225 s
+size 2 lines, settings-year AUC {'temperature': 0.978, 'moisture': 0.962, 'heat index': 0.985, 'wind/mixing': 0.936, 'cloud/sun': 0.934, 'storms': 0.962, 'flows': 0.944, 'above': 0.984, 'earlier runs': 0.985} 309 s
+size 3 lines, settings-year AUC {'temperature': 0.978, 'moisture': 0.963, 'heat index': 0.985, 'wind/mixing': 0.936, 'cloud/sun': 0.935, 'storms': 0.965, 'flows': 0.944, 'above': 0.985, 'earlier runs': 0.985} 393 s
+line forecasts saved 393 s

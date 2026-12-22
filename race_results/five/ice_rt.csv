@@ -1,0 +1,17 @@
+method,AUC,Brier_skill_vs_climatology,CSI,hit_rate,false_alarm_ratio,hits,false_alarms,misses
+BLIND 2019-2024: Climatology (station x month),0.8237,0.0,0.026,0.0677,0.9595,117,2774,1610
+"BLIND 2019-2024: NOAA GFS MOS 18Z freezing precipitation, raw",0.5935,-0.0079,0.1585,0.1876,0.4945,324,317,1403
+"BLIND 2019-2024: NOAA GFS MOS 18Z freezing precipitation, rescaled",0.952,0.1215,0.201,0.3156,0.6438,545,985,1182
+"BLIND 2019-2024: NOAA HRRR 18Z freezing rain at the station, raw",0.7204,-1.3757,0.1601,0.4476,0.8004,773,3100,954
+"BLIND 2019-2024: NOAA HRRR 18Z freezing rain at the station, rescaled",0.721,0.1031,0.1739,0.3503,0.7434,605,1753,1122
+"BLIND 2019-2024: Ours, station point only",0.9772,0.1613,0.1918,0.4441,0.7476,767,2272,960
+"BLIND 2019-2024: Ours, multi-size Complexity",0.9788,0.1928,0.2253,0.3277,0.5811,566,785,1161
+BLIND 2019-2024: NOAA MOS + ours,0.9811,0.2226,0.2676,0.4517,0.6037,780,1188,947
+FINAL 2025: Climatology (station x month),0.8359,0.0,0.0252,0.0698,0.9619,18,455,240
+"FINAL 2025: NOAA GFS MOS 18Z freezing precipitation, raw",0.6237,0.0188,0.2032,0.2481,0.4711,64,57,194
+"FINAL 2025: NOAA GFS MOS 18Z freezing precipitation, rescaled",0.9644,0.1875,0.2638,0.4264,0.5911,110,159,148
+"FINAL 2025: NOAA HRRR 18Z freezing rain at the station, raw",0.7147,-1.0055,0.1792,0.4341,0.7662,112,367,146
+"FINAL 2025: NOAA HRRR 18Z freezing rain at the station, rescaled",0.7151,0.1334,0.1973,0.345,0.6844,89,193,169
+"FINAL 2025: Ours, station point only",0.9799,0.1706,0.187,0.469,0.7627,121,389,137
+"FINAL 2025: Ours, multi-size Complexity",0.9821,0.2152,0.2594,0.4031,0.5789,104,143,154
+FINAL 2025: NOAA MOS + ours,0.9836,0.2635,0.2786,0.5,0.6138,129,205,129

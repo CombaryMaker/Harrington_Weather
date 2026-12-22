@@ -21,6 +21,23 @@ while read -r cat day <&3; do
         touch "$h/fetched"
       fi
       ( cd "work_fc/storm_$day/$cat" && $PY "$R/pipeline/live_storm.py" "$cat" "$day" "$R/models/$cat.joblib" "$R/out/${cat}_$day.csv" ) || echo "$cat: no forecast made" ;;
+    thunder|humid|cold|ice)
+      case "$cat" in thunder|humid) set5=pm ;; *) set5=night ;; esac
+      w="work_fc/five_${set5}_$day"; mkdir -p "$w" && cp race/five/stations.csv "$w/"
+      if [ ! -f "$w/fetched" ]; then   # the HRRR inputs and the station reports are shared by the forecasts of one set
+        ( cd "$w" && DAYS="$day" $PY "$R/pipeline/run_race_tool.py" five "$set5" | tail -n 1; $PY "$R/pipeline/obs5.py" "$day" )
+        touch "$w/fetched"
+      fi
+      ( cd "$w" && $PY "$R/pipeline/live5.py" "$cat" "$day" "$R/models/$cat.joblib" "$R/out/${cat}_$day.csv" ) || echo "$cat: no forecast made" ;;
+    heat)
+      # heat (version 2 of the heat race) also reads the week before the forecast day, the two earlier HRRR runs and this
+      # morning's station reports; its work folder is the one of thunderstorms and humidity
+      w="work_fc/five_pm_$day"; mkdir -p "$w" && cp race/five/stations.csv "$w/"
+      ( cd "$w" && days=$($PY "$R/pipeline/live_heat.py" window "$day") \
+          && DAYS="$days" $PY "$R/pipeline/run_race_tool.py" five pm | tail -n 1 \
+          && for s in pm2 lag09 lag06; do DAYS="$day" $PY "$R/pipeline/run_race_tool.py" five "$s" | tail -n 1; done \
+          && NBACK=8 MORNING=1 $PY "$R/pipeline/obs5.py" "$day" \
+          && $PY "$R/pipeline/live_heat.py" "$day" "$R/models/heat.joblib" "$R/out/heat_$day.csv" ) || echo "heat: no forecast made" ;;
   esac
 done 3< plan.txt
 $PY pipeline/build_hexes.py out incoming "$(date -u +%Y-%m-%dT%H:%MZ)" data

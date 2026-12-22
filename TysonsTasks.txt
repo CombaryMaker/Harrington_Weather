@@ -26,8 +26,9 @@ YOUR TASKS
 
 A. CHECK FUNCTIONS (start here)
 Go through every function of the live app and confirm it works.
-   - Each weather type: on/off switch; Harrington/NOAA switch; the switch is locked to NOAA for tornado, hurricane,
-     heat, cold and fire.
+   - Each weather type: on/off switch; Harrington/NOAA switch; the switch is locked to NOAA for tornado, hurricane
+     and fire, and locked to Harrington for humidity (NOAA issues no forecast of it). Added 22 Dec 2026: thunderstorms,
+     freezing rain, heat, cold and humidity have Harrington forecasts; each is issued only in its months (see README).
    - Radar and cloud cover: on/off; both refresh about every 5 minutes.
    - Tap a coloured area: the pop-up names the hazard, its source (Harrington or NOAA) and its time.
      Harrington pop-ups give the chance and what it is a chance of.

@@ -1,0 +1,17 @@
+method,AUC,Brier_skill_vs_climatology,CSI,hit_rate,false_alarm_ratio,hits,false_alarms,misses
+BLIND 2019-2024: Climatology (station x month),0.9063,0.0,0.2807,0.6116,0.6584,17213,33169,10929
+"BLIND 2019-2024: NOAA GFS MOS 18Z wind chill (from its temperature and wind), raw",0.9316,0.3324,0.6448,0.8879,0.2981,24986,10610,3156
+"BLIND 2019-2024: NOAA GFS MOS 18Z wind chill (from its temperature and wind), rescaled",0.9916,0.6331,0.6809,0.851,0.2269,23948,7028,4194
+"BLIND 2019-2024: NOAA HRRR 18Z wind chill at the station, raw",0.8668,0.4773,0.6595,0.7418,0.1439,20875,3510,7267
+"BLIND 2019-2024: NOAA HRRR 18Z wind chill at the station, rescaled",0.99,0.6126,0.6672,0.7618,0.157,21439,3993,6703
+"BLIND 2019-2024: Ours, station point only",0.9913,0.6446,0.6841,0.7815,0.154,21992,4004,6150
+"BLIND 2019-2024: Ours, multi-size Complexity",0.9919,0.6565,0.6987,0.8161,0.1707,22967,4729,5175
+BLIND 2019-2024: NOAA MOS + ours,0.9939,0.6924,0.7253,0.8513,0.1694,23956,4886,4186
+FINAL 2025: Climatology (station x month),0.9338,0.0,0.349,0.6542,0.572,3508,4689,1854
+"FINAL 2025: NOAA GFS MOS 18Z wind chill (from its temperature and wind), raw",0.9484,0.4004,0.7028,0.9204,0.2517,4935,1660,427
+"FINAL 2025: NOAA GFS MOS 18Z wind chill (from its temperature and wind), rescaled",0.9944,0.6743,0.7446,0.8911,0.1809,4778,1055,584
+"FINAL 2025: NOAA HRRR 18Z wind chill at the station, raw",0.8993,0.5464,0.7325,0.8062,0.111,4323,540,1039
+"FINAL 2025: NOAA HRRR 18Z wind chill at the station, rescaled",0.993,0.6516,0.7363,0.8241,0.1265,4419,640,943
+"FINAL 2025: Ours, station point only",0.9935,0.6715,0.7366,0.8206,0.1219,4400,611,962
+"FINAL 2025: Ours, multi-size Complexity",0.9938,0.6771,0.7455,0.8495,0.1411,4555,748,807
+FINAL 2025: NOAA MOS + ours,0.9956,0.7173,0.7725,0.887,0.1432,4756,795,606

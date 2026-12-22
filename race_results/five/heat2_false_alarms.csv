@@ -1,0 +1,45 @@
+period,hit_rate,method,false_alarm_ratio,false_alarms,hits
+BLIND 2019-2024,0.6,"NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled",0.0785,1801,21148
+BLIND 2019-2024,0.6,"NOAA HRRR 12Z heat index at the station, rescaled",0.0863,1996,21127
+BLIND 2019-2024,0.6,"Ours, version 1",0.0551,1232,21127
+BLIND 2019-2024,0.6,"Ours, version 2",0.0455,1006,21127
+BLIND 2019-2024,0.7,"NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled",0.1128,3139,24701
+BLIND 2019-2024,0.7,"NOAA HRRR 12Z heat index at the station, rescaled",0.1164,3246,24648
+BLIND 2019-2024,0.7,"Ours, version 1",0.0874,2362,24648
+BLIND 2019-2024,0.7,"Ours, version 2",0.0689,1824,24648
+BLIND 2019-2024,0.8,"NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled",0.1697,5767,28210
+BLIND 2019-2024,0.8,"NOAA HRRR 12Z heat index at the station, rescaled",0.1625,5466,28169
+BLIND 2019-2024,0.8,"Ours, version 1",0.1389,4542,28169
+BLIND 2019-2024,0.8,"Ours, version 2",0.1116,3540,28169
+BLIND 2019-2024,0.9,"NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled",0.2651,11432,31692
+BLIND 2019-2024,0.9,"NOAA HRRR 12Z heat index at the station, rescaled",0.2434,10194,31690
+BLIND 2019-2024,0.9,"Ours, version 1",0.2305,9491,31690
+BLIND 2019-2024,0.9,"Ours, version 2",0.1903,7449,31690
+BLIND 2019-2024,0.6267,"NOAA GFS MOS 12Z heat index (from its temperature and dew point), raw (as issued)",0.0916,2225,22068
+BLIND 2019-2024,0.6267,"Ours, version 1 at the same hit rate",0.0623,1465,22068
+BLIND 2019-2024,0.6267,"Ours, version 2 at the same hit rate",0.0504,1171,22068
+BLIND 2019-2024,0.6691,"NOAA HRRR 12Z heat index at the station, raw (as issued)",0.1051,2767,23558
+BLIND 2019-2024,0.6691,"Ours, version 1 at the same hit rate",0.0761,1941,23558
+BLIND 2019-2024,0.6691,"Ours, version 2 at the same hit rate",0.0597,1496,23558
+FINAL 2025,0.6,"NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled",0.0982,382,3508
+FINAL 2025,0.6,"NOAA HRRR 12Z heat index at the station, rescaled",0.0924,357,3506
+FINAL 2025,0.6,"Ours, version 1",0.0661,248,3506
+FINAL 2025,0.6,"Ours, version 2",0.0527,195,3506
+FINAL 2025,0.7,"NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled",0.1371,650,4090
+FINAL 2025,0.7,"NOAA HRRR 12Z heat index at the station, rescaled",0.1208,562,4090
+FINAL 2025,0.7,"Ours, version 1",0.1011,460,4090
+FINAL 2025,0.7,"Ours, version 2",0.0763,338,4090
+FINAL 2025,0.8,"NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled",0.1813,1035,4674
+FINAL 2025,0.8,"NOAA HRRR 12Z heat index at the station, rescaled",0.1655,927,4674
+FINAL 2025,0.8,"Ours, version 1",0.1466,803,4674
+FINAL 2025,0.8,"Ours, version 2",0.1174,622,4674
+FINAL 2025,0.9,"NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled",0.2751,1995,5258
+FINAL 2025,0.9,"NOAA HRRR 12Z heat index at the station, rescaled",0.2392,1653,5258
+FINAL 2025,0.9,"Ours, version 1",0.2305,1575,5258
+FINAL 2025,0.9,"Ours, version 2",0.1918,1248,5258
+FINAL 2025,0.6586,"NOAA GFS MOS 12Z heat index (from its temperature and dew point), raw (as issued)",0.1097,474,3848
+FINAL 2025,0.6586,"Ours, version 1 at the same hit rate",0.0849,357,3848
+FINAL 2025,0.6586,"Ours, version 2 at the same hit rate",0.0635,261,3848
+FINAL 2025,0.567,"NOAA HRRR 12Z heat index at the station, raw (as issued)",0.0818,295,3313
+FINAL 2025,0.567,"Ours, version 1 at the same hit rate",0.058,204,3313
+FINAL 2025,0.567,"Ours, version 2 at the same hit rate",0.048,167,3313

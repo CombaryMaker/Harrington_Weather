@@ -1,0 +1,17 @@
+method,AUC,Brier_skill_vs_climatology,CSI,hit_rate,false_alarm_ratio,hits,false_alarms,misses
+BLIND 2019-2024: Climatology (station x month),0.9219,0.0,0.4213,0.625,0.4361,22008,17023,13203
+"BLIND 2019-2024: NOAA GFS MOS 12Z heat index (from its temperature and dew point), raw",0.8096,0.2541,0.5895,0.6267,0.0916,22068,2225,13143
+"BLIND 2019-2024: NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled",0.9864,0.5515,0.6953,0.8488,0.2064,29887,7772,5324
+"BLIND 2019-2024: NOAA HRRR 12Z heat index at the station, raw",0.8299,0.3001,0.6203,0.6691,0.1051,23558,2767,11653
+"BLIND 2019-2024: NOAA HRRR 12Z heat index at the station, rescaled",0.987,0.5406,0.7,0.8234,0.1764,28993,6208,6218
+"BLIND 2019-2024: Ours, station point only",0.9879,0.5442,0.6985,0.8091,0.1637,28489,5576,6722
+"BLIND 2019-2024: Ours, multi-size Complexity",0.9886,0.5757,0.707,0.8283,0.1716,29167,6042,6044
+BLIND 2019-2024: NOAA MOS + ours,0.9907,0.6192,0.7323,0.8499,0.1589,29925,5654,5286
+FINAL 2025: Climatology (station x month),0.9223,0.0,0.4368,0.6396,0.4206,3737,2713,2106
+"FINAL 2025: NOAA GFS MOS 12Z heat index (from its temperature and dew point), raw",0.8245,0.279,0.6091,0.6586,0.1097,3848,474,1995
+"FINAL 2025: NOAA GFS MOS 12Z heat index (from its temperature and dew point), rescaled",0.9853,0.5208,0.6735,0.8971,0.2701,5242,1940,601
+"FINAL 2025: NOAA HRRR 12Z heat index at the station, raw",0.7805,0.175,0.5398,0.567,0.0818,3313,295,2530
+"FINAL 2025: NOAA HRRR 12Z heat index at the station, rescaled",0.987,0.5008,0.6845,0.7844,0.1568,4583,852,1260
+"FINAL 2025: Ours, station point only",0.9871,0.4751,0.6605,0.7428,0.1436,4340,728,1503
+"FINAL 2025: Ours, multi-size Complexity",0.9879,0.5274,0.6812,0.7756,0.1516,4532,810,1311
+FINAL 2025: NOAA MOS + ours,0.9895,0.5958,0.7229,0.8477,0.1692,4953,1009,890

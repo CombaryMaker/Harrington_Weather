@@ -14,12 +14,18 @@ const CATS = [
   { id: 'hail',      name: 'Hail',                 ramp: ['#cdf2ee', '#6fd3c8', '#119c8f', '#00544c'], ours: true },
   { id: 'tornado',   name: 'Tornado',              ramp: ['#fbd3f0', '#f07ad0', '#c4119a', '#6b0052'], ours: false },
   { id: 'hurricane', name: 'Hurricane & tropical', ramp: ['#e6dcf7', '#b393e6', '#7442c8', '#3a1287'], ours: false },
-  { id: 'heat',      name: 'Heat',                 ramp: ['#ffdcd6', '#ff8f7f', '#e02a1b', '#8a0a05'], ours: false },
-  { id: 'cold',      name: 'Cold & freeze',        ramp: ['#dff8ff', '#8fdcf2', '#21a9cf', '#00607e'], ours: false },
+  { id: 'thunder',   name: 'Thunderstorms',        ramp: ['#fff8c4', '#ffe35a', '#e0b400', '#866a00'], ours: true, months: 'May to September' },
+  { id: 'ice',       name: 'Freezing rain',        ramp: ['#ffe1ea', '#ff9fbb', '#e8487c', '#8f123f'], ours: true, months: 'October to April' },
+  { id: 'heat',      name: 'Heat',                 ramp: ['#ffdcd6', '#ff8f7f', '#e02a1b', '#8a0a05'], ours: true, months: 'May to September' },
+  { id: 'cold',      name: 'Cold & freeze',        ramp: ['#dff8ff', '#8fdcf2', '#21a9cf', '#00607e'], ours: true, months: 'October to April' },
+  { id: 'humid',     name: 'Humidity',             ramp: ['#eff3c8', '#cbd66c', '#8f9e1f', '#4d5708'], ours: true, noaa: false, months: 'May to September' },
   { id: 'fire',      name: 'Fire weather',         ramp: ['#f6e2cf', '#dba57a', '#a85b25', '#5c2a08'], ours: false },
 ];
+// noaa: false = NOAA issues no forecast of this event; the layer shows the Harrington forecast or nothing.
+// months = the months a Harrington forecast was raced in and is issued in; outside them NOAA is shown.
 const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
-const DEFAULT_ON = new Set(['fog', 'snow', 'rain', 'wind', 'hail', 'tornado', 'hurricane', 'heat']);
+const DEFAULT_ON = new Set(['fog', 'snow', 'rain', 'wind', 'hail', 'tornado', 'hurricane', 'thunder', 'ice', 'heat', 'cold']);
+const STATE_VERSION = 2;      // 2: thunderstorms, freezing rain and humidity added; heat and cold became Harrington forecasts
 const MAX_FEATURES = 20000;   // refuse absurdly large files
 const $ = id => document.getElementById(id);
 
@@ -38,10 +44,13 @@ function loadState() {
         base.cats[c.id].src = (c.ours && v.src !== 'noaa') ? 'ours' : 'noaa';
       }
     }
+    // Choices saved before heat and cold had a Harrington forecast say "NOAA" only because nothing else existed then.
+    if (s.v !== STATE_VERSION) for (const id of ['heat', 'cold']) base.cats[id].src = 'ours';
   }
+  for (const c of CATS) if (c.noaa === false) base.cats[c.id].src = 'ours';
   return base;
 }
-function saveState() { try { localStorage.setItem('hw_state', JSON.stringify(state)); } catch (e) { /* storage may be off */ } }
+function saveState() { try { state.v = STATE_VERSION; localStorage.setItem('hw_state', JSON.stringify(state)); } catch (e) { /* storage may be off */ } }
 
 // ---------- NOAA product -> category & severity ----------
 function classifyAlert(t) {
@@ -52,7 +61,8 @@ function classifyAlert(t) {
   if (/tornado/i.test(t)) cats.push('tornado');
   else if (/hurricane|tropical storm|storm surge|typhoon/i.test(t)) cats.push('hurricane');
   else if (/severe thunderstorm/i.test(t)) cats.push('wind', 'hail');
-  else if (/winter|blizzard|ice storm|snow|lake effect|freezing rain|sleet/i.test(t)) cats.push('snow');
+  else if (/ice storm|freezing rain|freezing drizzle/i.test(t)) cats.push('ice');
+  else if (/winter|blizzard|snow|lake effect|sleet/i.test(t)) cats.push('snow');
   else if (/fog/i.test(t)) cats.push('fog');
   else if (/flood/i.test(t)) cats.push('rain');
   else if (/heat/i.test(t)) cats.push('heat');
@@ -93,7 +103,7 @@ function setRaster(id, urlFn, opacity, visible) {
 }
 
 const EMPTY = { type: 'FeatureCollection', features: [] };
-let alertsFC = EMPTY, spcFC = { tornado: EMPTY, hail: EMPTY, wind: EMPTY }, nhcFC = EMPTY, oursFC = null, oursMeta = null;
+let alertsFC = EMPTY, spcFC = { tornado: EMPTY, hail: EMPTY, wind: EMPTY }, spcThunderFC = EMPTY, nhcFC = EMPTY, oursFC = null, oursMeta = null;
 const loaded = { alerts: null, radar: null };
 
 function colorExpr() {
@@ -121,6 +131,11 @@ const OURS_WHAT = {
   rain: 'heavy rain (half an inch or more)',
   wind: 'severe thunderstorm wind somewhere in this region',
   hail: 'hail an inch or larger somewhere in this region',
+  thunder: 'a thunderstorm at or near this spot this afternoon',
+  ice: 'freezing rain or freezing drizzle this evening',
+  heat: 'a heat index of 100°F or more this afternoon',
+  cold: 'a wind chill of 0°F or lower tonight',
+  humid: 'a dew point of 70°F or more this afternoon (muggy air)',
 };
 function buildWx() {
   // Combine all sources into one collection according to the user's choices.
@@ -154,6 +169,8 @@ function buildWx() {
       const dn = Number(f.properties.DN); if (!isFinite(dn) || dn <= 0) continue;
       push(f, c.id, spcSev(c.id, dn), 'NOAA Storm Prediction Center', `${c.name} outlook: ${dn}% chance within 25 miles`, 'Today');
     }
+    if (c.id === 'thunder') for (const f of spcThunderFC.features)
+      push(f, 'thunder', 2, 'NOAA Storm Prediction Center', 'Thunderstorms expected (general thunderstorm outlook)', 'Today');
     if (c.id === 'hurricane') for (const f of nhcFC.features) {
       const nm = f.properties.stormname || f.properties.STORMNAME;
       push(f, 'hurricane', 3, 'NOAA National Hurricane Center', 'Forecast cone' + (typeof nm === 'string' ? ': ' + nm.slice(0, 40) : ''), '');
@@ -234,6 +251,9 @@ async function loadSPC() {
     try { spcFC[k] = cleanFC(await getJSON(`https://www.spc.noaa.gov/products/outlook/day1otlk_${n}.lyr.geojson`), p => ({ DN: Number(p.DN) })); }
     catch (e) { console.warn('spc', k, e); }
   }
+  // General thunderstorm area of the Day 1 outlook (label TSTM); it is drawn to include the severe-risk areas inside it.
+  try { spcThunderFC = cleanFC(await getJSON('https://www.spc.noaa.gov/products/outlook/day1otlk_cat.lyr.geojson'), p => (p.LABEL === 'TSTM' ? { LABEL: 'TSTM' } : null)); }
+  catch (e) { console.warn('spc', 'thunder', e); }
 }
 async function loadNHC() {
   const base = 'https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather/MapServer';
@@ -275,7 +295,8 @@ function updateStatus() {
   const want = CATS.filter(c => c.ours && state.cats[c.id].on && state.cats[c.id].src === 'ours');
   const have = want.filter(c => oursWindow(c.id)), miss = want.filter(c => !oursWindow(c.id));
   if (have.length) s += ` · Harrington forecast issued ${new Date(Date.parse(oursMeta.run)).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}`;
-  if (miss.length) s += ` · NOAA shown for ${miss.map(c => c.name.toLowerCase()).join(', ')} until the next Harrington forecast`;
+  const missN = miss.filter(c => c.noaa !== false);
+  if (missN.length) s += ` · NOAA shown for ${missN.map(c => c.name.toLowerCase()).join(', ')} until the next Harrington forecast`;
   $('status').textContent = s;
 }
 
@@ -294,6 +315,8 @@ function buildPanel() {
     for (const [val, text] of [['ours', 'Harrington'], ['noaa', 'NOAA']]) {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = text;
       if (val === 'ours' && !c.ours) { b.disabled = true; b.title = 'Not a Harrington win yet - NOAA used'; }
+      if (val === 'ours' && c.ours && c.months) b.title = `Harrington forecast issued ${c.months}, the months it was tested in`;
+      if (val === 'noaa' && c.noaa === false) { b.disabled = true; b.title = 'NOAA issues no forecast of this'; }
       if (val === st.src) b.classList.add('on');
       b.addEventListener('click', () => { if (b.disabled) return; st.src = val; saveState(); buildPanel(); redraw(); });
       seg.append(b);
