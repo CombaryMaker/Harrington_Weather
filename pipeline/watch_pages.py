@@ -32,8 +32,10 @@ def write_log(path, rows):
         w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator='\n'); w.writeheader(); w.writerows(rows)
 def key(r): return (r['day'], r['target'], r['sid'])
 
-def check_row(r, sids):
-    if not DAY.match(r['day']) or r['target'] not in TARGETS or not SID.match(r['sid']) or r['sid'] not in sids: return 'bad day, forecast or station'
+def check_row(r, sids, old=None):
+    # old: stations no longer watched, each with the last night it was logged; their rows up to that night stay valid
+    if not DAY.match(r['day']) or r['target'] not in TARGETS or not SID.match(r['sid']): return 'bad day, forecast or station'
+    if r['sid'] not in sids and not (old and r['sid'] in old and r['day'] <= old[r['sid']]): return 'bad day, forecast or station'
     if not all(ISO.match(r[k]) for k in ('window_from', 'window_to', 'made_utc')) or not r['window_from'] < r['window_to']: return 'bad time'
     if not r['made_utc'] < r['window_from']: return 'forecast made after its window started'
     if not PROB.match(r['ours_p']) or not PROB.match(r['ours_cut']) or not (0.0 <= float(r['ours_p']) <= 1.0) or not (0.0 < float(r['ours_cut']) < 1.0): return 'bad chance'
@@ -79,11 +81,12 @@ def accept(src, dst):
     try: cities = json.load(open(cit_f)); new = read_log(new_f); old = read_log(old_f)
     except Exception as e: return refuse('cannot read: ' + str(e)[:80])
     sids = {s['sid'] for c in cities['cities'] for s in c['stations']}
+    gone = {s['sid']: str(s.get('last_night', '')) for c in cities['cities'] for s in c.get('no_noaa', [])}
     if len(new) > MAX_ROWS: return refuse('too many rows')
     seen = {}
     for r in new:
         if set(r) != set(FIELDS) or any(not isinstance(v, str) for v in r.values()): return refuse('unexpected row')
-        why = check_row(r, sids)
+        why = check_row(r, sids, gone)
         if why: return refuse(why + ' in row ' + '/'.join(key(r)))
         if key(r) in seen: return refuse('row twice: ' + '/'.join(key(r)))
         seen[key(r)] = r

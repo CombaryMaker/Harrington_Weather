@@ -23,8 +23,10 @@ This app is not made or endorsed by NOAA. For warnings that affect your safety, 
 THE CITY WATCH LOG (added 22 December 2026)
 Log page: https://combarymaker.github.io/Harrington_Weather/watch.html      The log itself: data/watch/log.csv
 A public record for eight cities (Seattle, Dallas-Fort Worth, New York, Chicago, Madison, Atlanta, Denver, Salt Lake
-City). Each city is covered by every one of the 384 forecast stations within 100 miles of it: 27 stations in all
-(data/watch/cities.json). Every evening the Harrington forecasts for those stations are written to the log before
+City). Each city is covered by every one of the 384 forecast stations within 100 miles of it for which NOAA issues
+its own station forecast (GFS MOS): 25 stations in all (data/watch/cities.json). Two more within 100 miles of Salt
+Lake City, Eagle View and Dugway, have no NOAA station forecast; they were logged on the first night only and their
+rows stay in the log. Every evening the Harrington forecasts for those stations are written to the log before
 their window starts. NOAA's GFS MOS forecast of the same night comes out about two hours after ours; the next morning
 it is added beside ours, as issued, together with what the station reported. The log page shows the last two nights
 and can open the whole log; anyone can download the file.

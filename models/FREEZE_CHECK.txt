@@ -123,7 +123,10 @@ The afternoon HRRR inputs were fetched once for 22 Dec (12 UTC run 65 of 65 fiel
 issued from May, so no afternoon forecast has been published yet.
 
 CITY WATCH LOG CHECKS (22 Dec 2026; pipeline/watch.py, pipeline/watch_pages.py)
-The log covers eight cities through the 27 forecast stations within 100 miles of them, for the five night forecasts.
+The log covers eight cities through the 25 forecast stations within 100 miles of them that have a NOAA station
+forecast, for the five night forecasts. (27 stations lie within 100 miles. NOAA's archive holds no GFS MOS for Eagle
+View U16 and Dugway DPG: 0 rows for 8 to 22 Dec 2026, against 1,239 each for Salt Lake City and Provo. Those two were
+logged on the first night, 22 Dec 2026, and are not watched after it.)
 
 Cut-offs (pipeline/watch_cuts.json). Each frozen model's freeze log gives how many 2025 rows its yes/no cut-off warned;
 the model file holds its own 2025 forecasts for the same rows; the cut-off is the lowest chance that was still a yes.
@@ -135,7 +138,7 @@ the model file holds its own 2025 forecasts for the same rows; the cut-off is th
   from yes to no, and none for cold.
 
 NOAA's forecast as issued (GFS MOS, 18 UTC cycle). The log's MOS rules were run on the race's own MOS files for 2025 at
-the 27 watch stations and set against the race's arrays and formulas: the same yes/no in 5,300 of 5,300 station-nights
+the 27 stations within 100 miles (25 have MOS) and set against the race's arrays and formulas: the same yes/no in 5,300 of 5,300 station-nights
 for cold (339 yes) and 5,300 of 5,300 for freezing rain (12 yes). The fog, snow and rain rules are the same lines as
 in race/fog/fog_rt.py, race/snow/snow_rt.py and race/rain/rain_rt.py; their race MOS files were not at hand to compare.
 
@@ -152,3 +155,13 @@ MOS yes); two stations have no NOAA MOS (Eagle View and Dugway, Utah), and Dugwa
 The publish check: eight ways of changing a published log were tried (a changed chance, a changed yes/no, a removed
 row, a changed outcome, a changed NOAA call, changed text in a closed row, a forecast dated after its window started,
 a station outside the list). All eight were refused; a proper new forecast was accepted.
+
+Revision of 22 Dec 2026, 20:15 UTC (after the first night was logged).
+  Stations: watched only where NOAA issues GFS MOS (25 stations, eight cities). The morning step no longer reads an
+  empty MOS download as "NOAA has none": it waits for the file, up to 36 hours, so a late archive cannot close a row early.
+  Publish check (local-tests/check_publish.py, on the published log of 135 rows): 17 of 17. The published log and a
+  proper new forecast are accepted; 11 kinds of tampering are refused; a new forecast for U16 or DPG after 22 Dec is refused.
+  Morning step on real data (local-tests/check_morning.py, night of 21 Dec 2026, in memory only, all five forecasts,
+  27 stations): 126 of 135 rows closed in 64 s; NOAA's call given for 25 of 25 watched stations in each forecast; the
+  9 rows left open are waiting for enough station reports. None of the 135 rows would be refused by the publish check.
+  Log page: 28 of 28 browser checks, desktop and phone widths.

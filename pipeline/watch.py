@@ -5,7 +5,7 @@
 # issued, and what happened is read from the station reports with the same rules the races used.
 #
 # The eight cities: Seattle, Dallas-Fort Worth, New York, Chicago, Madison, Atlanta, Denver, Salt Lake City. Each city is
-# covered by every one of the 384 forecast stations within 100 miles of it (data/watch/cities.json).
+# covered by every one of the 384 forecast stations within 100 miles of it that has a NOAA station forecast (data/watch/cities.json).
 # Forecasts logged now: the five night forecasts (fog, snow, heavy rain, cold, freezing rain). Hail, severe wind and the
 # three summer forecasts are not in the log yet.
 #
@@ -36,6 +36,10 @@ from watch_pages import FIELDS, read_log, write_log
 CITIES = [('Seattle', 47.6062, -122.3321), ('Dallas-Fort Worth', 32.8998, -97.0403), ('New York', 40.7128, -74.0060), ('Chicago', 41.8781, -87.6298),
           ('Madison', 43.0731, -89.4012), ('Atlanta', 33.7490, -84.3880), ('Denver', 39.7392, -104.9903), ('Salt Lake City', 40.7608, -111.8910)]
 MILES = 100.0
+# A station is watched only where NOAA issues its own station forecast (GFS MOS), so every row has both forecasts.
+# NOAA's archive holds no GFS MOS for these two (0 rows for 8 to 22 Dec 2026; Salt Lake City and Provo have 1,239 each).
+# They were logged on the first night only; their rows stay in the log and close without a NOAA forecast.
+NO_NOAA = ('U16', 'DPG'); NO_NOAA_LAST = '2026-12-22'
 TARGETS = ('fog', 'snow', 'rain', 'cold', 'ice')
 SETTLE = dtm.timedelta(minutes=45)      # wait this long after a window ends before reading the station reports
 GIVE_UP = dtm.timedelta(hours=36)       # after this long, a row still missing reports or NOAA's forecast is closed as it is
@@ -71,16 +75,17 @@ def setup():
     ST = stations(); out = []
     for name, la, lo in CITIES:
         d = [(miles(la, lo, r.lat, r.lon), r) for r in ST.itertuples()]
-        out.append(dict(city=name, lat=la, lon=lo, stations=[dict(sid=r.sid, name=str(r.name).title(), st=r.st, lat=float(r.lat), lon=float(r.lon), miles=int(round(m)))
-                                                             for m, r in sorted(d, key=lambda x: x[0]) if m <= MILES]))
+        near = [dict(sid=r.sid, name=str(r.name).title(), st=r.st, lat=float(r.lat), lon=float(r.lon), miles=int(round(m))) for m, r in sorted(d, key=lambda x: x[0]) if m <= MILES]
+        out.append(dict(city=name, lat=la, lon=lo, stations=[x for x in near if x['sid'] not in NO_NOAA],
+                        no_noaa=[dict(x, last_night=NO_NOAA_LAST) for x in near if x['sid'] in NO_NOAA]))
     os.makedirs(os.path.join(ROOT, 'data', 'watch'), exist_ok=True)
-    json.dump(dict(rule=f'every forecast station within {MILES:.0f} miles of the city', targets=list(TARGETS), cities=out),
+    json.dump(dict(rule=f'every forecast station within {MILES:.0f} miles of the city for which NOAA issues its own station forecast (GFS MOS)', targets=list(TARGETS), cities=out),
               open(os.path.join(ROOT, 'data', 'watch', 'cities.json'), 'w'), indent=1)
     cats = [c for c in ('fog', 'snow', 'rain', 'cold', 'ice', 'thunder', 'heat', 'humid', 'hail', 'wind') if os.path.isfile(os.path.join(ROOT, 'models', f'{c}.joblib'))]
     cuts = {c: cut_of(c) for c in cats}
     json.dump(dict(note='yes/no cut-off of each frozen model: chosen on 2017-2018 in its freeze run, recovered by watch.py setup', cuts=cuts),
               open(os.path.join(HERE, 'watch_cuts.json'), 'w'), indent=1)
-    for c in out: print(f"{c['city']:18s}", ', '.join(f"{s['sid']} {s['miles']} mi" for s in c['stations']))
+    for c in out: print(f"{c['city']:18s}", ', '.join(f"{s['sid']} {s['miles']} mi" for s in c['stations']), ('| not watched: ' + ', '.join(s['sid'] for s in c['no_noaa'])) if c['no_noaa'] else '')
     for c, v in cuts.items(): print(f"{c:8s} cut-off {v['cut']:.4f}  (2025: {v['warned_2025']} yes of {v['rows_2025']} rows; {v['yes_at_4_decimals_2025']} yes at four decimals)")
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -218,18 +223,18 @@ def check_rows(rows, now):
     todo = [r for r in rows if r['status'] == 'open' and now >= parse(r['window_to']) + SETTLE]; done = 0
     for day in sorted({r['day'] for r in todo}):
         d = dtm.date.fromisoformat(day); R = [r for r in todo if r['day'] == day]; sids = sorted({r['sid'] for r in R})
-        M = {s: mos(s, d) for s in sids if any(r['sid'] == s and r['mos_call'] == '' for r in R)}
+        M = {s: mos(s, d) for s in sids if s not in NO_NOAA and any(r['sid'] == s and r['mos_call'] == '' and r['mos_detail'] == '' for r in R)}
         cache = {}
         for r in R:
             late = now >= parse(r['window_to']) + GIVE_UP
             if r['mos_call'] == '' and r['mos_detail'] == '':
                 A = M.get(r['sid'])
-                if A is not None and not A.empty:
+                if r['sid'] in NO_NOAA: r['mos_detail'] = 'NOAA issues no MOS for this station'
+                elif A is not None and not A.empty:
                     v = MOS[r['target']](A); r['mos_run'] = f'{day}T18:00Z'
                     if v is None: r['mos_detail'] = 'MOS did not give this forecast'
                     else: r['mos_call'] = '1' if v[0] else '0'; r['mos_detail'] = v[1]
-                elif A is not None: r['mos_detail'] = 'NOAA issues no MOS for this station'      # the download worked and holds no 18 UTC MOS
-                elif late: r['mos_detail'] = 'MOS not found'
+                elif late: r['mos_detail'] = 'MOS not found'      # not in the archive yet: the row waits, up to GIVE_UP, and is never closed early
             if r['obs'] == '':
                 key = REPORTS[r['target']]
                 if key not in cache:

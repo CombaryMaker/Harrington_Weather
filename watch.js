@@ -35,9 +35,10 @@ const nightOf = d => DAYFMT.format(new Date(d + 'T12:00:00Z'));
 const pct = p => { const v = 100 * Number(p); return (v < 10 ? v.toFixed(1) : v.toFixed(0)) + '%'; };
 const yn = (v, cls) => el('span', v === '1' ? 'yes' : 'no', v === '1' ? 'Yes' : 'No');
 
-function stationsOf(name) {
-  if (name === 'All eight cities') { const seen = new Map(); for (const c of cities) for (const s of c.stations) if (!seen.has(s.sid)) seen.set(s.sid, { ...s, city: c.city }); return [...seen.values()]; }
-  const c = cities.find(x => x.city === name); return c ? c.stations.map(s => ({ ...s, city: c.city })) : [];
+function stationsOf(name, old) {   // old: the stations no longer watched (NOAA issues no station forecast there), for their rows of the first night
+  const pick = c => (old ? (c.no_noaa || []) : c.stations).map(s => ({ ...s, city: c.city, gone: !!old }));
+  if (name === 'All eight cities') { const seen = new Map(); for (const c of cities) for (const s of pick(c)) if (!seen.has(s.sid)) seen.set(s.sid, s); return [...seen.values()]; }
+  const c = cities.find(x => x.city === name); return c ? pick(c) : [];
 }
 function result(r) {
   if (r.obs === '') return r.status === 'no reports' ? ['r-none', 'Not scored: too few station reports'] : ['wait', 'Waiting'];
@@ -61,7 +62,9 @@ function drawScore() {
   const box = $('score'); box.textContent = ''; if (!summary) return;
   const blk = city === 'All eight cities' ? summary.stations : summary.cities[city]; const t = blk ? blk.all : null;
   const st = stationsOf(city);
-  box.appendChild(card(city, st.length + ' stations', [st.map(s => s.name + ', ' + s.st + (city === 'All eight cities' ? '' : ' (' + s.miles + ' mi)')).join('; ')], true));
+  const lines = [st.map(s => s.name + ', ' + s.st + (city === 'All eight cities' ? '' : ' (' + s.miles + ' mi)')).join('; ')]; const gone = stationsOf(city, true);
+  if (gone.length) lines.push('Not watched, because NOAA issues no station forecast there: ' + gone.map(s => s.name + ', ' + s.st).join('; ') + '.');
+  box.appendChild(card(city, st.length + ' stations', lines, true));
   if (!t || t.n === 0) { box.appendChild(card('Score so far', 'No nights scored yet', ['A night is scored the morning after, when NOAA\u2019s forecast and the station reports are in.'], true)); return; }
   const line = x => [x.hit + ' caught, ' + x.miss + ' missed, ' + x.false_alarm + ' false alarm' + (x.false_alarm === 1 ? '' : 's'), (x.hit + x.correct_no) + ' of ' + t.n + ' calls right'];
   box.appendChild(card('Scored so far', t.n + ' forecasts', [t.events + ' with the weather event', 'From ' + nightOf(summary.first_day)]));
@@ -69,7 +72,7 @@ function drawScore() {
   box.appendChild(card('NOAA', (t.noaa.hit + t.noaa.correct_no) + ' of ' + t.n + ' right', line(t.noaa)));
 }
 function drawRows() {
-  const body = $('rows'); body.textContent = ''; const st = stationsOf(city); const rank = new Map(st.map((s, i) => [s.sid, i]));
+  const body = $('rows'); body.textContent = ''; const st = [...stationsOf(city), ...stationsOf(city, true)]; const rank = new Map(st.map((s, i) => [s.sid, i]));
   const src = full || recent.rows; const days = [...new Set(src.map(r => r.day))].sort().reverse(); const show = new Set(full ? days : days.slice(0, 2));
   const rows = src.filter(r => show.has(r.day) && rank.has(r.sid)).sort((a, b) => a.day < b.day ? 1 : a.day > b.day ? -1 : ORDER.indexOf(a.target) - ORDER.indexOf(b.target) || rank.get(a.sid) - rank.get(b.sid));
   $('tabletitle').textContent = full ? 'The full log' : 'The last two nights';
@@ -80,7 +83,7 @@ function drawRows() {
     const c2 = el('td', '', T.name); c2.appendChild(el('span', 'd', T.when.split(' (')[0]));
     const c3 = el('td', '', s.name + ', ' + s.st); c3.appendChild(el('span', 'd', (city === 'All eight cities' ? s.city + ', ' : '') + s.miles + ' mi'));
     const c4 = el('td'); c4.appendChild(yn(r.ours_call)); c4.appendChild(document.createTextNode(' ' + pct(r.ours_p))); c4.appendChild(el('span', 'd', 'yes at ' + pct(r.ours_cut) + ' or more'));
-    const c5 = el('td'); if (r.mos_call !== '') { c5.appendChild(yn(r.mos_call)); c5.appendChild(el('span', 'd', r.mos_detail)); } else c5.appendChild(el('span', r.mos_detail ? 'no' : 'wait', r.mos_detail || 'Waiting for NOAA'));
+    const c5 = el('td'); if (r.mos_call !== '') { c5.appendChild(yn(r.mos_call)); c5.appendChild(el('span', 'd', r.mos_detail)); } else c5.appendChild(el('span', r.mos_detail || s.gone ? 'no' : 'wait', r.mos_detail || (s.gone ? 'NOAA issues no forecast here' : 'Waiting for NOAA')));
     const c6 = el('td'); if (r.obs !== '') { c6.appendChild(yn(r.obs)); c6.appendChild(el('span', 'd', r.obs_detail)); } else c6.appendChild(el('span', r.status === 'open' ? 'wait' : 'no', r.status === 'open' ? 'Not yet' : r.obs_detail));
     const res = result(r); const c7 = el('td', res[0], res[1]);
     for (const c of [c1, c2, c3, c4, c5, c6, c7]) tr.appendChild(c); body.appendChild(tr);

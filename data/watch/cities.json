@@ -1,5 +1,5 @@
 {
- "rule": "every forecast station within 100 miles of the city",
+ "rule": "every forecast station within 100 miles of the city for which NOAA issues its own station forecast (GFS MOS)",
  "targets": [
   "fog",
   "snow",
@@ -45,7 +45,8 @@
      "lon": -123.9366,
      "miles": 87
     }
-   ]
+   ],
+   "no_noaa": []
   },
   {
    "city": "Dallas-Fort Worth",
@@ -76,7 +77,8 @@
      "lon": -97.2283,
      "miles": 89
     }
-   ]
+   ],
+   "no_noaa": []
   },
   {
    "city": "New York",
@@ -115,7 +117,8 @@
      "lon": -75.2266,
      "miles": 87
     }
-   ]
+   ],
+   "no_noaa": []
   },
   {
    "city": "Chicago",
@@ -146,7 +149,8 @@
      "lon": -87.8967,
      "miles": 75
     }
-   ]
+   ],
+   "no_noaa": []
   },
   {
    "city": "Madison",
@@ -177,7 +181,8 @@
      "lon": -87.8967,
      "miles": 77
     }
-   ]
+   ],
+   "no_noaa": []
   },
   {
    "city": "Atlanta",
@@ -200,7 +205,8 @@
      "lon": -83.6492,
      "miles": 85
     }
-   ]
+   ],
+   "no_noaa": []
   },
   {
    "city": "Denver",
@@ -247,7 +253,8 @@
      "lon": -103.222,
      "miles": 98
     }
-   ]
+   ],
+   "no_noaa": []
   },
   {
    "city": "Salt Lake City",
@@ -269,14 +276,17 @@
      "lat": 40.2192,
      "lon": -111.7234,
      "miles": 38
-    },
+    }
+   ],
+   "no_noaa": [
     {
      "sid": "U16",
      "name": "Eagle View",
      "st": "UT",
      "lat": 41.05,
      "lon": -113.0667,
-     "miles": 65
+     "miles": 65,
+     "last_night": "2026-12-22"
     },
     {
      "sid": "DPG",
@@ -284,7 +294,8 @@
      "st": "UT",
      "lat": 40.1974,
      "lon": -112.935,
-     "miles": 67
+     "miles": 67,
+     "last_night": "2026-12-22"
     }
    ]
   }
