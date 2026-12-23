@@ -22,6 +22,8 @@ CFG = {
                           ('SNOD', 'surface'), ('TMP', 'surface')]),
         ([7, 8, 10, 11], [('CFRZR', 'surface')]),
         ([13, 14, 16, 17, 18], [T2, U, V])]),
+    # station memory of the cold forecast: only the fields it needs, for many past days
+    'nightmem': dict(run=18, months=(10, 11, 12, 1, 2, 3, 4), blocks=[([12, 13, 14, 15, 16, 17, 18], [T2, U, V])]),
     # heat version 2: the start of the 12 UTC run (hour 0) and more elevation layers
     'pm2': dict(run=12, months=(5, 6, 7, 8, 9), blocks=[
         ([0], [T2, TD]),

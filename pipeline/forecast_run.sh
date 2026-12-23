@@ -35,7 +35,14 @@ while read -r cat day <&3; do
         ( cd "$w" && DAYS="$day" $PY "$R/pipeline/run_race_tool.py" five "$set5" | tail -n 1; $PY "$R/pipeline/obs5.py" "$day" )
         touch "$w/fetched"
       fi
-      ( cd "$w" && $PY "$R/pipeline/live5.py" "$cat" "$day" "$R/models/$cat.joblib" "$R/out/${cat}_$day.csv" ) || echo "$cat: no forecast made" ;;
+      ( cd "$w" && KEEP=1 $PY "$R/pipeline/live5.py" "$cat" "$day" "$R/models/$cat.joblib" "$R/out/${cat}_$day.csv" ) || echo "$cat: no forecast made"
+      # dangerous cold, since 23 Dec 2026: with the stations around and the station memory (how far the HRRR was off here in the last weeks).
+      # If its inputs cannot be had, the forecast just made stays.
+      if [ "$cat" = cold ] && [ -f "out/cold_$day.csv" ] && [ -f models/cold_mem.joblib ]; then
+        ( cd "$w" && DAYS="$($PY "$R/pipeline/mem5.py" window "$day")" $PY "$R/pipeline/run_race_tool.py" five nightmem | tail -n 1 \
+            && NBACK=90 $PY "$R/pipeline/obs5.py" "$day" && $PY "$R/pipeline/mem5.py" cold "$day" "$R/models/cold_mem.joblib" "$R/out/cold_mem.tmp" ) \
+          && mv out/cold_mem.tmp "out/cold_$day.csv" && echo cold >> out/ladder.txt || echo "cold: made without the station memory"
+      fi ;;
     heat)
       # heat (version 2 of the heat race) also reads the week before the forecast day, the two earlier HRRR runs and this
       # morning's station reports; its work folder is the one of thunderstorms and humidity

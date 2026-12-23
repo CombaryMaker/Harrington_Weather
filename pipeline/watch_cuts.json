@@ -138,6 +138,15 @@
    "false_alarms": 548,
    "misses": 421,
    "source": "pipeline/freeze_ladder1.py: highest warning score on 2024-2025, the years of the last step; used since 23 Dec 2026"
+  },
+  "cold_ladder": {
+   "cut": 0.4797,
+   "cut_exact": 0.4796834709473075,
+   "rows_2024_2025": 153209,
+   "hits": 7406,
+   "false_alarms": 1063,
+   "misses": 1220,
+   "source": "race/five/improve1.py: highest warning score on 2024-2025, every year forecast from earlier years only; used since 23 Dec 2026 (stations around + station memory)"
   }
  }
 }

@@ -54,6 +54,7 @@ p = lr.predict_proba((np.nan_to_num(np.asarray(g['cx'], np.float32)) - mu) / sd)
 ok = ~np.isnan(H[0]).all(1)   # stations with HRRR inputs
 os.makedirs(os.path.dirname(os.path.abspath(out_csv)), exist_ok=True)
 pd.DataFrame({'sid': ST.sid, 'lat': ST.lat, 'lon': ST.lon, 'p': np.round(p, 4)})[ok].to_csv(out_csv, index=False)
+if os.environ.get('KEEP'): np.savez(f'five_{cat}_{day:%Y%m%d}.npz', cx=np.asarray(g['cx'], np.float32), s=np.mean([g['logit'](g['PS'][q]) for q in range(4)], 0), regime=np.asarray(g['regime'], np.float32), mon=g['mon'], ok=ok)   # for pipeline/mem5.py
 print(cat, day, 'stations', int(ok.sum()), 'max chance', round(float(p[ok].max()), 3), round(time.time() - t0, 1), 's')
 if check:
     c = M['check']; m = c['day'] == str(day)
