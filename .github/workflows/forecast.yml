@@ -13,6 +13,9 @@ on:
   schedule:
     # GitHub often starts scheduled jobs late and sometimes skips one, so each forecast has several chances. A run that
     # finds nothing due only checks the city watch log and stops.
+    - cron: '20 3 * * *'      # these three mostly refresh NOAA's chance of rain
+    - cron: '20 10 * * *'
+    - cron: '50 16 * * *'
     - cron: '50 12 * * *'
     - cron: '50 13 * * *'
     - cron: '50 14 * * *'

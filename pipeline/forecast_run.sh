@@ -57,4 +57,6 @@ while read -r key day <&3; do
   ( cd "$w" && $PY "$R/pipeline/live_days.py" "$key" "$day" "$R/models/$key.joblib" "$R/out/ahead/${key}_$day.csv" ) || echo "$key: no forecast made"
 done 3< plan_ahead.txt
 $PY pipeline/ahead.py build out/ahead incoming "$RUN" data || echo "the two- and three-day files were not written in this run"
+# NOAA's chance of rain (NOAA's own forecast, for the map)
+$PY pipeline/noaa_pop.py run incoming || echo "NOAA's chance of rain was not updated in this run"
 rm -rf plan.txt plan_ahead.txt work_fc

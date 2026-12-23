@@ -9,6 +9,7 @@
 const CATS = [
   { id: 'fog',       name: 'Fog',                  ramp: ['#e9e9e9', '#b8b8b8', '#7d7d7d', '#3f3f3f'], ours: true },
   { id: 'snow',      name: 'Snow & ice',           ramp: ['#eef5ff', '#9cc4f2', '#3d7fd6', '#0b2a6b'], ours: true },
+  { id: 'pop',       name: 'Chance of rain',       ramp: ['#d5dcf6', '#9aa9ea', '#5b6bd0', '#2a2f8f'], ours: false },
   { id: 'rain',      name: 'Heavy rain & flood',   ramp: ['#d8f3cf', '#86d26f', '#2f9a2f', '#0c4d12'], ours: true },
   { id: 'wind',      name: 'Severe wind',          ramp: ['#ffe6c4', '#ffb15c', '#ef7c00', '#8f3c00'], ours: true },
   { id: 'hail',      name: 'Hail',                 ramp: ['#cdf2ee', '#6fd3c8', '#119c8f', '#00544c'], ours: true },
@@ -26,7 +27,7 @@ const CATS = [
 // ahead = a Harrington forecast is also issued for two and three days ahead (the evening, 6 pm to midnight Central).
 const AHEAD = new Set(['snow', 'rain']);
 const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
-const DEFAULT_ON = new Set(['fog', 'snow', 'rain', 'wind', 'hail', 'tornado', 'hurricane', 'thunder', 'ice', 'heat', 'cold']);
+const DEFAULT_ON = new Set(['pop', 'fog', 'snow', 'rain', 'wind', 'hail', 'tornado', 'hurricane', 'thunder', 'ice', 'heat', 'cold']);
 const STATE_VERSION = 2;      // 2: thunderstorms, freezing rain and humidity added; heat and cold became Harrington forecasts
 const MAX_FEATURES = 20000;   // refuse absurdly large files
 const $ = id => document.getElementById(id);
@@ -117,6 +118,7 @@ function setRaster(id, urlFn, opacity, visible) {
 }
 
 const EMPTY = { type: 'FeatureCollection', features: [] };
+let popCells = null, popData = null;
 let aheadFC = null, aheadMeta = null, spcAhead = [], wpcAhead = [];
 let alertsFC = EMPTY, spcFC = { tornado: EMPTY, hail: EMPTY, wind: EMPTY }, spcThunderFC = EMPTY, nhcFC = EMPTY, oursFC = null, oursMeta = null;
 const loaded = { alerts: null, radar: null };
@@ -166,6 +168,21 @@ const OURS_WHAT = {
   cold: 'a wind chill of 0°F or lower tonight',
   humid: 'a dew point of 70°F or more this afternoon (muggy air)',
 };
+// NOAA's chance of rain or other precipitation (0.01 inch or more), drawn under everything else. For 1 day: the 12-hour period
+// now and the next one; for 2 and 3 days: day and night of that day.
+const popSev = p => p >= 75 ? 4 : p >= 55 ? 3 : p >= 25 ? 2 : p >= 15 ? 1 : 0;      // slight chance, chance, likely, nearly certain
+function popFeatures() {
+  if (!popCells || !popData || !state.cats.pop.on) return [];
+  const a = aroundEvening(lead), P = lead === 1 ? popData.filter(q => q.to > Date.now()).slice(0, 2) : popData.filter(q => q.from >= a.from && q.to <= a.to);
+  if (!P.length || (lead === 1 && P[0].from > Date.now() + HOUR)) return [];
+  const name = q => new Date(q.from + 3 * HOUR).toLocaleDateString([], { weekday: 'short' }) + (new Date(q.from).getUTCHours() === 12 ? ' daytime' : ' night'), names = P.map(name), out = [];
+  for (let i = 0; i < popCells.length; i++) {
+    const v = P.map(q => q.p[i]), m = Math.max(...v), sev = popSev(m); if (!sev) continue;
+    out.push({ type: 'Feature', geometry: popCells[i], properties: { key: 'pop' + sev, cat: 'pop', sev, src: 'NOAA National Weather Service',
+      title: `${m}% chance of rain (or snow)`, sub: v.map((x, k) => `${names[k]} ${x < 0 ? 'no data' : x + '%'}`).join(', ') + ' · 0.01 inch or more' } });
+  }
+  return out;
+}
 function buildAhead() {
   // Two or three days ahead: Harrington snow and heavy rain, and NOAA's own outlooks and alerts for that day.
   const out = [], around = aroundEvening(lead), day = evening(lead).from.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
@@ -195,7 +212,7 @@ function buildAhead() {
     if (c.id === 'hurricane') for (const f of nhcFC.features) push(f, 'hurricane', 3, 'NOAA National Hurricane Center', 'Forecast cone' + (f.properties.stormname ? ': ' + f.properties.stormname.slice(0, 40) : ''), '');
   }
   out.sort((a, b) => a.properties.sev - b.properties.sev);
-  return { type: 'FeatureCollection', features: out };
+  return { type: 'FeatureCollection', features: popFeatures().concat(out) };
 }
 function buildWx() {
   if (lead > 1) return buildAhead();
@@ -238,7 +255,7 @@ function buildWx() {
     }
   }
   out.sort((a, b) => a.properties.sev - b.properties.sev);
-  return { type: 'FeatureCollection', features: out };
+  return { type: 'FeatureCollection', features: popFeatures().concat(out) };
 }
 function redraw() {
   const src = map.getSource('wx'); if (src) src.setData(buildWx());
@@ -253,7 +270,7 @@ function popupNode(features) {
     t.style.borderLeftColor = CAT[p.cat].ramp[Math.min(Math.max(p.sev | 0, 1), 4) - 1];
     const s = document.createElement('div'); s.className = 'pop-s'; s.textContent = p.src + (p.sub ? ' · ' + p.sub : '');
     item.append(t, s); box.append(item);
-    if (seen.size >= 5) break;
+    if (seen.size >= 6) break;
   }
   return box;
 }
@@ -261,8 +278,8 @@ function popupNode(features) {
 map.on('load', () => {
   const sym = map.getStyle().layers.find(l => l.type === 'symbol'); firstSymbol = sym ? sym.id : undefined;
   map.addSource('wx', { type: 'geojson', data: EMPTY, attribution: 'NOAA, Harrington Weather' });
-  map.addLayer({ id: 'wx-fill', type: 'fill', source: 'wx', paint: { 'fill-color': colorExpr(), 'fill-opacity': 0.55 } }, firstSymbol);
-  map.addLayer({ id: 'wx-line', type: 'line', source: 'wx', paint: { 'line-color': colorExpr(), 'line-width': ['interpolate', ['linear'], ['get', 'sev'], 1, 0.6, 4, 2.2] } }, firstSymbol);
+  map.addLayer({ id: 'wx-fill', type: 'fill', source: 'wx', paint: { 'fill-color': colorExpr(), 'fill-opacity': ['match', ['get', 'cat'], 'pop', 0.38, 0.55], 'fill-antialias': false } }, firstSymbol);
+  map.addLayer({ id: 'wx-line', type: 'line', source: 'wx', filter: ['!=', ['get', 'cat'], 'pop'], paint: { 'line-color': colorExpr(), 'line-width': ['interpolate', ['linear'], ['get', 'sev'], 1, 0.6, 4, 2.2] } }, firstSymbol);
   setRaster('clouds', CLOUDS, 0.55, state.clouds && lead === 1);
   setRaster('radar', RADAR, 0.75, state.radar && lead === 1);
   loaded.radar = new Date();
@@ -361,6 +378,18 @@ async function loadOursAhead() {
     aheadFC = fc; aheadMeta = meta;
   } catch (e) { aheadFC = null; aheadMeta = null; }
 }
+async function loadPop() {
+  try {
+    if (!popCells) {
+      const c = await getJSON('data/pop_cells.json');
+      if (!Array.isArray(c) || c.length > MAX_FEATURES || !c.every(r => Array.isArray(r) && r.length >= 5 && r.length <= 12 && r.every(q => Array.isArray(q) && q.length === 2 && q.every(Number.isFinite)))) throw new Error('unexpected data');
+      popCells = c.map(r => ({ type: 'Polygon', coordinates: [[...r, r[0]]] }));
+    }
+    const d = await getJSON('data/noaa_pop.json');
+    popData = d.periods.slice(0, 12).map(q => ({ from: Date.parse(q.from), to: Date.parse(q.to), p: q.p }));
+    if (!popData.every(q => isFinite(q.from) && isFinite(q.to) && Array.isArray(q.p) && q.p.length === popCells.length && q.p.every(x => Number.isInteger(x) && x >= -1 && x <= 100))) throw new Error('unexpected data');
+  } catch (e) { popData = null; console.warn('rain chance', e); }
+}
 async function loadNHC() {
   const base = 'https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather/MapServer';
   try {
@@ -388,12 +417,12 @@ async function loadOurs() {
     oursFC = fc; oursMeta = meta;
   } catch (e) { oursFC = null; oursMeta = null; }
 }
-async function refreshAll() { await Promise.all([loadOurs(), loadOursAhead(), loadAlerts(), loadSPC(), loadAhead(), loadNHC()].map(p => p.then(redraw))); }  // each source is drawn as soon as it is in
+async function refreshAll() { await Promise.all([loadOurs(), loadOursAhead(), loadPop(), loadAlerts(), loadSPC(), loadAhead(), loadNHC()].map(p => p.then(redraw))); }  // each source is drawn as soon as it is in
 async function refreshFast() {
   setRaster('clouds', CLOUDS, 0.55, state.clouds && lead === 1); setRaster('radar', RADAR, 0.75, state.radar && lead === 1); loaded.radar = new Date();
   await loadAlerts(); redraw();
 }
-async function refreshSlow() { await Promise.all([loadSPC(), loadAhead(), loadNHC(), loadOurs(), loadOursAhead()]); redraw(); }
+async function refreshSlow() { await Promise.all([loadSPC(), loadAhead(), loadNHC(), loadPop(), loadOurs(), loadOursAhead()]); redraw(); }
 
 function updateStatus() {
   const t = d => d ? d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '—';

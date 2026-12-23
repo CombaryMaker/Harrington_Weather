@@ -72,6 +72,17 @@ def ahead(src, dst):
     for f in (g, m): shutil.copyfile(f, os.path.join(dst, os.path.basename(f)))
     print('two- and three-day forecast accepted:', len(fc['features']), 'cells,', sorted(meta['cats']))
 
+def pop(src, dst):
+    """NOAA's chance of rain: whole numbers only, one per map cell"""
+    f = os.path.join(src, 'noaa_pop.json')
+    if not os.path.isfile(f) or os.path.islink(f) or os.path.getsize(f) > MAX_BYTES: raise ValueError('missing or too large')
+    d = json.load(open(f)); n = len(json.load(open(os.path.join(dst, 'pop_cells.json'))))
+    if set(d) != {'cells', 'periods'} or d['cells'] != n or not isinstance(d['periods'], list) or not 1 <= len(d['periods']) <= 12: raise ValueError('unexpected content')
+    for q in d['periods']:
+        if set(q) != {'from', 'to', 'made', 'p'} or not all(isinstance(q[k], str) and ISO.match(q[k]) for k in ('from', 'to', 'made')) or not q['from'] < q['to']: raise ValueError('bad period')
+        if len(q['p']) != n or not all(type(x) is int and -1 <= x <= 100 for x in q['p']): raise ValueError('bad values')
+    shutil.copyfile(f, os.path.join(dst, 'noaa_pop.json')); print('NOAA chance of rain accepted:', len(d['periods']), 'periods')
+
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2])
     try: ahead(sys.argv[1], sys.argv[2])
@@ -84,3 +95,5 @@ if __name__ == '__main__':
         watch_pages.accept(sys.argv[1], sys.argv[2])
     except Exception as e:                      # a problem with the log must never stop the forecasts from being published
         print('WATCH LOG REFUSED: the check itself failed:', str(e)[:200])
+    try: pop(sys.argv[1], sys.argv[2])
+    except Exception as e: print("NOAA'S CHANCE OF RAIN REFUSED:", str(e)[:200])
