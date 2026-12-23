@@ -259,8 +259,9 @@ function buildWx() {
   return { type: 'FeatureCollection', features: popFeatures().concat(out) };
 }
 function redraw() {
-  const src = map.getSource('wx'); if (src) src.setData(buildWx());
-  updateStatus();
+  const src = map.getSource('wx');
+  if (src) { const fc = buildWx(); drawn = new Set(fc.features.map(f => f.properties.cat)); src.setData(fc); }
+  updateStatus(); updateScale();
 }
 function popupNode(features) {
   const box = document.createElement('div'); const seen = new Set();
@@ -290,6 +291,10 @@ map.on('load', () => {
   addLayers();
   map.on('click', 'wx-fill', ev => {
     const fs = map.queryRenderedFeatures(ev.point, { layers: ['wx-fill'] }).reverse();
+    if (fs.length) {      // the scale follows the tap: the forecast with the most to say that has a chance, else the first
+      const top = fs.find(f => f.properties.src === 'Harrington') || fs.find(f => /^\d+%/.test(f.properties.title)) || fs[0], n = /(\d+)%/.exec(top.properties.title);
+      scalePick = top.properties.cat; scaleMark = { cat: scalePick, p: n ? Number(n[1]) : null, sev: top.properties.sev }; updateScale();
+    }
     if (fs.length) new maplibregl.Popup({ maxWidth: '280px' }).setLngLat(ev.lngLat).setDOMContent(popupNode(fs)).addTo(map);
   });
   map.on('mouseenter', 'wx-fill', () => { map.getCanvas().style.cursor = 'pointer'; });
@@ -490,6 +495,43 @@ function nextIssue() {   // the usual time the forecast of this range comes out:
   if (+d < Date.now()) d.setTime(+d + DAY_MS);
   return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 }
+// ---------- the colour scale ----------
+// Shows the first checked weather type that is on the map now. A tap on the map shows the scale of what was tapped, with its
+// chance marked on it; a press on the scale goes to the next checked type that is on the map.
+let scalePick = null, scaleMark = null, drawn = new Set();
+const NOAA_ALERTS = ['notice', 'watch', 'warning', 'emergency'];
+function scaleSteps(c) {
+  if (c.id === 'pop') return { what: 'any rain or snow (0.01 inch or more), NOAA', white: '<15%', steps: ['15%', '25%', '55%', '75%'], at: [15, 25, 55, 75, 101] };
+  if (hasOurs(c) && state.cats[c.id].src === 'ours' && curWindow(c.id))
+    return { what: 'chance of ' + OURS_WHAT[c.id], white: '<10%', steps: ['10%', '25%', '50%', '75%'], at: [10, 25, 50, 75, 101] };
+  const o = { tornado: ['2%', '5%', '10%', '30%'], wind: ['5%', '15%', '30%', '45%'], hail: ['5%', '15%', '30%', '45%'] }[c.id];
+  if (o) return { what: 'NOAA outlook: chance within 25 miles. Alerts use the same colours: watch, warning, emergency are the 2nd, 3rd and 4th', white: '<' + o[0], steps: o, at: [...o.map(parseFloat), 101] };
+  if (c.id === 'rain' && lead > 1) return { what: 'NOAA flash-flood rain outlook: chance within 25 miles', white: '<5%', steps: ['5%', '15%', '40%', '70%'], at: [5, 15, 40, 70, 101] };
+  if ((c.id === 'snow' || c.id === 'ice') && lead > 1) return { what: `NOAA: chance of ${c.id === 'snow' ? '4 inches of snow' : 'a quarter inch of ice'} or more in 24 hours. Alerts use the same colours`, white: '<10%', steps: ['10%', '40%', '70%', 'emergency'], at: null };
+  return { what: 'NOAA alerts, from mild to severe (an advisory counts as a watch)', white: 'none', steps: NOAA_ALERTS, at: null };
+}
+function updateScale() {
+  const list = CATS.filter(c => state.cats[c.id].on), box = $('scale');
+  const c = (scalePick && list.find(x => x.id === scalePick)) || list.find(x => drawn.has(x.id)) || list[0];
+  box.hidden = !c; if (!c) return;
+  const s = scaleSteps(c), bar = $('scaleBar'); bar.replaceChildren();
+  $('scaleName').textContent = c.name; $('scaleWhat').textContent = s.what;
+  ['#ffffff', ...c.ramp].forEach((col, i) => {
+    const d = document.createElement('div'), sw = document.createElement('i'), tx = document.createElement('span');
+    sw.style.background = col; tx.textContent = i ? s.steps[i - 1] : s.white; d.append(sw, tx); bar.append(d);
+  });
+  const m = scaleMark && scaleMark.cat === c.id ? scaleMark : null;
+  if (m) {
+    const k = m.p !== null && s.at ? s.at.findIndex(x => m.p < x) : m.sev;                 // 0 = the white box
+    const cell = bar.children[Math.max(0, Math.min(4, k))]; cell.classList.add('here');
+    const tag = document.createElement('b'); tag.textContent = m.p !== null ? m.p + '%' : 'here'; cell.prepend(tag);
+  }
+}
+$('scale').addEventListener('click', () => {
+  const list = CATS.filter(c => state.cats[c.id].on && drawn.has(c.id)); if (!list.length) return;
+  const now = list.findIndex(c => c.name === $('scaleName').textContent); scalePick = list[(now + 1) % list.length].id; scaleMark = null; updateScale();
+});
+
 // ---------- the day button: each press goes 1 -> 2 -> 3 -> 1 ----------
 function updateDays() {
   const e = evening(lead), wd = e.from.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
@@ -499,7 +541,7 @@ function updateDays() {
   $('btnDays').setAttribute('aria-label', `Showing ${lead} day${lead > 1 ? 's' : ''} ahead, ${$('daysT').textContent}. Press for ${lead % 3 + 1}.`);
 }
 function showLead(n) {
-  lead = n;
+  lead = n; scaleMark = null;
   for (const [id, on] of [['radar', state.radar], ['clouds', state.clouds]]) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on && lead === 1 ? 'visible' : 'none');
   document.querySelectorAll('.maplibregl-popup').forEach(x => x.remove());
   $('nowOnly').hidden = lead === 1; $('lyrRadar').disabled = $('lyrClouds').disabled = lead > 1;
