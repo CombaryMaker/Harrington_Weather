@@ -19,6 +19,9 @@ while read -r cat day <&3; do
         cp race/days/hrrr_points.npz "$w/"
         ( cd "$w" && $PY "$R/pipeline/fetch_ahead.py" 1 "$day" ) && $PY pipeline/ladder_live.py "$w" models "${cat}1" "$day" "out/ladder_$cat.tmp" \
           && mv "out/ladder_$cat.tmp" "out/${cat}_$day.csv" && echo "$cat" >> out/ladder.txt || echo "$cat: made without the ladder"
+        # and, since 23 Dec 2026, with ECMWF's ensemble as a second starting point; if it cannot be had, the ladder forecast stays
+        timeout 300 $PY pipeline/world_live.py fetch 1 "$day" work_fc/ens && $PY pipeline/world_live.py "$w" models "${cat}1" "$day" work_fc/ens "out/world_$cat.tmp" \
+          && mv "out/world_$cat.tmp" "out/${cat}_$day.csv" && echo "$cat" >> out/world.txt || echo "$cat: made without ECMWF"
       fi ;;
     hail|wind)
       h="work_fc/storm_$day/hail"; mkdir -p "$h" "work_fc/storm_$day/wind"
@@ -39,8 +42,8 @@ while read -r cat day <&3; do
       # dangerous cold, since 23 Dec 2026: with the stations around and the station memory (how far the HRRR was off here in the last weeks).
       # If its inputs cannot be had, the forecast just made stays.
       if [ "$cat" = cold ] && [ -f "out/cold_$day.csv" ] && [ -f models/cold_mem.joblib ]; then
-        ( cd "$w" && DAYS="$($PY "$R/pipeline/mem5.py" window "$day")" $PY "$R/pipeline/run_race_tool.py" five nightmem | tail -n 1 \
-            && NBACK=90 $PY "$R/pipeline/obs5.py" "$day" && $PY "$R/pipeline/mem5.py" cold "$day" "$R/models/cold_mem.joblib" "$R/out/cold_mem.tmp" ) \
+        ( cd "$w" && DAYS="$($PY "$R/pipeline/mem5.py" window "$day")" timeout 420 $PY "$R/pipeline/run_race_tool.py" five nightmem | tail -n 1 \
+            && NBACK=90 timeout 480 $PY "$R/pipeline/obs5.py" "$day" && $PY "$R/pipeline/mem5.py" cold "$day" "$R/models/cold_mem.joblib" "$R/out/cold_mem.tmp" ) \
           && mv out/cold_mem.tmp "out/cold_$day.csv" && echo cold >> out/ladder.txt || echo "cold: made without the station memory"
       fi ;;
     heat)
@@ -58,7 +61,7 @@ RUN=$(date -u +%Y-%m-%dT%H:%MZ)
 $PY pipeline/build_hexes.py out incoming "$RUN" data
 # The city watch log: adds the forecasts just made for the eight watch cities, and fills in NOAA's forecast and what
 # happened for the nights that are over. A problem here never stops the forecasts themselves.
-$PY pipeline/watch.py run out data incoming "$RUN" || echo "watch: the log was not updated in this run"
+timeout 1500 $PY pipeline/watch.py run out data incoming "$RUN" || echo "watch: the log was not updated in this run"
 # Two to five days ahead (snow and heavy rain): own files, so a problem here never touches tonight's forecasts.
 $PY pipeline/ahead.py plan data models > plan_ahead.txt || : > plan_ahead.txt
 echo "two- to five-day forecasts due:"; cat plan_ahead.txt
@@ -69,10 +72,14 @@ while read -r key day <&3; do
     ( cd "$w" && $PY "$R/pipeline/fetch_ahead.py" "$lead" "$day" ) && touch "$w/fetched_${lead}_$day"
   fi
   $PY pipeline/ladder_live.py "$w" models "$key" "$day" "out/ahead/${key}_$day.csv" || { echo "$key: no forecast made"; continue; }
+  # ECMWF's ensemble as a second starting point; if it cannot be had, the forecast just made stays
+  timeout 300 $PY pipeline/world_live.py fetch "$lead" "$day" work_fc/ens && $PY pipeline/world_live.py "$w" models "$key" "$day" work_fc/ens "out/world_$key.tmp" \
+    && mv "out/world_$key.tmp" "out/ahead/${key}_$day.csv" && touch "work_fc/ens/$key" || echo "$key: made without ECMWF"
   if [ "$lead" -le 3 ]; then                    # the smaller map cells, for two and three days
     c="work_fc/ahead_cells"; mkdir -p "$c" && cp race/cells/* "$c/"
     if [ ! -f "$c/fetched_${lead}_$day" ]; then ( cd "$c" && $PY "$R/pipeline/fetch_ahead.py" "$lead" "$day" ) && touch "$c/fetched_${lead}_$day"; fi
-    $PY pipeline/ladder_live.py "$c" models "$key" "$day" "out/fine/${key}_$day.csv" "$w" || echo "$key: no small cells"
+    if [ -f "work_fc/ens/$key" ]; then $PY pipeline/world_live.py "$c" models "$key" "$day" work_fc/ens "out/fine/${key}_$day.csv" || echo "$key: no small cells"
+    else $PY pipeline/ladder_live.py "$c" models "$key" "$day" "out/fine/${key}_$day.csv" "$w" || echo "$key: no small cells"; fi
   fi
 done 3< plan_ahead.txt
 $PY pipeline/ahead.py build out/ahead incoming "$RUN" data || echo "the two- and three-day files were not written in this run"
@@ -85,6 +92,9 @@ for f in out/rain_*.csv out/snow_*.csv; do
       && $PY "$R/pipeline/live.py" "$key" "$day" "$R/models/$key.joblib" "$R/out/fine/$b.csv" | tail -n 1 ) || echo "$key: no small cells"
   [ -f "out/fine/$b.csv" ] && ( cd "$w" && $PY "$R/pipeline/fetch_ahead.py" 1 "$day" ) && $PY pipeline/ladder_live.py "$w" models "${key}1" "$day" "out/fine/$key.tmp" "work_fc/$key" \
     && mv "out/fine/$key.tmp" "out/fine/$b.csv" || echo "$key: small cells made without the ladder"
+  if [ -f "out/fine/$b.csv" ] && grep -qx "$key" out/world.txt 2>/dev/null; then
+    $PY pipeline/world_live.py "$w" models "${key}1" "$day" work_fc/ens "out/fine/$key.tmp" && mv "out/fine/$key.tmp" "out/fine/$b.csv" || rm -f "out/fine/$b.csv"   # never small cells that disagree with the large ones
+  fi
 done
 $PY pipeline/fine.py out/fine incoming "$RUN" data || echo "the small cells were not written in this run"
 # NOAA's chance of rain (NOAA's own forecast, for the map)

@@ -3,13 +3,14 @@
 # and it is not already published.
 #   hail, wind:       HRRR 11 UTC run (last storm-forecast hour posted about 12:30 UTC) -> the day's 12 UTC to 12 UTC window
 #   fog, rain, snow:  HRRR 18 UTC run (complete about 19:30 UTC) -> tonight's windows; snow only October to April, as raced
+#                     (snow and rain wait for ECMWF's 12 UTC ensemble as well, out about 20:05 UTC)
 #   cold, freezing rain (ice):       HRRR 18 UTC run -> tonight's windows; October to April, as raced
 #   thunderstorms, heat, humidity:   HRRR 12 UTC run (complete about 13:15 UTC) -> this afternoon; May to September, as raced
 # Usage: python plan.py <published data folder> [models folder]
 import sys, os, json, datetime as dtm
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_hexes import WINDOWS, window
-READY = {'hail': dtm.time(12, 40), 'wind': dtm.time(12, 40), 'fog': dtm.time(19, 40), 'rain': dtm.time(19, 40), 'snow': dtm.time(19, 40),
+READY = {'hail': dtm.time(12, 40), 'wind': dtm.time(12, 40), 'fog': dtm.time(19, 40), 'rain': dtm.time(20, 10), 'snow': dtm.time(20, 10),
          'cold': dtm.time(19, 40), 'ice': dtm.time(19, 40), 'thunder': dtm.time(13, 25), 'heat': dtm.time(13, 25), 'humid': dtm.time(13, 25)}
 COLD_MONTHS = (10, 11, 12, 1, 2, 3, 4); WARM_MONTHS = (5, 6, 7, 8, 9)      # each forecast runs only in the months it was raced in
 SEASON = {'snow': COLD_MONTHS, 'cold': COLD_MONTHS, 'ice': COLD_MONTHS, 'thunder': WARM_MONTHS, 'heat': WARM_MONTHS, 'humid': WARM_MONTHS}

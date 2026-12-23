@@ -1,0 +1,13 @@
+RULES, WRITTEN BEFORE ANY RESULT (23 December 2026). Michael Hugh Harrington. Patent Pending.
+1. North America: the same 384 stations, evenings (00-06 UTC) and events as our earlier races (heavy rain: 0.5 inch or more in the 6 hours;
+   measurable snow: 0.10 inch or more of melted snow with snow reported).
+2. Europe: weather stations that send the 6-hour rain total of 18-24 UTC in their 00 UTC report. Same event sizes. Stations are picked by how
+   complete their reports are and by spacing, never by results.
+3. ECMWF (50-member ensemble): the 12 UTC run for 1 to 5 days ahead in North America. That run comes out after our own cut-off for day 1, which
+   favours ECMWF. It is scored as issued (share of members) and re-tuned yearly on the two years before, exactly as we do for NOAA and for ourselves.
+4. When ECMWF data are also used as an input to ours, the scorecard says so, and the version of ours without ECMWF is shown beside it.
+5. MET OFFICE: FINAL TEST ONLY. It is not used as an input, not for choices, not for tuning of ours, and not looked at during development.
+   Everything of ours is frozen (with checksums) first; then the Met Office race is run once, and whatever comes out is reported.
+6. Choices are made on earlier years only. Forecast inputs must have been published before the forecast's own issue time. Losses are shown.
+7. THE GATE (set by Michael Hugh Harrington, 23 December 2026, before any result): the formal head-to-head challenge with the Met Office starts only
+   when ours is ahead of both NOAA and ECMWF on all five days in every category that is raced.

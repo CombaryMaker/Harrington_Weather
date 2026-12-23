@@ -147,6 +147,16 @@
    "false_alarms": 1063,
    "misses": 1220,
    "source": "race/five/improve1.py: highest warning score on 2024-2025, every year forecast from earlier years only; used since 23 Dec 2026 (stations around + station memory)"
+  },
+  "rain_world": {
+   "cut": 0.2466,
+   "cut_exact": 0.2466290249456026,
+   "source": "race/world/world_score.py: highest warning score on 2023-2024, the years of the last step; used since 23 Dec 2026 (NOAA and ECMWF starting points)"
+  },
+  "snow_world": {
+   "cut": 0.2321,
+   "cut_exact": 0.23210139729993357,
+   "source": "race/world/world_score.py: highest warning score on 2023-2024, the years of the last step; used since 23 Dec 2026 (NOAA and ECMWF starting points)"
   }
  }
 }

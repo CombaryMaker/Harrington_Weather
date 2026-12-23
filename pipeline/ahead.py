@@ -1,6 +1,6 @@
 # Harrington Weather - plans and builds the two- to five-day forecasts (snow and heavy rain). Patent Pending.
 # Day names: evening = 00-06 UTC that follows date D (6 pm to midnight Central on date D).
-#   two days:   tomorrow evening, from the HRRR 18 UTC run of D-1 (complete about 19:35 UTC)
+#   two days:   tomorrow evening, from the HRRR 18 UTC run of D-1 (complete about 19:35 UTC) and ECMWF's 12 UTC ensemble (about 20:05 UTC; also for 3 to 5 days)
 #   three to five days: the evenings after that, from the GFS 18 UTC run of D-2, D-3 and D-4 (complete about 22:03 UTC)
 # Snow only October to April, as raced. Output: harrington_ahead.geojson (hex cells: cat, p) and harrington_ahead_meta.json
 # (per forecast: from, to = the evening; made = when it was issued). Kept apart from tonight's files, so a problem here never
@@ -11,7 +11,7 @@ import h3
 from build_hexes import ISO, WINDOWS, station_cells, window
 from plan import COLD_MONTHS
 KEYS = {f'{c}{k}': (c, k) for k in (2, 3, 4, 5) for c in ('snow', 'rain')}
-READY = {2: dtm.time(19, 40), 3: dtm.time(22, 5), 4: dtm.time(22, 9), 5: dtm.time(22, 9)}
+READY = {2: dtm.time(20, 10), 3: dtm.time(22, 5), 4: dtm.time(22, 9), 5: dtm.time(22, 9)}
 utc = lambda s: dtm.datetime.strptime(s, ISO).replace(tzinfo=dtm.timezone.utc)
 def published(data):
     try:

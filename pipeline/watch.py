@@ -209,13 +209,14 @@ REPORTS = {'fog': (('vsby',), (3, 4)), 'snow': (('p01i', 'wxcodes', 'tmpf'), (3,
 # ---------------------------------------------------------------------------------------------------------------------
 def add_forecasts(outdir, rows, now, sids, cuts):
     lf = os.path.join(outdir, 'ladder.txt'); ladder = set(open(lf).read().split()) if os.path.exists(lf) else set()    # made with the ladder: own cut-off
+    wf = os.path.join(outdir, 'world.txt'); world = set(open(wf).read().split()) if os.path.exists(wf) else set()          # and with ECMWF's ensemble: again its own
     have = {(r['day'], r['target'], r['sid']) for r in rows}; added = 0
     for f in sorted(glob.glob(os.path.join(outdir, '*_*.csv'))):
         m = re.fullmatch(r'([a-z]+)_(\d{4}-\d{2}-\d{2})\.csv', os.path.basename(f))
         if not m or m.group(1) not in TARGETS: continue
         cat, day = m.group(1), m.group(2); w = window(cat, dtm.date.fromisoformat(day))
         if now >= parse(w['from']): print(f'watch: {cat} {day} not logged, its window has already started'); continue
-        P = pd.read_csv(f); P = P[P.sid.isin(sids)]; cut = cuts[cat + '_ladder' if cat in ladder else cat]['cut']
+        P = pd.read_csv(f); P = P[P.sid.isin(sids)]; cut = cuts[cat + '_world' if cat in world else cat + '_ladder' if cat in ladder else cat]['cut']
         for r in P.itertuples():
             if (day, cat, r.sid) in have: continue
             p = round(float(r.p), 4)
