@@ -1,0 +1,9 @@
+Harrington Weather - two- and three-day models checked against the races (22 Dec 2026). Patent Pending.
+Design: Michael Hugh Harrington (Sets, cascades, multi-line, multi-size Complexity). Measured values only.
+
+Each race script (race/days/, unchanged) was trained again and its fitted models saved. All four size forecasts of every row,
+2015/2018 to 2025, equal those of the race: largest difference 0.0 for rain2, snow2, rain3 and snow3.
+The live code then repeated the frozen models' 2025 forecasts on chosen days: largest difference 0.0.
+Last step (combining the four sizes): two days ahead as raced (2021). Three days ahead the race re-tuned it every year on the two
+years before; for the live forecasts these are 2024 and 2025. That last fit is newer than any scored race year, so no score is
+claimed for it here.

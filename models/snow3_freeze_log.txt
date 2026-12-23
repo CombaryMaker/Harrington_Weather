@@ -1,0 +1,10 @@
+station-nights with truth 847509 snow nights 5683 | climatology nights 730404 145 s
+MOS station-nights 856437 | HRRR days 2316 of 2319 381 s
+NBM station-nights 404944 401 s
+rows 846411 learn 454523 choose 74510 blind 232039 final 76760 snow rate 0.0067 401 s
+size grid point: lines {'precip': 0.957, 'snow': 0.964, 'elevation temps': 0.927, 'ice': 0.817, 'moisture/storms': 0.879, 'ground': 0.919, 'flow': 0.921} stack AUC 0.9755 563 s
+size 3 x 3 points: lines {'precip': 0.958, 'snow': 0.97, 'elevation temps': 0.928, 'ice': 0.826, 'moisture/storms': 0.888, 'ground': 0.925, 'flow': 0.915} stack AUC 0.9768 813 s
+size 5 x 5 points: lines {'precip': 0.958, 'snow': 0.969, 'elevation temps': 0.93, 'ice': 0.836, 'moisture/storms': 0.893, 'ground': 0.927, 'flow': 0.91} stack AUC 0.9761 981 s
+size 9 x 9 points: lines {'precip': 0.961, 'snow': 0.973, 'elevation temps': 0.931, 'ice': 0.847, 'moisture/storms': 0.898, 'ground': 0.923, 'flow': 0.93} stack AUC 0.9774 1141 s
+done 1142 s
+frozen snow3 line and stack models 32 cascades 8 last step fitted on [2024, 2025] rows 154921 1143 s
