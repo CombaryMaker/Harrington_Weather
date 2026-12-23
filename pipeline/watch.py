@@ -19,6 +19,9 @@
 # ours_call is yes when our chance reaches the forecast's cut-off (pipeline/watch_cuts.json): the yes/no cut-off the
 # frozen model's own freeze run chose on 2017-2018, the settings years, exactly as the races did.
 #
+# Since 23 Dec 2026 snow and heavy rain are made with the ladder (our own earlier forecasts for the same evening) and have their own
+# cut-off, chosen on 2024-2025 (pipeline/freeze_ladder1.py). Rows written before keep theirs.
+#
 # Usage:
 #   python watch.py setup                                  -> data/watch/cities.json and pipeline/watch_cuts.json (run once)
 #   python watch.py run <out folder> <data folder> <incoming folder> <run time YYYY-MM-DDTHH:MMZ>
@@ -205,13 +208,14 @@ REPORTS = {'fog': (('vsby',), (3, 4)), 'snow': (('p01i', 'wxcodes', 'tmpf'), (3,
 # the log
 # ---------------------------------------------------------------------------------------------------------------------
 def add_forecasts(outdir, rows, now, sids, cuts):
+    lf = os.path.join(outdir, 'ladder.txt'); ladder = set(open(lf).read().split()) if os.path.exists(lf) else set()    # made with the ladder: own cut-off
     have = {(r['day'], r['target'], r['sid']) for r in rows}; added = 0
     for f in sorted(glob.glob(os.path.join(outdir, '*_*.csv'))):
         m = re.fullmatch(r'([a-z]+)_(\d{4}-\d{2}-\d{2})\.csv', os.path.basename(f))
         if not m or m.group(1) not in TARGETS: continue
         cat, day = m.group(1), m.group(2); w = window(cat, dtm.date.fromisoformat(day))
         if now >= parse(w['from']): print(f'watch: {cat} {day} not logged, its window has already started'); continue
-        P = pd.read_csv(f); P = P[P.sid.isin(sids)]; cut = cuts[cat]['cut']
+        P = pd.read_csv(f); P = P[P.sid.isin(sids)]; cut = cuts[cat + '_ladder' if cat in ladder else cat]['cut']
         for r in P.itertuples():
             if (day, cat, r.sid) in have: continue
             p = round(float(r.p), 4)

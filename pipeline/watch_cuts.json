@@ -120,6 +120,24 @@
    "misses_2025": 1326,
    "yes_at_4_decimals_2025": 3313,
    "source": "models/wind_freeze_log.txt, row \"AREA any FINAL 2025: Ours real-time, multi-size Complexity + fine\""
+  },
+  "rain_ladder": {
+   "cut": 0.2169,
+   "cut_exact": 0.21682550486070723,
+   "rows_2024_2025": 266300,
+   "hits": 1077,
+   "false_alarms": 1485,
+   "misses": 1306,
+   "source": "pipeline/freeze_ladder1.py: highest warning score on 2024-2025, the years of the last step; used since 23 Dec 2026"
+  },
+  "snow_ladder": {
+   "cut": 0.28,
+   "cut_exact": 0.27997384039979345,
+   "rows_2024_2025": 154921,
+   "hits": 555,
+   "false_alarms": 548,
+   "misses": 421,
+   "source": "pipeline/freeze_ladder1.py: highest warning score on 2024-2025, the years of the last step; used since 23 Dec 2026"
   }
  }
 }

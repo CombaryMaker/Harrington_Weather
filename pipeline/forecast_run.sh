@@ -12,7 +12,14 @@ while read -r cat day <&3; do
     fog|rain|snow)
       w="work_fc/$cat"; mkdir -p "$w" && cp "race/$cat/stations.csv" "$w/"
       ( cd "$w" && DAYS="$day" $PY "$R/pipeline/run_race_tool.py" hrrr "$cat" 2000 2000 \
-          && $PY "$R/pipeline/live.py" "$cat" "$day" "$R/models/$cat.joblib" "$R/out/${cat}_$day.csv" ) || echo "$cat: no forecast made" ;;
+          && $PY "$R/pipeline/live.py" "$cat" "$day" "$R/models/$cat.joblib" "$R/out/${cat}_$day.csv" ) || echo "$cat: no forecast made"
+      # snow and heavy rain, since 23 Dec 2026: with the ladder (our two- and three-day forecasts for the same evening, issued before).
+      # If their inputs cannot be had, the forecast just made without the ladder stays.
+      if [ "$cat" != fog ] && [ -f "out/${cat}_$day.csv" ]; then
+        cp race/days/hrrr_points.npz "$w/"
+        ( cd "$w" && $PY "$R/pipeline/fetch_ahead.py" 1 "$day" ) && $PY pipeline/ladder_live.py "$w" models "${cat}1" "$day" "out/ladder_$cat.tmp" \
+          && mv "out/ladder_$cat.tmp" "out/${cat}_$day.csv" && echo "$cat" >> out/ladder.txt || echo "$cat: made without the ladder"
+      fi ;;
     hail|wind)
       h="work_fc/storm_$day/hail"; mkdir -p "$h" "work_fc/storm_$day/wind"
       if [ ! -f "$h/fetched" ]; then   # the HRRR 11 UTC inputs are shared by hail and wind
@@ -69,6 +76,8 @@ for f in out/rain_*.csv out/snow_*.csv; do
   b=$(basename "$f" .csv); key=${b%%_*}; day=${b#*_}; w="work_fc/cells_$key"; mkdir -p "$w" && cp race/cells/* "$w/"
   ( cd "$w" && cp hrrr_points.npz fog_points.npz && DAYS="$day" $PY "$R/pipeline/run_race_tool.py" hrrr "$key" 2000 2000 | tail -n 1 \
       && $PY "$R/pipeline/live.py" "$key" "$day" "$R/models/$key.joblib" "$R/out/fine/$b.csv" | tail -n 1 ) || echo "$key: no small cells"
+  [ -f "out/fine/$b.csv" ] && ( cd "$w" && $PY "$R/pipeline/fetch_ahead.py" 1 "$day" ) && $PY pipeline/ladder_live.py "$w" models "${key}1" "$day" "out/fine/$key.tmp" "work_fc/$key" \
+    && mv "out/fine/$key.tmp" "out/fine/$b.csv" || echo "$key: small cells made without the ladder"
 done
 $PY pipeline/fine.py out/fine incoming "$RUN" data || echo "the small cells were not written in this run"
 # NOAA's chance of rain (NOAA's own forecast, for the map)
