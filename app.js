@@ -95,8 +95,9 @@ function spcSev(cat, dn) {
 function oursSev(p) { return p >= 0.75 ? 4 : p >= 0.5 ? 3 : p >= 0.25 ? 2 : p >= 0.10 ? 1 : 0; }
 
 // ---------- map ----------
+const STYLE = 'https://tiles.openfreemap.org/styles/liberty';
 const map = new maplibregl.Map({
-  container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty',
+  container: 'map', style: STYLE,
   center: [-96.5, 38.5], zoom: 3.6, minZoom: 2.5, maxZoom: 12, attributionControl: { compact: true }
 });
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
@@ -275,14 +276,18 @@ function popupNode(features) {
   return box;
 }
 
-map.on('load', () => {
+let ready = false;            // true while our own layers are on the map
+function addLayers() {
   const sym = map.getStyle().layers.find(l => l.type === 'symbol'); firstSymbol = sym ? sym.id : undefined;
   map.addSource('wx', { type: 'geojson', data: EMPTY, attribution: 'NOAA, Harrington Weather' });
   map.addLayer({ id: 'wx-fill', type: 'fill', source: 'wx', paint: { 'fill-color': colorExpr(), 'fill-opacity': ['match', ['get', 'cat'], 'pop', 0.38, 0.55], 'fill-antialias': false } }, firstSymbol);
   map.addLayer({ id: 'wx-line', type: 'line', source: 'wx', filter: ['!=', ['get', 'cat'], 'pop'], paint: { 'line-color': colorExpr(), 'line-width': ['interpolate', ['linear'], ['get', 'sev'], 1, 0.6, 4, 2.2] } }, firstSymbol);
   setRaster('clouds', CLOUDS, 0.55, state.clouds && lead === 1);
   setRaster('radar', RADAR, 0.75, state.radar && lead === 1);
-  loaded.radar = new Date();
+  loaded.radar = new Date(); ready = true;
+}
+map.on('load', () => {
+  addLayers();
   map.on('click', 'wx-fill', ev => {
     const fs = map.queryRenderedFeatures(ev.point, { layers: ['wx-fill'] }).reverse();
     if (fs.length) new maplibregl.Popup({ maxWidth: '280px' }).setLngLat(ev.lngLat).setDOMContent(popupNode(fs)).addTo(map);
@@ -293,6 +298,41 @@ map.on('load', () => {
   setInterval(refreshFast, 300000);   // radar, clouds, alerts: every 5 minutes
   setInterval(refreshSlow, 1800000);  // outlooks, hurricane cones, Harrington forecast: every 30 minutes
 });
+
+// ---------- coming back to the page ----------
+// While the page is in the background (another tab or app), a phone or browser may take its graphics memory back. The map library
+// then redraws the weather but not the map under it. The page is started again in that case, at the same place, zoom and day.
+const RETURN_KEY = 'hw_return';
+function restart() {
+  if (document.visibilityState !== 'visible' || navigator.onLine === false) return;          // tried again on return or when online
+  const c = map.getCenter();
+  try {
+    const last = JSON.parse(sessionStorage.getItem(RETURN_KEY) || 'null');
+    if (last && Date.now() - last.t < 20000) return;                                         // never in a loop
+    sessionStorage.setItem(RETURN_KEY, JSON.stringify({ t: Date.now(), lng: c.lng, lat: c.lat, zoom: map.getZoom(), lead, panel: !panel.classList.contains('hide'), use: true }));
+  } catch (e) { return; }
+  location.reload();
+}
+let lostGraphics = false, awaySince = 0;
+map.on('webglcontextlost', () => { lostGraphics = true; setTimeout(restart, 1500); });
+map.on('webglcontextrestored', restart);
+window.addEventListener('online', () => { if (lostGraphics) restart(); });
+function onReturn() {
+  if (document.visibilityState !== 'visible') { awaySince = Date.now(); return; }
+  if (lostGraphics) restart();
+  else if (ready && awaySince && Date.now() - awaySince > 120000) refreshAll();              // away for a while: bring the weather up to date
+}
+document.addEventListener('visibilitychange', onReturn);
+window.addEventListener('pageshow', onReturn);
+function comeBack() {      // after such a restart: the view the person had
+  try {
+    const r = JSON.parse(sessionStorage.getItem(RETURN_KEY) || 'null'); if (!r || !r.use) return;
+    sessionStorage.setItem(RETURN_KEY, JSON.stringify({ t: r.t }));
+    if ([r.lng, r.lat, r.zoom].every(Number.isFinite) && Math.abs(r.lat) <= 85) map.jumpTo({ center: [r.lng, r.lat], zoom: r.zoom });
+    panel.classList.toggle('hide', !r.panel);
+    if (r.lead === 2 || r.lead === 3) showLead(r.lead);
+  } catch (e) { /* storage may be off */ }
+}
 
 // ---------- loading outside data (checked before use) ----------
 async function getJSON(url) {
@@ -419,6 +459,7 @@ async function loadOurs() {
 }
 async function refreshAll() { await Promise.all([loadOurs(), loadOursAhead(), loadPop(), loadAlerts(), loadSPC(), loadAhead(), loadNHC()].map(p => p.then(redraw))); }  // each source is drawn as soon as it is in
 async function refreshFast() {
+  if (!ready) return;
   setRaster('clouds', CLOUDS, 0.55, state.clouds && lead === 1); setRaster('radar', RADAR, 0.75, state.radar && lead === 1); loaded.radar = new Date();
   await loadAlerts(); redraw();
 }
@@ -503,3 +544,4 @@ const about = $('about');
 $('btnAbout').addEventListener('click', () => { about.hidden = false; });
 $('btnAboutClose').addEventListener('click', () => { about.hidden = true; });
 about.addEventListener('click', e => { if (e.target === about) about.hidden = true; });
+comeBack();
