@@ -49,11 +49,11 @@ def near_mean(s, own):
     w = (d <= 130) & ((d > 0) if own else True); return np.where(w.any(1), (w @ s) / np.maximum(w.sum(1), 1), np.nan)
 def inputs(models, cat, lead, D, stations):
     P, clim, ok = sizes(models, cat, lead, D); s = signal(P); X = [cross(P, clim)]; here = os.getcwd()
-    if lead < 5:
+    if lead < 6:                                                                           # the six-day forecast exists only for this step
         s1 = signal(sizes(models, cat, lead + 1, D)[0])                                    # same evening, issued yesterday
         if stations: os.chdir(stations); s1s = signal(sizes(models, cat, lead + 1, D)[0]); os.chdir(here)
         n1 = near_mean(s1s if stations else s1, own=not stations); X += [s1, np.where(np.isnan(n1), s, n1)]
-        if lead < 4: X.append(signal(sizes(models, cat, lead + 2, D)[0]))                   # same evening, issued two days ago
+        if lead < 5: X.append(signal(sizes(models, cat, lead + 2, D)[0]))                   # same evening, issued two days ago
     return np.column_stack(X), ok
 def forecast(models, key, D, stations=None):
     X, ok = inputs(models, key[:-1], int(key[-1]), D, stations); mu, sd, lr = model(models, 'ladder')['last'][key]

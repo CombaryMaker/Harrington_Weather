@@ -1,5 +1,6 @@
 # FOUR AND FIVE DAYS AHEAD: NOAA GFS 0.25-degree forecasts at the stations. Michael Hugh Harrington. Patent Pending. Measured values only.
 # One GFS 18 UTC run (date R) serves the evening of R+3 (day 4, hours 75-84, amounts from hour 72) and of R+4 (day 5, hours 99-108, from 96),
+# and, with LEADS=6, of R+5 (day 6, hours 123-132, from 120; it only feeds day 5),
 # plus the afternoon before it (18-24 UTC) in May to September and the night after it (06-12 UTC) in October to April. Files are named by R.
 # rain/ 7 fields x 4 hours x 4 sizes; snow/ 12 fields (Oct-Apr); temp/ T2, dew point, U, V x 3 hours x 4 sizes. Method as in gfs_day3.py.
 # Usage: python3 gfs_long.py K N [YYYY-MM-DD ...]
@@ -101,9 +102,9 @@ def stats(f, mx):
     return out
 DIR = ('atmos',)
 def one(day, lead):
-    """R = day; lead 4 or 5"""
-    B = 72 if lead == 4 else 96; D = day + dtm.timedelta(days=lead - 1); cold = D.month >= 10 or D.month <= 4; warm = 5 <= D.month <= 9; run = f'{day:%Y%m%d}'
-    H4 = [B + 3, B + 6, B + 9, B + 12]; TH = [B, B + 3, B + 6] if warm else [B + 12, B + 15, B + 18]; allh = sorted(set(H4 + TH)); src = aws if run >= '20210101' else ncar
+    """R = day; lead 4, 5 or 6"""
+    B = 24 * (lead - 1); D = day + dtm.timedelta(days=lead - 1); cold = D.month >= 10 or D.month <= 4; warm = 5 <= D.month <= 9; run = f'{day:%Y%m%d}'
+    H4 = [B + 3, B + 6, B + 9, B + 12]; TH = [B, B + 3, B + 6] if warm else [B + 12, B + 15, B + 18]; TH = TH if lead < 6 else []; allh = sorted(set(H4 + TH)); src = aws if run >= '20210101' else ncar
     res = dict(zip(allh, POOL.map(lambda h: src(run, h, (COLD if cold else WARM) if h in H4 else SURF) or {}, allh))); A = {h: {} for h in allh}; mid = B + 6
     for h in allh:
         r, o = res[h], A[h]
@@ -116,8 +117,8 @@ def one(day, lead):
         for k, v in (('csnow', 'CSNOW'), ('cfrzr', 'CFRZR')):
             if k in r and (p is None or k in res[p]): o[v] = np.clip(2 * r[k] - res[p][k], 0, 1) if p else np.clip(r[k], 0, 1)
         if 'tp' in r and 'csnow' in r and (not late or 'SNOWW' in m_): o['SNOWW'] = r['tp'] * np.clip(r['csnow'], 0, 1) + (m_['SNOWW'] if late else 0)
-    ok = 0; cache = {}
-    for kind, L, HH, do in (('rain', RAIN, H4, True), ('snow', SNOW, H4, cold), ('temp', TEMP, TH, True)):
+    ok = 0; cache = {}; out_ = []
+    for kind, L, HH, do in (('rain', RAIN, H4, True), ('snow', SNOW, H4, cold), ('temp', TEMP, TH, bool(TH))):
         if not do: continue
         M = np.full((NS, len(L) * len(HH) * 4), np.nan, np.float32)
         for hi, h in enumerate(HH):
@@ -125,10 +126,12 @@ def one(day, lead):
                 if f in A[h]:
                     if (h, f) not in cache: cache[h, f] = stats(A[h][f], f in MAXT); ok += 1
                     for q in range(4): M[:, (hi * len(L) + fi) * 4 + q] = cache[h, f][q]
-        fn = f'd{lead}/{kind}/{run}.npy'; np.save(fn + f'.{K}.npy', M); os.replace(fn + f'.{K}.npy', fn)
+        out_.append((f'd{lead}/{kind}/{run}.npy', M))
+    for fn, M in out_[::-1]: np.save(fn + f'.{K}.npy', M); os.replace(fn + f'.{K}.npy', fn)
     return ok
 if __name__ == '__main__':
-    for l in (4, 5):
+    LEADS = [int(x) for x in os.environ.get('LEADS', '4,5').split(',')]
+    for l in LEADS:
         for k in ('rain', 'snow', 'temp'): os.makedirs(f'd{l}/{k}', exist_ok=True)
     days = []; d = dtm.date(2015, 1, 15)
     while d <= dtm.date(2025, 12, 28): days.append(d); d += dtm.timedelta(days=1)
@@ -138,7 +141,7 @@ if __name__ == '__main__':
     if len(sys.argv) > 3: days = [dtm.date.fromisoformat(x) for x in sys.argv[3:]]
     POOL = ThreadPoolExecutor(7); t0 = time.time(); made = 0
     for day in days:
-        todo = [l for l in (4, 5) if not os.path.exists(f'd{l}/temp/{day:%Y%m%d}.npy')]
+        todo = [l for l in LEADS if not os.path.exists(f'd{l}/{"temp" if l < 6 else "rain"}/{day:%Y%m%d}.npy')]
         if not todo: continue
         ok = [one(day, l) for l in todo]; made += 1
         if made % 20 == 1: print(day, 'fields', ok, '| days', made, 'of', len(days), '| whole files', WHOLE[0], round(time.time() - t0), 's', flush=True)

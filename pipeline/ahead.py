@@ -11,7 +11,7 @@ import h3
 from build_hexes import ISO, WINDOWS, station_cells, window
 from plan import COLD_MONTHS
 KEYS = {f'{c}{k}': (c, k) for k in (2, 3, 4, 5) for c in ('snow', 'rain')}
-READY = {2: dtm.time(19, 40), 3: dtm.time(22, 5), 4: dtm.time(22, 5), 5: dtm.time(22, 5)}
+READY = {2: dtm.time(19, 40), 3: dtm.time(22, 5), 4: dtm.time(22, 9), 5: dtm.time(22, 9)}
 utc = lambda s: dtm.datetime.strptime(s, ISO).replace(tzinfo=dtm.timezone.utc)
 def published(data):
     try:
