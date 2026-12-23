@@ -1,7 +1,7 @@
-# Harrington Weather - plans and builds the two- and three-day forecasts (snow and heavy rain). Patent Pending.
+# Harrington Weather - plans and builds the two- to five-day forecasts (snow and heavy rain). Patent Pending.
 # Day names: evening = 00-06 UTC that follows date D (6 pm to midnight Central on date D).
 #   two days:   tomorrow evening, from the HRRR 18 UTC run of D-1 (complete about 19:35 UTC)
-#   three days: the evening after tomorrow, from the GFS 18 UTC run of D-2 (complete about 21:55 UTC)
+#   three to five days: the evenings after that, from the GFS 18 UTC run of D-2, D-3 and D-4 (complete about 22:03 UTC)
 # Snow only October to April, as raced. Output: harrington_ahead.geojson (hex cells: cat, p) and harrington_ahead_meta.json
 # (per forecast: from, to = the evening; made = when it was issued). Kept apart from tonight's files, so a problem here never
 # touches tonight's forecasts. A forecast that is already published is carried over until its evening has ended.
@@ -10,8 +10,8 @@ import csv, glob, json, os, re, sys, datetime as dtm
 import h3
 from build_hexes import ISO, WINDOWS, station_cells, window
 from plan import COLD_MONTHS
-KEYS = {'snow2': ('snow', 2), 'rain2': ('rain', 2), 'snow3': ('snow', 3), 'rain3': ('rain', 3)}
-READY = {2: dtm.time(19, 40), 3: dtm.time(22, 0)}
+KEYS = {f'{c}{k}': (c, k) for k in (2, 3, 4, 5) for c in ('snow', 'rain')}
+READY = {2: dtm.time(19, 40), 3: dtm.time(22, 5), 4: dtm.time(22, 5), 5: dtm.time(22, 5)}
 utc = lambda s: dtm.datetime.strptime(s, ISO).replace(tzinfo=dtm.timezone.utc)
 def published(data):
     try:
@@ -30,7 +30,7 @@ def plan(now, pub, have_model):
 def build(indir, outdir, run_time, data):
     now = utc(run_time); feats = []; cats = {}; pub = published(data)
     for fn in sorted(glob.glob(os.path.join(indir, '*.csv'))):
-        m = re.fullmatch(r'((?:snow|rain)[23])_(\d{4}-\d{2}-\d{2})\.csv', os.path.basename(fn))
+        m = re.fullmatch(r'((?:snow|rain)[2-5])_(\d{4}-\d{2}-\d{2})\.csv', os.path.basename(fn))
         if not m: continue
         key = m.group(1); rows = list(csv.DictReader(open(fn)))
         if not rows: continue
@@ -51,7 +51,7 @@ def build(indir, outdir, run_time, data):
     os.makedirs(outdir, exist_ok=True)
     json.dump({'type': 'FeatureCollection', 'features': feats}, open(os.path.join(outdir, 'harrington_ahead.geojson'), 'w'), separators=(',', ':'))
     json.dump({'cells': len(feats), 'cats': {k: cats[k] for k in KEYS if k in cats}}, open(os.path.join(outdir, 'harrington_ahead_meta.json'), 'w'))
-    print('two and three days ahead: cells', len(feats), '| new:', new, '| carried over:', [k for k in cats if k not in new])
+    print('two to five days ahead: cells', len(feats), '| new:', new, '| carried over:', [k for k in cats if k not in new])
 if __name__ == '__main__':
     if sys.argv[1] == 'plan':
         for k, d in plan(dtm.datetime.now(dtm.timezone.utc), published(sys.argv[2]), lambda k: os.path.isfile(os.path.join(sys.argv[3], k + '.joblib'))): print(k, d)

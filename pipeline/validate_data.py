@@ -50,7 +50,7 @@ def main(src, dst):
     for f in (g, m): shutil.copyfile(f, os.path.join(dst, os.path.basename(f)))
     print('forecast accepted:', len(fc['features']), 'cells,', sorted(meta['cats']))
 
-AHEAD = {'snow2', 'rain2', 'snow3', 'rain3'}
+AHEAD = {c + k for c in ('snow', 'rain') for k in '2345'}
 def ahead(src, dst):
     """the two- and three-day files; refused files leave the published ones as they are"""
     g, m = os.path.join(src, 'harrington_ahead.geojson'), os.path.join(src, 'harrington_ahead_meta.json')
@@ -70,7 +70,7 @@ def ahead(src, dst):
         ring = geo['coordinates'][0]
         if not 6 <= len(ring) <= 12 or ring[0] != ring[-1] or not all(len(q) == 2 and num(q[0]) and num(q[1]) and -180 <= q[0] <= -50 and 15 <= q[1] <= 60 for q in ring): raise ValueError('not a hex cell')
     for f in (g, m): shutil.copyfile(f, os.path.join(dst, os.path.basename(f)))
-    print('two- and three-day forecast accepted:', len(fc['features']), 'cells,', sorted(meta['cats']))
+    print('two- to five-day forecast accepted:', len(fc['features']), 'cells,', sorted(meta['cats']))
 
 def pop(src, dst):
     """NOAA's chance of rain: whole numbers only, one per map cell"""
@@ -83,10 +83,22 @@ def pop(src, dst):
         if len(q['p']) != n or not all(type(x) is int and -1 <= x <= 100 for x in q['p']): raise ValueError('bad values')
     shutil.copyfile(f, os.path.join(dst, 'noaa_pop.json')); print('NOAA chance of rain accepted:', len(d['periods']), 'periods')
 
+FINE = {'fog', 'snow', 'rain'} | {c + k for c in ('snow', 'rain', 'cold', 'heat', 'humid') for k in '2345'}
+def fine(src, dst):
+    """the small cells: whole numbers only, one per map cell"""
+    f = os.path.join(src, 'harrington_fine.json')
+    if not os.path.isfile(f) or os.path.islink(f) or os.path.getsize(f) > MAX_BYTES: raise ValueError('missing or too large')
+    d = json.load(open(f)); n = len(json.load(open(os.path.join(dst, 'pop_cells.json'))))
+    if set(d) != {'cells', 'sets'} or d['cells'] != n or not isinstance(d['sets'], dict) or not set(d['sets']) <= FINE: raise ValueError('unexpected content')
+    for w in d['sets'].values():
+        if set(w) != {'from', 'to', 'made', 'p'} or not all(isinstance(w[k], str) and ISO.match(w[k]) for k in ('from', 'to', 'made')) or not w['from'] < w['to']: raise ValueError('bad window')
+        if len(w['p']) != n or not all(type(x) is int and -1 <= x <= 100 for x in w['p']): raise ValueError('bad values')
+    shutil.copyfile(f, os.path.join(dst, 'harrington_fine.json')); print('small cells accepted:', sorted(d['sets']))
+
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2])
     try: ahead(sys.argv[1], sys.argv[2])
-    except Exception as e: print('TWO- AND THREE-DAY FORECAST REFUSED:', str(e)[:200])
+    except Exception as e: print('TWO- TO FIVE-DAY FORECAST REFUSED:', str(e)[:200])
     # The city watch log is checked by its own rules (pipeline/watch_pages.py); a log that fails them is left out and
     # the published log stays as it is.
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -97,3 +109,5 @@ if __name__ == '__main__':
         print('WATCH LOG REFUSED: the check itself failed:', str(e)[:200])
     try: pop(sys.argv[1], sys.argv[2])
     except Exception as e: print("NOAA'S CHANCE OF RAIN REFUSED:", str(e)[:200])
+    try: fine(sys.argv[1], sys.argv[2])
+    except Exception as e: print('SMALL CELLS REFUSED:', str(e)[:200])

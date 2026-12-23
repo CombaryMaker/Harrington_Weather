@@ -10,6 +10,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import roc_auc_score
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from patch import live_fragments
+from clim_at import clim_at
 
 cat, day, model_path, out_csv = sys.argv[1], dtm.date.fromisoformat(sys.argv[2]), sys.argv[3], sys.argv[4]
 check = len(sys.argv) > 5 and sys.argv[5] == 'check'
@@ -35,7 +36,7 @@ pre, frag = live_fragments(cat)
 di = np.zeros(NS, int); si = np.arange(NS)
 g.update(SMOKE=False, os=os, di=di, si=si, N=NS, yr=np.full(NS, day.year), mon=np.full(NS, day.month), tr=np.zeros(NS, bool), te=np.zeros(NS, bool),
          y=np.zeros(NS, bool))
-g['clim'] = M['CLIM'][g['mon'], si].astype(np.float32); g['lc'] = np.log(g['clim'] + 1e-4).astype(np.float32)
+g['clim'] = clim_at(M['CLIM'], g['mon'], si).astype(np.float32); g['lc'] = np.log(g['clim'] + 1e-4).astype(np.float32)
 exec(pre, g)
 exec(compile(frag, f'race/{cat}/{cat}_rt.py (live)', 'exec'), g)
 assert g['_IO'][0] == len(M['oof']) and g['_IS'][0] == len(M['sets']), 'frozen model and race script are out of step'

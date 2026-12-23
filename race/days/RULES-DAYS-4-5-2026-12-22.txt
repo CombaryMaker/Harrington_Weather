@@ -1,0 +1,29 @@
+FOUR AND FIVE DAYS AHEAD: THE RULES. FIXED BEFORE ANY DAY-4 OR DAY-5 RESULT WAS SEEN
+Michael Hugh Harrington. 22 December 2026 (night). Patent Pending.
+
+TARGETS (same events, thresholds and 384 stations as the shorter ranges)
+   snow and heavy rain            evening, 00-06 UTC
+   wind chill 0 F or lower        night, 06-12 UTC, October to April
+   heat index 100 F or more       afternoon, 18-24 UTC, May to September
+   dew point 70 F or more         afternoon, 18-24 UTC, May to September
+   Left out as not plausible with a 0.25-degree model this far ahead: fog, hail, severe wind, thunderstorms, freezing rain.
+YEARS      learn 2015-2020 (three two-year folds, out of fold), settings 2021, BLIND 2022-2024, FINAL 2025. For a test year the last
+           regression and the cut-off are fitted on the two years before it (from 2021 on), ours and NOAA's alike, as at day 3.
+OUR INPUT  NOAA GFS 0.25 degree, 18 UTC run three (day 4) or four (day 5) days before the evening's date. Same fields and sizes as day 3.
+NOAA       the same GFS run, as issued and re-tuned; GFS extended MOS (12 UTC run of the same day, the newest one out by then) and the
+           National Blend extended forecast (19 UTC run), re-tuned, where archived. They give 12-hour amounts, so they are only scored
+           re-tuned for snow and rain. They never get our inputs or method.
+SCORES     Brier skill against climatology first; ranking (AUC) and warning score (CSI) beside it. Every result is reported.
+PASS 1     the day-3 method unchanged.
+PASS 2     at most two passes in all. Allowed extra steps, chosen on the learn and settings years (up to 2021) only:
+           a. LADDER, SAME RUN DAY: our own forecasts issued that same day for the nearer evenings, at the station and at its neighbours.
+           b. LADDER, SAME EVENING: our own forecast for the same evening issued the day before (one day further ahead).
+           c. a wider ring of stations around the station (where a storm that arrives early or late would be).
+           NO CHEATING: a forecast may only use what had been issued by its own issue time. Our nearer forecast FOR THE SAME evening is
+           issued later, so it is never used. In the learn years every forecast used as an input is an out-of-fold one.
+AFTERWARDS the same extra steps are tried on days 1 to 4 where the needed forecasts exist, judged the same way.
+CAUTION    2022-2025 have been looked at in the day-2 and day-3 races, so choices are made on data up to 2021 and scored once.
+ADDED 23 DEC, 04:45, after pass 1 and the ladder were scored, for the targets behind NOAA's National Blend (wind chill, heat index, dew point)
+           d. STATION MEMORY (pass 2, extra step): how far the GFS was off at this station in the last weeks, from forecasts whose day was
+           over before the run day, averaged with more weight on recent days; the corrected forecast; and the same evening's forecast from
+           the run of the day before. Trained out of fold on the learn years, chosen on 2021 like the others. Scored once.

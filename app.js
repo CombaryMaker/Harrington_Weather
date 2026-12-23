@@ -24,7 +24,7 @@ const CATS = [
 ];
 // noaa: false = NOAA issues no forecast of this event; the layer shows the Harrington forecast or nothing.
 // months = the months a Harrington forecast was raced in and is issued in; outside them NOAA is shown.
-// ahead = a Harrington forecast is also issued for two and three days ahead (the evening, 6 pm to midnight Central).
+// ahead = a Harrington forecast is also issued for two to five days ahead (the evening, 6 pm to midnight Central).
 const AHEAD = new Set(['snow', 'rain']);
 const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
 const DEFAULT_ON = new Set(['pop', 'fog', 'snow', 'rain', 'wind', 'hail', 'tornado', 'hurricane', 'thunder', 'ice', 'heat', 'cold']);
@@ -33,9 +33,10 @@ const MAX_FEATURES = 20000;   // refuse absurdly large files
 const $ = id => document.getElementById(id);
 
 let state = loadState();
-let lead = 1;                 // how many days ahead the map shows: 1, 2 or 3 (always starts at 1; not saved)
+const LEADS = 5;
+let lead = 1;                 // how many days ahead the map shows: 1 to 5 (always starts at 1; not saved)
 
-// ---------- one, two or three days ahead ----------
+// ---------- one to five days ahead ----------
 // The evenings run from 00 to 06 UTC (6 pm to midnight Central). Evening 1 is the one that has not ended yet.
 const HOUR = 3600000, DAY_MS = 24 * HOUR;
 function evening(n) {
@@ -119,7 +120,7 @@ function setRaster(id, urlFn, opacity, visible) {
 }
 
 const EMPTY = { type: 'FeatureCollection', features: [] };
-let popCells = null, popData = null;
+let popCells = null, popData = null, fineData = null;
 let aheadFC = null, aheadMeta = null, spcAhead = [], wpcAhead = [];
 let alertsFC = EMPTY, spcFC = { tornado: EMPTY, hail: EMPTY, wind: EMPTY }, spcThunderFC = EMPTY, nhcFC = EMPTY, oursFC = null, oursMeta = null;
 const loaded = { alerts: null, radar: null };
@@ -137,12 +138,12 @@ function oursWindow(cat) {
   if (!isFinite(from) || !isFinite(to) || Date.now() >= to) return null;
   return { from: new Date(from), to: new Date(to) };
 }
-// The newest Harrington forecast for evening n (2 or 3). Until the two-day forecast of an evening is out (about 1:40 pm
+// The newest Harrington forecast for evening n (2 to 5). Until the two-day forecast of an evening is out (about 1:40 pm
 // Central), the three-day forecast issued for that same evening the day before is shown.
 function aheadWindow(cat, n) {
   if (!aheadFC || !AHEAD.has(cat)) return null;
   const e = evening(n);
-  for (const k of ['2', '3']) {
+  for (let k = n; k <= LEADS; k++) {
     const w = aheadMeta.cats[cat + k];
     if (w && Date.parse(w.from) === +e.from) return { from: e.from, to: e.to, made: new Date(Date.parse(w.made)), key: cat + k, days: k };
   }
@@ -170,7 +171,7 @@ const OURS_WHAT = {
   humid: 'a dew point of 70°F or more this afternoon (muggy air)',
 };
 // NOAA's chance of rain or other precipitation (0.01 inch or more), drawn under everything else. For 1 day: the 12-hour period
-// now and the next one; for 2 and 3 days: day and night of that day.
+// now and the next one; further ahead: day and night of that day.
 const popSev = p => p >= 75 ? 4 : p >= 55 ? 3 : p >= 25 ? 2 : p >= 15 ? 1 : 0;      // slight chance, chance, likely, nearly certain
 function popFeatures() {
   if (!popCells || !popData || !state.cats.pop.on) return [];
@@ -184,8 +185,18 @@ function popFeatures() {
   }
   return out;
 }
+// Zoomed in, fog, snow and heavy rain are drawn in smaller cells (about 28 miles across), each with its own forecast.
+const FINE_ZOOM = 5;
+const zoomedIn = () => map.getZoom() >= FINE_ZOOM;
+function cellsOf(key, w, big) {      // the features of one Harrington forecast: small cells when zoomed in and issued, else the large ones
+  const f = fineData && popCells && zoomedIn() ? fineData[key] : null;
+  if (!f || f.from !== +w.from) return big.features.filter(x => x.properties.cat === key).map(x => ({ geometry: x.geometry, p: x.properties.p }));
+  const out = []; for (let i = 0; i < f.p.length; i++) if (f.p[i] >= 10) out.push({ geometry: popCells[i], p: f.p[i] / 100 }); return out;
+}
+let wasIn = false;
+map.on('zoomend', () => { if (zoomedIn() !== wasIn) { wasIn = zoomedIn(); redraw(); } });
 function buildAhead() {
-  // Two or three days ahead: Harrington snow and heavy rain, and NOAA's own outlooks and alerts for that day.
+  // Two to five days ahead: Harrington snow and heavy rain, and NOAA's own outlooks and alerts for that day.
   const out = [], around = aroundEvening(lead), day = evening(lead).from.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
   const push = (f, cat, sev, src, title, sub) => {
     if (sev && f.geometry) out.push({ type: 'Feature', geometry: f.geometry, properties: { key: cat + sev, cat, sev, src, title, sub } });
@@ -194,8 +205,8 @@ function buildAhead() {
   for (const c of CATS) {
     const st = state.cats[c.id]; if (!st.on || c.noaa === false) continue;
     const w = st.src === 'ours' ? aheadWindow(c.id, lead) : null;
-    if (w) for (const f of aheadFC.features) if (f.properties.cat === w.key)
-      push(f, c.id, oursSev(f.properties.p), 'Harrington', `${Math.round(f.properties.p * 100)}% chance of ${OURS_WHAT[c.id]}`, `${windowText(w)} · ${w.days}-day forecast issued ${dateTime(w.made)}`);
+    if (w) for (const f of cellsOf(w.key, w, aheadFC))
+      push(f, c.id, oursSev(f.p), 'Harrington', `${Math.round(f.p * 100)}% chance of ${OURS_WHAT[c.id]}`, `${windowText(w)} · ${w.days}-day forecast issued ${dateTime(w.made)}`);
     for (const f of alertsFC.features) {
       const cl = classifyAlert(f.properties.prod_type); if (!cl || !cl.cats.includes(c.id) || (w && cl.sev < 3)) continue;
       const a = Date.parse(f.properties.onset), b = Date.parse(f.properties.ends);           // in force at some time of that day
@@ -228,8 +239,8 @@ function buildWx() {
     const w = (st.src === 'ours' && c.ours) ? oursWindow(c.id) : null;
     if (w) {
       const sub = windowText(w);
-      for (const f of oursFC.features) if (f.properties.cat === c.id)
-        push(f, c.id, oursSev(f.properties.p), 'Harrington', `${Math.round(f.properties.p * 100)}% chance of ${OURS_WHAT[c.id]}`, sub);
+      for (const f of cellsOf(c.id, w, oursFC))
+        push(f, c.id, oursSev(f.p), 'Harrington', `${Math.round(f.p * 100)}% chance of ${OURS_WHAT[c.id]}`, sub);
       // Safety: active National Weather Service warnings stay on the map while a Harrington forecast is shown.
       for (const f of alertsFC.features) {
         const cl = classifyAlert(f.properties.prod_type); if (!cl || cl.sev < 3 || !cl.cats.includes(c.id)) continue;
@@ -335,7 +346,7 @@ function comeBack() {      // after such a restart: the view the person had
     sessionStorage.setItem(RETURN_KEY, JSON.stringify({ t: r.t }));
     if ([r.lng, r.lat, r.zoom].every(Number.isFinite) && Math.abs(r.lat) <= 85) map.jumpTo({ center: [r.lng, r.lat], zoom: r.zoom });
     panel.classList.toggle('hide', !r.panel);
-    if (r.lead === 2 || r.lead === 3) showLead(r.lead);
+    if (Number.isInteger(r.lead) && r.lead > 1 && r.lead <= LEADS) showLead(r.lead);
   } catch (e) { /* storage may be off */ }
 }
 
@@ -373,7 +384,7 @@ async function loadAlerts() {
 const isChance = p => /^0?\.\d+$/.test(String(p.LABEL));
 async function loadAhead() {
   // NOAA outlooks for the next two days, each with the time it is valid for.
-  const spc = [['day2otlk_torn', 'tornado'], ['day2otlk_hail', 'hail'], ['day2otlk_wind', 'wind'], ['day2otlk_cat', 'tstm'], ['day3otlk_prob', 'any'], ['day3otlk_cat', 'tstm']];
+  const spc = [['day2otlk_torn', 'tornado'], ['day2otlk_hail', 'hail'], ['day2otlk_wind', 'wind'], ['day2otlk_cat', 'tstm'], ['day3otlk_prob', 'any'], ['day3otlk_cat', 'tstm'], ['../exper/day4-8/day4prob', 'any'], ['../exper/day4-8/day5prob', 'any'], ['../exper/day4-8/day6prob', 'any']];
   const got = await Promise.all(spc.map(async ([file, kind]) => {
     try {
       const fc = cleanFC(await getJSON(`https://www.spc.noaa.gov/products/outlook/${file}.lyr.geojson`), p =>
@@ -384,7 +395,7 @@ async function loadAhead() {
   spcAhead = got.flat();
   // Weather Prediction Center: heavy-rain (flash flood) outlook, chance of 4 inches of snow or more, of a quarter inch of ice or more.
   const B = 'https://mapservices.weather.noaa.gov/vector/rest/services/';
-  const wpc = [[1, 'rain'], [2, 'rain'], [1, 'snow'], [6, 'snow'], [11, 'snow'], [4, 'ice'], [9, 'ice'], [14, 'ice']];
+  const wpc = [[1, 'rain'], [2, 'rain'], [3, 'rain'], [4, 'rain'], [1, 'snow'], [6, 'snow'], [11, 'snow'], [4, 'ice'], [9, 'ice'], [14, 'ice']];
   const res = await Promise.all(wpc.map(async ([id, kind]) => {
     try {
       const svc = kind === 'rain' ? 'hazards/wpc_precip_hazards' : 'precip/wpc_prob_winter_precip';
@@ -413,7 +424,7 @@ async function loadSPC() {
 }
 async function loadOursAhead() {
   try {
-    const keys = new Set([...AHEAD].flatMap(c => [c + '2', c + '3']));
+    const keys = new Set([...AHEAD].flatMap(c => ['2', '3', '4', '5'].map(k => c + k)));
     const fc = cleanFC(await getJSON('data/harrington_ahead.geojson'), p => {
       const pr = Number(p.p); return keys.has(p.cat) && isFinite(pr) && pr >= 0 && pr <= 1 ? { cat: p.cat, p: pr } : null;
     });
@@ -430,6 +441,10 @@ async function loadPop() {
       if (!Array.isArray(c) || c.length > MAX_FEATURES || !c.every(r => Array.isArray(r) && r.length >= 5 && r.length <= 12 && r.every(q => Array.isArray(q) && q.length === 2 && q.every(Number.isFinite)))) throw new Error('unexpected data');
       popCells = c.map(r => ({ type: 'Polygon', coordinates: [[...r, r[0]]] }));
     }
+    const g = await getJSON('data/harrington_fine.json').catch(() => null), sets = {};
+    if (g && g.sets && typeof g.sets === 'object') for (const [k, q] of Object.entries(g.sets))
+      if (/^(fog|snow|rain|cold|heat|humid)[2-5]?$/.test(k) && isFinite(Date.parse(q.from)) && Array.isArray(q.p) && q.p.length === popCells.length && q.p.every(x => Number.isInteger(x) && x >= -1 && x <= 100)) sets[k] = { from: Date.parse(q.from), p: q.p };
+    fineData = sets;
     const d = await getJSON('data/noaa_pop.json');
     popData = d.periods.slice(0, 12).map(q => ({ from: Date.parse(q.from), to: Date.parse(q.to), p: q.p }));
     if (!popData.every(q => isFinite(q.from) && isFinite(q.to) && Array.isArray(q.p) && q.p.length === popCells.length && q.p.every(x => Number.isInteger(x) && x >= -1 && x <= 100))) throw new Error('unexpected data');
@@ -490,7 +505,7 @@ function updateStatus() {
 
 // The evening after 'from' belongs to the day before in UTC terms; Harrington snow was tested October to April.
 const inSnowSeason = from => { const m = new Date(+from - HOUR).getUTCMonth() + 1; return m >= 10 || m <= 4; };
-function nextIssue() {   // the usual time the forecast of this range comes out: two days about 20:20 UTC, three days about 23:20 UTC
+function nextIssue() {   // the usual time the forecast of this range comes out: two days about 20:20 UTC, three to five days about 23:20 UTC
   const d = new Date(), mins = lead === 2 ? 20 * 60 + 20 : 23 * 60 + 20; d.setUTCHours(0, mins, 0, 0);
   if (+d < Date.now()) d.setTime(+d + DAY_MS);
   return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -532,13 +547,13 @@ $('scale').addEventListener('click', () => {
   const now = list.findIndex(c => c.name === $('scaleName').textContent); scalePick = list[(now + 1) % list.length].id; scaleMark = null; updateScale();
 });
 
-// ---------- the day button: each press goes 1 -> 2 -> 3 -> 1 ----------
+// ---------- the day button: each press goes 1 -> 2 -> 3 -> 4 -> 5 -> 1 ----------
 function updateDays() {
   const e = evening(lead), wd = e.from.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
   $('daysN').textContent = lead === 1 ? '1 day' : `${lead} days`;
   $('daysT').textContent = lead === 1 ? 'Now and next 24 hours' : wd;
   document.querySelectorAll('#btnDays i').forEach((x, i) => x.classList.toggle('on', i < lead));
-  $('btnDays').setAttribute('aria-label', `Showing ${lead} day${lead > 1 ? 's' : ''} ahead, ${$('daysT').textContent}. Press for ${lead % 3 + 1}.`);
+  $('btnDays').setAttribute('aria-label', `Showing ${lead} day${lead > 1 ? 's' : ''} ahead, ${$('daysT').textContent}. Press for ${lead % LEADS + 1}.`);
 }
 function showLead(n) {
   lead = n; scaleMark = null;
@@ -574,7 +589,7 @@ function buildPanel() {
   }
 }
 buildPanel(); updateDays();
-$('btnDays').addEventListener('click', () => showLead(lead % 3 + 1));
+$('btnDays').addEventListener('click', () => showLead(lead % LEADS + 1));
 const rr = $('lyrRadar'), cc = $('lyrClouds');
 rr.checked = state.radar; cc.checked = state.clouds;
 rr.addEventListener('change', () => { state.radar = rr.checked; saveState(); if (map.getLayer('radar')) map.setLayoutProperty('radar', 'visibility', rr.checked && lead === 1 ? 'visible' : 'none'); });

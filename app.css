@@ -67,4 +67,4 @@ h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(-
 #scaleBar .here i { outline:3px solid #111; outline-offset:0; position:relative; z-index:1; }
 #scaleBar .here b { position:absolute; top:-17px; left:50%; transform:translateX(-50%); font-size:12px; }
 #scaleWhat { display:block; margin-top:3px; color:var(--ink); }
-@media (max-width:640px) { #status { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; } }
+@media (max-width:640px) { #status { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; padding-bottom:0; } }

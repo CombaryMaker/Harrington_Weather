@@ -43,7 +43,7 @@ def cells(data):
 def run(out):
     I = np.load(os.path.join(HERE, 'pop_points.npz'))['i']; now = dtm.datetime.now(dtm.timezone.utc).replace(tzinfo=None); P = []
     for end, made, v in fields():
-        if end <= now or end > now + dtm.timedelta(hours=100): continue
+        if end <= now or end > now + dtm.timedelta(hours=136): continue
         x = np.where(I >= 0, v.ravel()[np.maximum(I, 0)], np.nan); n = (~np.isnan(x)).sum(1)
         m = np.where(n > 0, np.nansum(x, 1) / np.maximum(n, 1), -1)
         P.append({'from': (end - dtm.timedelta(hours=12)).strftime(ISO), 'to': end.strftime(ISO), 'made': made.strftime(ISO), 'p': [int(round(q)) for q in m]})

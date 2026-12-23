@@ -45,18 +45,32 @@ $PY pipeline/build_hexes.py out incoming "$RUN" data
 # The city watch log: adds the forecasts just made for the eight watch cities, and fills in NOAA's forecast and what
 # happened for the nights that are over. A problem here never stops the forecasts themselves.
 $PY pipeline/watch.py run out data incoming "$RUN" || echo "watch: the log was not updated in this run"
-# Two and three days ahead (snow and heavy rain): own files, so a problem here never touches tonight's forecasts.
+# Two to five days ahead (snow and heavy rain): own files, so a problem here never touches tonight's forecasts.
 $PY pipeline/ahead.py plan data models > plan_ahead.txt || : > plan_ahead.txt
-echo "two- and three-day forecasts due:"; cat plan_ahead.txt
-mkdir -p out/ahead
+echo "two- to five-day forecasts due:"; cat plan_ahead.txt
+mkdir -p out/ahead out/fine
 while read -r key day <&3; do
-  lead=${key: -1}; w="work_fc/ahead$lead"; mkdir -p "$w"; cp race/days/stations.csv race/days/hrrr_points.npz "$w/"
-  if [ ! -f "$w/fetched_$day" ]; then   # snow and rain of one evening share the download
-    ( cd "$w" && $PY "$R/pipeline/fetch_days.py" "$lead" "$day" | tail -n 1 ); touch "$w/fetched_$day"
+  lead=${key: -1}; w="work_fc/ahead"; mkdir -p "$w"; cp race/days/stations.csv race/days/hrrr_points.npz "$w/"
+  if [ ! -f "$w/fetched_${lead}_$day" ]; then   # snow and rain of one evening share the download
+    ( cd "$w" && $PY "$R/pipeline/fetch_ahead.py" "$lead" "$day" ) && touch "$w/fetched_${lead}_$day"
   fi
-  ( cd "$w" && $PY "$R/pipeline/live_days.py" "$key" "$day" "$R/models/$key.joblib" "$R/out/ahead/${key}_$day.csv" ) || echo "$key: no forecast made"
+  $PY pipeline/ladder_live.py "$w" models "$key" "$day" "out/ahead/${key}_$day.csv" || { echo "$key: no forecast made"; continue; }
+  if [ "$lead" -le 3 ]; then                    # the smaller map cells, for two and three days
+    c="work_fc/ahead_cells"; mkdir -p "$c" && cp race/cells/* "$c/"
+    if [ ! -f "$c/fetched_${lead}_$day" ]; then ( cd "$c" && $PY "$R/pipeline/fetch_ahead.py" "$lead" "$day" ) && touch "$c/fetched_${lead}_$day"; fi
+    $PY pipeline/ladder_live.py "$c" models "$key" "$day" "out/fine/${key}_$day.csv" "$w" || echo "$key: no small cells"
+  fi
 done 3< plan_ahead.txt
 $PY pipeline/ahead.py build out/ahead incoming "$RUN" data || echo "the two- and three-day files were not written in this run"
+# The smaller map cells for tonight's snow and heavy rain: same models and inputs, more places. Extra only: a problem here leaves
+# the forecasts above as they are, and the app then shows the large cells at every zoom.
+for f in out/rain_*.csv out/snow_*.csv; do
+  [ -f "$f" ] || continue
+  b=$(basename "$f" .csv); key=${b%%_*}; day=${b#*_}; w="work_fc/cells_$key"; mkdir -p "$w" && cp race/cells/* "$w/"
+  ( cd "$w" && cp hrrr_points.npz fog_points.npz && DAYS="$day" $PY "$R/pipeline/run_race_tool.py" hrrr "$key" 2000 2000 | tail -n 1 \
+      && $PY "$R/pipeline/live.py" "$key" "$day" "$R/models/$key.joblib" "$R/out/fine/$b.csv" | tail -n 1 ) || echo "$key: no small cells"
+done
+$PY pipeline/fine.py out/fine incoming "$RUN" data || echo "the small cells were not written in this run"
 # NOAA's chance of rain (NOAA's own forecast, for the map)
 $PY pipeline/noaa_pop.py run incoming || echo "NOAA's chance of rain was not updated in this run"
 rm -rf plan.txt plan_ahead.txt work_fc

@@ -1,0 +1,10 @@
+# Harrington Weather - fetches everything a two- to five-day forecast for the evening of date D needs, into the current folder:
+# its own weather-model run and the runs behind our earlier forecasts for the same evening (one and two days before).
+# Usage: python fetch_ahead.py <2|3|4|5> <YYYY-MM-DD of the evening>
+import os, subprocess, sys, datetime as dtm
+H = os.path.dirname(os.path.abspath(__file__)); lead, D = int(sys.argv[1]), dtm.date.fromisoformat(sys.argv[2])
+for j in range(lead, min(lead + 2, 5) + 1):
+    if j < 4: cmd = [os.path.join(H, 'fetch_days.py'), str(j), str(D)]
+    else: cmd = [os.path.join(H, '..', 'race', 'days', 'gfs_long.py'), '0', '1', str(D - dtm.timedelta(days=j - 1))]
+    r = subprocess.run([sys.executable] + cmd, capture_output=True, text=True); print((r.stdout.strip().split('\n') or [''])[-1])
+    if r.returncode: sys.exit(r.stderr[-800:])
