@@ -1,0 +1,28 @@
+station-nights with truth 1003931 heavy rain nights 9557 | climatology nights 1257810 68 s
+MOS station-nights 1009589 | HRRR days 2723 of 2729 125 s
+rows 1001753 learn 326030 choose 129729 blind 399294 final 132053 heavy-rain rate 0.0095 125 s
+size point: lines {'rain': 0.932, 'moisture': 0.916, 'instability': 0.812, 'storms': 0.918, 'wind': 0.871, 'flow': 0.883} stack AUC 0.9483 241 s
+size 9 km: lines {'rain': 0.935, 'moisture': 0.916, 'instability': 0.814, 'storms': 0.924, 'wind': 0.872, 'flow': 0.879} stack AUC 0.9489 350 s
+size 33 km: lines {'rain': 0.939, 'moisture': 0.917, 'instability': 0.822, 'storms': 0.933, 'wind': 0.875, 'flow': 0.869} stack AUC 0.9508 459 s
+size 93 km: lines {'rain': 0.948, 'moisture': 0.92, 'instability': 0.832, 'storms': 0.937, 'wind': 0.872, 'flow': 0.89} stack AUC 0.9553 559 s
+
+=== HEAVY RAIN RACE, DAY 2 ===
+                                                                 method    AUC  Brier_skill_vs_climatology    CSI  hit_rate  false_alarm_ratio  hits  false_alarms  misses
+                         BLIND 2022-2024: Climatology (station x month) 0.7141                      0.0000 0.0227    0.1014             0.9716   371         12709    3289
+BLIND 2022-2024: NOAA GFS MOS 18Z day 2, raw (00-06Z category 0.50 in+) 0.6730                     -0.4783 0.1952    0.3536             0.6965  1294          2970    2366
+                      BLIND 2022-2024: NOAA GFS MOS 18Z day 2, rescaled 0.9437                      0.1365 0.1931    0.3096             0.6609  1133          2208    2527
+       BLIND 2022-2024: NOAA HRRR 18Z day 2 00-06Z rain, raw (0.50 in+) 0.6453                     -0.5886 0.1601    0.2986             0.7434  1093          3167    2567
+             BLIND 2022-2024: NOAA HRRR 18Z day 2 00-06Z rain, rescaled 0.8860                      0.0974 0.1615    0.4066             0.7887  1488          5555    2172
+                              BLIND 2022-2024: Ours, station point only 0.9483                      0.1420 0.1879    0.3992             0.7381  1461          4117    2199
+                           BLIND 2022-2024: Ours, multi-size Complexity 0.9554                      0.1623 0.2035    0.3743             0.6916  1370          3073    2290
+                                       BLIND 2022-2024: NOAA MOS + ours 0.9607                      0.1877 0.2269    0.3997             0.6558  1463          2787    2197
+                              FINAL 2025: Climatology (station x month) 0.7326                      0.0000 0.0217    0.1012             0.9731   116          4196    1030
+     FINAL 2025: NOAA GFS MOS 18Z day 2, raw (00-06Z category 0.50 in+) 0.6542                     -0.5516 0.1712    0.3159             0.7280   362           969     784
+                           FINAL 2025: NOAA GFS MOS 18Z day 2, rescaled 0.9356                      0.1110 0.1752    0.2810             0.6824   322           692     824
+            FINAL 2025: NOAA HRRR 18Z day 2 00-06Z rain, raw (0.50 in+) 0.6348                     -0.6481 0.1459    0.2775             0.7648   318          1034     828
+                  FINAL 2025: NOAA HRRR 18Z day 2 00-06Z rain, rescaled 0.8700                      0.0691 0.1467    0.3787             0.8068   434          1812     712
+                                   FINAL 2025: Ours, station point only 0.9486                      0.1155 0.1633    0.3447             0.7632   395          1273     751
+                                FINAL 2025: Ours, multi-size Complexity 0.9540                      0.1350 0.1756    0.3246             0.7234   372           973     774
+                                            FINAL 2025: NOAA MOS + ours 0.9582                      0.1545 0.2012    0.3560             0.6837   408           882     738
+done 562 s
+frozen rain2 line and stack models 28 cascades 8 last step fitted on [2021] rows 129729 563 s

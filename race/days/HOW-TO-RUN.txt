@@ -1,0 +1,24 @@
+HOW TO RUN THE TWO- AND THREE-DAY RACES
+Run everything from inside this folder. Needs Python 3 with numpy, pandas, scikit-learn, requests and eccodes; 8 GB of memory.
+
+1. Station data (reports, GFS MOS, National Blend). Run each again until nothing prints FAIL.
+     python3 fetch_station_data.py asos
+     python3 fetch_station_data.py mos
+     python3 fetch_station_data.py nbm
+2. NOAA model data at the stations. "0 2" and "1 2" are two workers that share the days; run both.
+     python3 hrrr_day2.py 0 2          python3 hrrr_day2.py 1 2           (day 2)
+     python3 gfs_day3.py 0 2           python3 gfs_day3.py 1 2            (day 3)
+   Many gigabytes pass through; only a small part is kept.
+3. Day 2 races. Each prints its score table.
+     python3 snow_day2.py
+     THR=0.25 TAG=heavysnow python3 snow_day2.py            (Windows: set THR and TAG first, then run)
+     python3 rain_day2.py
+4. Day 3 forecasts.
+     python3 snow_day3.py
+     python3 rain_day3.py
+5. Yearly re-tuning and the final tables: day 3 snow, day 3 heavy rain, day 2 heavy snow.
+     python3 tune_and_score.py
+
+Results go to saved/. Compare them with results_and_notes/final_scores.csv and the day2_*_scores.csv files.
+The heavy snow table that step 3 prints is the first design (results_and_notes/day2_heavysnow_first_design_scores.csv);
+the final one comes from step 5.

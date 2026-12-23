@@ -1,0 +1,10 @@
+station-nights with truth 1459322 heavy rain nights 14268 | climatology nights 1257810 69 s
+MOS station-nights 1477677 | HRRR days 3999 of 4002 114 s
+NBM station-nights 696775 135 s
+rows 1458224 learn 783236 choose 129014 blind 399285 final 132053 heavy-rain rate 0.0098 135 s
+size grid point: lines {'rain': 0.929, 'moisture': 0.907, 'instability': 0.86, 'storms': 0.891, 'wind': 0.847, 'flow': 0.89} stack AUC 0.941 376 s
+size 3 x 3 points: lines {'rain': 0.934, 'moisture': 0.91, 'instability': 0.869, 'storms': 0.902, 'wind': 0.853, 'flow': 0.895} stack AUC 0.9437 609 s
+size 5 x 5 points: lines {'rain': 0.939, 'moisture': 0.91, 'instability': 0.866, 'storms': 0.906, 'wind': 0.857, 'flow': 0.894} stack AUC 0.9463 856 s
+size 9 x 9 points: lines {'rain': 0.946, 'moisture': 0.91, 'instability': 0.874, 'storms': 0.917, 'wind': 0.86, 'flow': 0.901} stack AUC 0.9496 1116 s
+done 1116 s
+frozen rain3 line and stack models 28 cascades 8 last step fitted on [2024, 2025] rows 266300 1118 s

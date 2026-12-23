@@ -45,4 +45,16 @@ $PY pipeline/build_hexes.py out incoming "$RUN" data
 # The city watch log: adds the forecasts just made for the eight watch cities, and fills in NOAA's forecast and what
 # happened for the nights that are over. A problem here never stops the forecasts themselves.
 $PY pipeline/watch.py run out data incoming "$RUN" || echo "watch: the log was not updated in this run"
-rm -rf plan.txt work_fc
+# Two and three days ahead (snow and heavy rain): own files, so a problem here never touches tonight's forecasts.
+$PY pipeline/ahead.py plan data models > plan_ahead.txt || : > plan_ahead.txt
+echo "two- and three-day forecasts due:"; cat plan_ahead.txt
+mkdir -p out/ahead
+while read -r key day <&3; do
+  lead=${key: -1}; w="work_fc/ahead$lead"; mkdir -p "$w"; cp race/days/stations.csv race/days/hrrr_points.npz "$w/"
+  if [ ! -f "$w/fetched_$day" ]; then   # snow and rain of one evening share the download
+    ( cd "$w" && $PY "$R/pipeline/fetch_days.py" "$lead" "$day" | tail -n 1 ); touch "$w/fetched_$day"
+  fi
+  ( cd "$w" && $PY "$R/pipeline/live_days.py" "$key" "$day" "$R/models/$key.joblib" "$R/out/ahead/${key}_$day.csv" ) || echo "$key: no forecast made"
+done 3< plan_ahead.txt
+$PY pipeline/ahead.py build out/ahead incoming "$RUN" data || echo "the two- and three-day files were not written in this run"
+rm -rf plan.txt plan_ahead.txt work_fc

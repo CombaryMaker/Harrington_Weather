@@ -50,8 +50,32 @@ def main(src, dst):
     for f in (g, m): shutil.copyfile(f, os.path.join(dst, os.path.basename(f)))
     print('forecast accepted:', len(fc['features']), 'cells,', sorted(meta['cats']))
 
+AHEAD = {'snow2', 'rain2', 'snow3', 'rain3'}
+def ahead(src, dst):
+    """the two- and three-day files; refused files leave the published ones as they are"""
+    g, m = os.path.join(src, 'harrington_ahead.geojson'), os.path.join(src, 'harrington_ahead_meta.json')
+    for f in (g, m):
+        if not os.path.isfile(f) or os.path.islink(f): raise ValueError('missing file')
+        if os.path.getsize(f) > MAX_BYTES: raise ValueError('file too large')
+    fc = json.load(open(g)); meta = json.load(open(m)); num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    if set(fc) != {'type', 'features'} or fc['type'] != 'FeatureCollection' or not isinstance(fc['features'], list) or len(fc['features']) > MAX_CELLS: raise ValueError('not a feature collection')
+    if set(meta) != {'cells', 'cats'} or meta['cells'] != len(fc['features']) or not isinstance(meta['cats'], dict) or not set(meta['cats']) <= AHEAD: raise ValueError('unexpected meta')
+    for w in meta['cats'].values():
+        if set(w) != {'from', 'to', 'made'} or not all(isinstance(v, str) and ISO.match(v) for v in w.values()) or not w['made'] < w['from'] < w['to']: raise ValueError('bad forecast window')
+    for f in fc['features']:
+        if set(f) != {'type', 'geometry', 'properties'} or f['type'] != 'Feature': raise ValueError('unexpected feature')
+        p, geo = f['properties'], f['geometry']
+        if set(p) != {'cat', 'p'} or p['cat'] not in meta['cats'] or not num(p['p']) or not 0.0 <= p['p'] <= 1.0: raise ValueError('unexpected properties')
+        if set(geo) != {'type', 'coordinates'} or geo['type'] != 'Polygon' or len(geo['coordinates']) != 1: raise ValueError('unexpected geometry')
+        ring = geo['coordinates'][0]
+        if not 6 <= len(ring) <= 12 or ring[0] != ring[-1] or not all(len(q) == 2 and num(q[0]) and num(q[1]) and -180 <= q[0] <= -50 and 15 <= q[1] <= 60 for q in ring): raise ValueError('not a hex cell')
+    for f in (g, m): shutil.copyfile(f, os.path.join(dst, os.path.basename(f)))
+    print('two- and three-day forecast accepted:', len(fc['features']), 'cells,', sorted(meta['cats']))
+
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2])
+    try: ahead(sys.argv[1], sys.argv[2])
+    except Exception as e: print('TWO- AND THREE-DAY FORECAST REFUSED:', str(e)[:200])
     # The city watch log is checked by its own rules (pipeline/watch_pages.py); a log that fails them is left out and
     # the published log stays as it is.
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

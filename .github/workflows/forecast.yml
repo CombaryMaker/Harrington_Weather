@@ -1,7 +1,9 @@
 # Harrington Weather - the day's Harrington forecasts for the app, from the frozen race models.
 #   hail, severe wind:      after NOAA's HRRR 11 UTC run is out (about 12:30 UTC), the input the races used
 #   fog, heavy rain, snow:  after NOAA's HRRR 18 UTC run is out (about 19:30 UTC), the input the races used
-# pipeline/plan.py decides what to compute in each run; forecasts already published are carried over. Patent Pending.
+#   two days ahead (snow, heavy rain):    with the HRRR 18 UTC run
+#   three days ahead (snow, heavy rain):  after NOAA's GFS 18 UTC run is out (about 21:55 UTC)
+# pipeline/plan.py and pipeline/ahead.py decide what to compute in each run; forecasts already published are carried over. Patent Pending.
 #
 # Security: the job that runs outside packages (compute) can only read the repository. The job that may write (publish)
 # runs no outside code: it checks the new forecast file with the Python standard library and commits it.
@@ -17,7 +19,9 @@ on:
     - cron: '50 19 * * *'
     - cron: '50 20 * * *'
     - cron: '50 21 * * *'
+    - cron: '10 22 * * *'
     - cron: '50 22 * * *'
+    - cron: '50 23 * * *'
   workflow_dispatch:
 permissions: {}
 concurrency:

@@ -12,35 +12,46 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=3">
 </head>
 <body>
 <div id="bar">
-  <h1>Harrington Weather<small>Patent Pending</small></h1>
+  <h1>Harrington Weather<small>Patent Pending<span id="by"> · Developed by Michael Hugh Harrington</span></small></h1>
   <a id="lnkWatch" href="watch.html" aria-label="City watch log">Watch log</a>
   <button id="btnLayers" type="button" aria-label="Layers">Layers</button>
   <button id="btnAbout" type="button" aria-label="About">About</button>
 </div>
 <div id="map"></div>
+<button id="btnDays" type="button" title="Press to change how many days ahead the map shows"><b id="daysN">1 day</b><span id="daysT">Now and next 24 hours</span><span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></button>
 
 <div id="panel">
   <h2>Map layers</h2>
   <div class="row"><label class="name"><input type="checkbox" id="lyrRadar" checked> Radar <span class="pop-s">(updates every 5 min)</span></label></div>
   <div class="row"><label class="name"><input type="checkbox" id="lyrClouds"> Cloud cover <span class="pop-s">(satellite)</span></label></div>
+  <p class="note" id="nowOnly" hidden>Radar and cloud cover show the present, so they are off while the map shows 2 or 3 days ahead.</p>
   <h2>Weather to show</h2>
   <div id="cats"></div>
-  <p class="note">Harrington forecasts are shown where they beat NOAA's own guidance in blind tests: fog, snow, heavy rain, severe wind, hail, thunderstorms, freezing rain, heat, cold and humidity. Each is issued in the months it was tested in; outside them, and for everything else, NOAA is used. Active National Weather Service warnings are always shown.</p>
+  <p class="note">Harrington forecasts are shown where they beat NOAA's own guidance in blind tests: fog, snow, heavy rain, severe wind, hail, thunderstorms, freezing rain, heat, cold and humidity. Each is issued in the months it was tested in; outside them, and for everything else, NOAA is used. Active National Weather Service warnings are always shown in the 1-day view.</p>
+  <p class="note">The button at the top of the map goes through 1, 2 and 3 days. For 2 and 3 days there are Harrington forecasts of snow and heavy rain for the evening, 6 pm to midnight Central; the other layers show NOAA's outlooks and alerts for that day.</p>
   <p class="note"><a href="watch.html">City watch log</a>: our forecasts for eight cities, written before the weather happens and scored afterwards.</p>
+  <p class="note"><b>Developed by Michael Hugh Harrington</b>, researcher, software engineer and patent holder. Coding, engineering and implementation: Claude.</p>
 </div>
 
 <div id="status">Loading…</div>
 
 <div id="about" hidden><div class="box">
   <h3>About Harrington Weather</h3>
+  <section id="credits" aria-label="Developed by">
+    <h4>Developed by</h4>
+    <p class="lead">Michael Hugh Harrington</p>
+    <p>Researcher, software engineer and patent holder</p>
+    <p class="second"><b>Claude</b> (Anthropic's AI)<br>Software coder and engineer, implementation</p>
+  </section>
   <p>Free weather map built on Harrington's Sets and Complexity, a patent-pending family of methods by Michael Hugh Harrington.</p>
   <p>In blind tests on 2019–2024, with a final test on 2025, the Harrington forecasts were more accurate than NOAA's guidance on dense fog, snow, heavy rain, severe thunderstorm wind and hail an inch and larger. Five more were tested the same way on 22 December 2026 and added: afternoon thunderstorms, a heat index of 100°F or more and a dew point of 70°F or more (May to September), and freezing rain and a wind chill of 0°F or lower (October to April). Outside those months these five show NOAA. Tornadoes and hurricanes use NOAA's forecasts. Fire weather uses NOAA's alerts. NOAA issues no humidity forecast, so that layer is Harrington only.</p>
+  <p><b>Two and three days ahead.</b> Press the button at the top of the map to go from 1 day to 2 and 3 days. Harrington forecasts of snow (about an inch or more) and heavy rain (half an inch or more) are made for the evening, 6 pm to midnight Central. In blind tests both beat the NOAA forecasts they were set against at two and three days. The two-day forecast usually comes out in the early afternoon Central time and the three-day forecast in the late afternoon. All other layers show NOAA's outlooks and alerts for that day.</p>
   <p><b>City watch log.</b> Our forecasts for eight cities are written to a public log before the weather happens, with NOAA's forecast and what the stations reported added the next morning. <a href="watch.html">Open the watch log</a>.</p>
-  <p>Radar, satellite, alerts and outlooks come from NOAA (National Weather Service, Storm Prediction Center, National Hurricane Center). This app is not made or endorsed by NOAA. For warnings that affect your safety, always follow your local National Weather Service office.</p>
+  <p>Radar, satellite, alerts and outlooks come from NOAA (National Weather Service, Storm Prediction Center, Weather Prediction Center, National Hurricane Center). This app is not made or endorsed by NOAA. For warnings that affect your safety, always follow your local National Weather Service office.</p>
   <p><b>Privacy.</b> No account, no ads, no tracking, no cookies. The app collects nothing. If you tap the locate button, your position is used only on your device to centre the map. Map and weather images are requested from OpenFreeMap and NOAA for the area you are viewing.</p>
   <p>Map data © OpenStreetMap contributors, OpenFreeMap, OpenMapTiles. Map display by MapLibre.</p>
   <p class="pop-s">Patent Pending.</p>
@@ -48,6 +59,6 @@
 </div></div>
 
 <script src="vendor/maplibre-gl.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
