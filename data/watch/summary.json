@@ -2,22 +2,22 @@
  "first_day": "2026-12-22",
  "last_day": "2026-12-23",
  "rows": 260,
- "open": 134,
+ "open": 57,
  "stations": {
   "all": {
-   "n": 123,
-   "events": 6,
+   "n": 198,
+   "events": 10,
    "ours": {
-    "hit": 3,
-    "false_alarm": 1,
-    "miss": 3,
-    "correct_no": 116
+    "hit": 4,
+    "false_alarm": 5,
+    "miss": 6,
+    "correct_no": 183
    },
    "noaa": {
-    "hit": 4,
-    "false_alarm": 1,
-    "miss": 2,
-    "correct_no": 116
+    "hit": 5,
+    "false_alarm": 5,
+    "miss": 5,
+    "correct_no": 183
    }
   },
   "by_target": {
@@ -38,35 +38,35 @@
     }
    },
    "snow": {
-    "n": 24,
-    "events": 0,
+    "n": 49,
+    "events": 1,
     "ours": {
-     "hit": 0,
+     "hit": 1,
      "false_alarm": 0,
      "miss": 0,
-     "correct_no": 24
+     "correct_no": 48
     },
     "noaa": {
-     "hit": 0,
-     "false_alarm": 0,
+     "hit": 1,
+     "false_alarm": 2,
      "miss": 0,
-     "correct_no": 24
+     "correct_no": 46
     }
    },
    "rain": {
-    "n": 24,
+    "n": 49,
     "events": 0,
     "ours": {
      "hit": 0,
-     "false_alarm": 0,
+     "false_alarm": 4,
      "miss": 0,
-     "correct_no": 24
+     "correct_no": 45
     },
     "noaa": {
      "hit": 0,
-     "false_alarm": 0,
+     "false_alarm": 2,
      "miss": 0,
-     "correct_no": 24
+     "correct_no": 47
     }
    },
    "cold": {
@@ -86,19 +86,19 @@
     }
    },
    "ice": {
-    "n": 25,
-    "events": 1,
+    "n": 50,
+    "events": 4,
     "ours": {
      "hit": 0,
      "false_alarm": 0,
-     "miss": 1,
-     "correct_no": 24
+     "miss": 4,
+     "correct_no": 46
     },
     "noaa": {
      "hit": 0,
      "false_alarm": 0,
-     "miss": 1,
-     "correct_no": 24
+     "miss": 4,
+     "correct_no": 46
     }
    }
   }
@@ -106,19 +106,19 @@
  "cities": {
   "Seattle": {
    "all": {
-    "n": 18,
+    "n": 30,
     "events": 1,
     "ours": {
      "hit": 0,
-     "false_alarm": 0,
+     "false_alarm": 1,
      "miss": 1,
-     "correct_no": 17
+     "correct_no": 28
     },
     "noaa": {
      "hit": 0,
-     "false_alarm": 0,
+     "false_alarm": 1,
      "miss": 1,
-     "correct_no": 17
+     "correct_no": 28
     }
    },
    "by_target": {
@@ -139,35 +139,35 @@
      }
     },
     "snow": {
-     "n": 3,
+     "n": 7,
      "events": 0,
      "ours": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 3
+      "correct_no": 7
      },
      "noaa": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 3
+      "correct_no": 7
      }
     },
     "rain": {
-     "n": 3,
+     "n": 7,
      "events": 0,
      "ours": {
       "hit": 0,
-      "false_alarm": 0,
+      "false_alarm": 1,
       "miss": 0,
-      "correct_no": 3
+      "correct_no": 6
      },
      "noaa": {
       "hit": 0,
-      "false_alarm": 0,
+      "false_alarm": 1,
       "miss": 0,
-      "correct_no": 3
+      "correct_no": 6
      }
     },
     "cold": {
@@ -187,38 +187,38 @@
      }
     },
     "ice": {
-     "n": 4,
+     "n": 8,
      "events": 1,
      "ours": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 1,
-      "correct_no": 3
+      "correct_no": 7
      },
      "noaa": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 1,
-      "correct_no": 3
+      "correct_no": 7
      }
     }
    }
   },
   "Dallas-Fort Worth": {
    "all": {
-    "n": 15,
+    "n": 24,
     "events": 0,
     "ours": {
      "hit": 0,
      "false_alarm": 0,
      "miss": 0,
-     "correct_no": 15
+     "correct_no": 24
     },
     "noaa": {
      "hit": 0,
      "false_alarm": 0,
      "miss": 0,
-     "correct_no": 15
+     "correct_no": 24
     }
    },
    "by_target": {
@@ -239,35 +239,35 @@
      }
     },
     "snow": {
-     "n": 3,
+     "n": 6,
      "events": 0,
      "ours": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 3
+      "correct_no": 6
      },
      "noaa": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 3
+      "correct_no": 6
      }
     },
     "rain": {
-     "n": 3,
+     "n": 6,
      "events": 0,
      "ours": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 3
+      "correct_no": 6
      },
      "noaa": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 3
+      "correct_no": 6
      }
     },
     "cold": {
@@ -287,38 +287,38 @@
      }
     },
     "ice": {
-     "n": 3,
+     "n": 6,
      "events": 0,
      "ours": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 3
+      "correct_no": 6
      },
      "noaa": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 3
+      "correct_no": 6
      }
     }
    }
   },
   "New York": {
    "all": {
-    "n": 20,
+    "n": 32,
     "events": 0,
     "ours": {
      "hit": 0,
-     "false_alarm": 0,
+     "false_alarm": 2,
      "miss": 0,
-     "correct_no": 20
+     "correct_no": 30
     },
     "noaa": {
      "hit": 0,
      "false_alarm": 0,
      "miss": 0,
-     "correct_no": 20
+     "correct_no": 32
     }
    },
    "by_target": {
@@ -339,35 +339,35 @@
      }
     },
     "snow": {
-     "n": 4,
+     "n": 8,
      "events": 0,
      "ours": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 4
+      "correct_no": 8
      },
      "noaa": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 4
+      "correct_no": 8
      }
     },
     "rain": {
-     "n": 4,
+     "n": 8,
      "events": 0,
      "ours": {
       "hit": 0,
-      "false_alarm": 0,
+      "false_alarm": 2,
       "miss": 0,
-      "correct_no": 4
+      "correct_no": 6
      },
      "noaa": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 4
+      "correct_no": 8
      }
     },
     "cold": {
@@ -387,38 +387,38 @@
      }
     },
     "ice": {
-     "n": 4,
+     "n": 8,
      "events": 0,
      "ours": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 4
+      "correct_no": 8
      },
      "noaa": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 4
+      "correct_no": 8
      }
     }
    }
   },
   "Chicago": {
    "all": {
-    "n": 15,
-    "events": 0,
+    "n": 24,
+    "events": 2,
     "ours": {
-     "hit": 0,
+     "hit": 1,
      "false_alarm": 0,
-     "miss": 0,
-     "correct_no": 15
+     "miss": 1,
+     "correct_no": 22
     },
     "noaa": {
-     "hit": 0,
-     "false_alarm": 0,
-     "miss": 0,
-     "correct_no": 15
+     "hit": 1,
+     "false_alarm": 2,
+     "miss": 1,
+     "correct_no": 20
     }
    },
    "by_target": {
@@ -439,35 +439,35 @@
      }
     },
     "snow": {
-     "n": 3,
-     "events": 0,
+     "n": 6,
+     "events": 1,
      "ours": {
-      "hit": 0,
+      "hit": 1,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 3
+      "correct_no": 5
      },
      "noaa": {
-      "hit": 0,
-      "false_alarm": 0,
+      "hit": 1,
+      "false_alarm": 2,
       "miss": 0,
       "correct_no": 3
      }
     },
     "rain": {
-     "n": 3,
+     "n": 6,
      "events": 0,
      "ours": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 3
+      "correct_no": 6
      },
      "noaa": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 3
+      "correct_no": 6
      }
     },
     "cold": {
@@ -487,38 +487,38 @@
      }
     },
     "ice": {
-     "n": 3,
-     "events": 0,
+     "n": 6,
+     "events": 1,
      "ours": {
       "hit": 0,
       "false_alarm": 0,
-      "miss": 0,
-      "correct_no": 3
+      "miss": 1,
+      "correct_no": 5
      },
      "noaa": {
       "hit": 0,
       "false_alarm": 0,
-      "miss": 0,
-      "correct_no": 3
+      "miss": 1,
+      "correct_no": 5
      }
     }
    }
   },
   "Madison": {
    "all": {
-    "n": 15,
-    "events": 0,
+    "n": 24,
+    "events": 4,
     "ours": {
-     "hit": 0,
+     "hit": 1,
      "false_alarm": 0,
-     "miss": 0,
-     "correct_no": 15
+     "miss": 3,
+     "correct_no": 20
     },
     "noaa": {
-     "hit": 0,
+     "hit": 1,
      "false_alarm": 0,
-     "miss": 0,
-     "correct_no": 15
+     "miss": 3,
+     "correct_no": 20
     }
    },
    "by_target": {
@@ -539,35 +539,35 @@
      }
     },
     "snow": {
-     "n": 3,
-     "events": 0,
+     "n": 6,
+     "events": 1,
      "ours": {
-      "hit": 0,
+      "hit": 1,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 3
+      "correct_no": 5
      },
      "noaa": {
-      "hit": 0,
+      "hit": 1,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 3
+      "correct_no": 5
      }
     },
     "rain": {
-     "n": 3,
+     "n": 6,
      "events": 0,
      "ours": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 3
+      "correct_no": 6
      },
      "noaa": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 3
+      "correct_no": 6
      }
     },
     "cold": {
@@ -587,18 +587,18 @@
      }
     },
     "ice": {
-     "n": 3,
-     "events": 0,
+     "n": 6,
+     "events": 3,
      "ours": {
       "hit": 0,
       "false_alarm": 0,
-      "miss": 0,
+      "miss": 3,
       "correct_no": 3
      },
      "noaa": {
       "hit": 0,
       "false_alarm": 0,
-      "miss": 0,
+      "miss": 3,
       "correct_no": 3
      }
     }
@@ -606,19 +606,19 @@
   },
   "Atlanta": {
    "all": {
-    "n": 10,
+    "n": 16,
     "events": 1,
     "ours": {
      "hit": 0,
-     "false_alarm": 0,
+     "false_alarm": 1,
      "miss": 1,
-     "correct_no": 9
+     "correct_no": 14
     },
     "noaa": {
      "hit": 0,
-     "false_alarm": 0,
+     "false_alarm": 1,
      "miss": 1,
-     "correct_no": 9
+     "correct_no": 14
     }
    },
    "by_target": {
@@ -639,35 +639,35 @@
      }
     },
     "snow": {
-     "n": 2,
+     "n": 4,
      "events": 0,
      "ours": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 2
+      "correct_no": 4
      },
      "noaa": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 2
+      "correct_no": 4
      }
     },
     "rain": {
-     "n": 2,
+     "n": 4,
      "events": 0,
      "ours": {
       "hit": 0,
-      "false_alarm": 0,
+      "false_alarm": 1,
       "miss": 0,
-      "correct_no": 2
+      "correct_no": 3
      },
      "noaa": {
       "hit": 0,
-      "false_alarm": 0,
+      "false_alarm": 1,
       "miss": 0,
-      "correct_no": 2
+      "correct_no": 3
      }
     },
     "cold": {
@@ -687,38 +687,38 @@
      }
     },
     "ice": {
-     "n": 2,
+     "n": 4,
      "events": 0,
      "ours": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 2
+      "correct_no": 4
      },
      "noaa": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 2
+      "correct_no": 4
      }
     }
    }
   },
   "Denver": {
    "all": {
-    "n": 25,
+    "n": 40,
     "events": 4,
     "ours": {
      "hit": 3,
      "false_alarm": 0,
      "miss": 1,
-     "correct_no": 21
+     "correct_no": 36
     },
     "noaa": {
      "hit": 4,
      "false_alarm": 1,
      "miss": 0,
-     "correct_no": 20
+     "correct_no": 35
     }
    },
    "by_target": {
@@ -739,35 +739,35 @@
      }
     },
     "snow": {
-     "n": 5,
+     "n": 10,
      "events": 0,
      "ours": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 5
+      "correct_no": 10
      },
      "noaa": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 5
+      "correct_no": 10
      }
     },
     "rain": {
-     "n": 5,
+     "n": 10,
      "events": 0,
      "ours": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 5
+      "correct_no": 10
      },
      "noaa": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 5
+      "correct_no": 10
      }
     },
     "cold": {
@@ -787,38 +787,38 @@
      }
     },
     "ice": {
-     "n": 5,
+     "n": 10,
      "events": 0,
      "ours": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 5
+      "correct_no": 10
      },
      "noaa": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 5
+      "correct_no": 10
      }
     }
    }
   },
   "Salt Lake City": {
    "all": {
-    "n": 10,
+    "n": 16,
     "events": 0,
     "ours": {
      "hit": 0,
      "false_alarm": 1,
      "miss": 0,
-     "correct_no": 9
+     "correct_no": 15
     },
     "noaa": {
      "hit": 0,
      "false_alarm": 0,
      "miss": 0,
-     "correct_no": 10
+     "correct_no": 16
     }
    },
    "by_target": {
@@ -839,35 +839,35 @@
      }
     },
     "snow": {
-     "n": 2,
+     "n": 4,
      "events": 0,
      "ours": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 2
+      "correct_no": 4
      },
      "noaa": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 2
+      "correct_no": 4
      }
     },
     "rain": {
-     "n": 2,
+     "n": 4,
      "events": 0,
      "ours": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 2
+      "correct_no": 4
      },
      "noaa": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 2
+      "correct_no": 4
      }
     },
     "cold": {
@@ -887,19 +887,19 @@
      }
     },
     "ice": {
-     "n": 2,
+     "n": 4,
      "events": 0,
      "ours": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 2
+      "correct_no": 4
      },
      "noaa": {
       "hit": 0,
       "false_alarm": 0,
       "miss": 0,
-      "correct_no": 2
+      "correct_no": 4
      }
     }
    }
