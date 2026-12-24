@@ -157,6 +157,15 @@
    "cut": 0.2321,
    "cut_exact": 0.23210139729993357,
    "source": "race/world/world_score.py: highest warning score on 2023-2024, the years of the last step; used since 23 Dec 2026 (NOAA and ECMWF starting points)"
+  },
+  "ice_ladder": {
+   "cut": 0.2648,
+   "cut_exact": 0.2648407885030683,
+   "rows_2024_2025": 155130,
+   "hits": 179,
+   "false_alarms": 225,
+   "misses": 254,
+   "source": "race/front/front_test.py: highest warning score on 2024-2025, every year forecast from earlier years only; used since 23 Dec 2026 (tilted fronts)"
   }
  }
 }

@@ -11,3 +11,7 @@ RULES, WRITTEN BEFORE ANY RESULT (23 December 2026). Michael Hugh Harrington. Pa
 6. Choices are made on earlier years only. Forecast inputs must have been published before the forecast's own issue time. Losses are shown.
 7. THE GATE (set by Michael Hugh Harrington, 23 December 2026, before any result): the formal head-to-head challenge with the Met Office starts only
    when ours is ahead of both NOAA and ECMWF on all five days in every category that is raced.
+8. WHAT THE GATE COVERS (Michael Hugh Harrington, 23 December 2026, 1:04 p.m. Central): the categories the app forecasts. Tornadoes, hurricanes and the other
+   harder targets are set aside, to be looked at later with a meteorologist.
+9. THE SEALED MET OFFICE STORE: because the Met Office keeps only two years online, its forecasts at our stations are saved from now on (met_sealed/), by a
+   script that only copies station values. They are not scored, plotted, compared or used for anything until the gate opens and ours is frozen.
