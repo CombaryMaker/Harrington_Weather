@@ -176,6 +176,11 @@
    "cut": 0.2036,
    "cut_exact": 0.20363898615613552,
    "source": "race/world/world_ingfreeze.py: highest warning score on 2023-2024, the years of the last step; used since 24 Dec 2026 (forecaster's ingredients)"
+  },
+  "ice_ingr": {
+   "cut": 0.3429,
+   "cut_exact": 0.3428604288033779,
+   "source": "race/multi/freeze_station.py: highest warning score on 2021-2024, every year forecast from earlier years only; used since 24 Dec 2026 (tilted fronts and forecaster's ingredients)"
   }
  }
 }

@@ -32,3 +32,14 @@ RULES, WRITTEN BEFORE ANY RESULT (23 December 2026). Michael Hugh Harrington. Pa
     (simple, model, all) is renewed every year on the years before it, by accuracy: 2022 on 2021, 2023 on 2022, 2024 on 2022-2023, 2025 on 2022-2024. Said openly: the output
     of the stopped run also printed the clean versions for day-5 snow 2025, so that race is not blind (simple 0.9648, model 0.9697 ranking). All eight races reported, kept as
     a whole. For snow the opponent is ECMWF re-tuned with its own temperature.
+    Result of rules 11-12: North America days 2-5, 48 of 48. Kept, all eight; live in the app since 24 Dec, 00:50 Central.
+
+13. (24 Dec, 02:15, written before any result) SNOW, 6 TO 16 DAYS AHEAD. Same 384 stations, evenings and event as days 1-5. ECMWF: 12 UTC ensemble (50 members), days 6, 7,
+    8, 10, 12 and 15 (2020-2024). NOAA: 12 UTC GEFS ensemble (mean and spread), days 6 to 16 (from 24 Sep 2020).
+    Opponents: ECMWF re-tuned with its own temperature (it may also learn from January-April 2020, which ours cannot), and GEFS re-tuned. Both re-tuned for every
+    test year on all years before it. Climatology is zero on the accuracy scale: a forecast at or below zero has no skill.
+    Ours: both starting points at four sizes (Complexity), the runs one and two days before for the same evening (ladder, GEFS), weather regime and season (Sets), one tree model
+    and one last step, both refitted for every test year on the years before it only. One version, fixed now; no choosing between versions.
+    Test years: 2022, 2023, 2024 (all leads). All leads are reported, also where nobody has skill. Accuracy, ranking, warnings.
+    STOPPED, 24 Dec 02:55: the first runs of rule 13 took the "weather regime" from the 5-day forecast file, so the 6- to 16-day forecasts knew something of the forecast issued
+    later. Seen because skill did not fall from day 10 to day 15. All results (days 6 to 15) thrown out, not used anywhere. Rerun with the region of the country instead.

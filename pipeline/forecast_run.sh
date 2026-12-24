@@ -56,6 +56,12 @@ while read -r cat day <&3; do
       if [ "$cat" = ice ] && [ -f "out/ice_$day.csv" ] && [ -f models/ice_front.joblib ]; then
         ( cd "$w" && DAYS="$day" timeout 300 $PY "$R/race/front/front.py" 0 1 | tail -n 1 && $PY "$R/pipeline/front_live.py" ice "$day" "$R/models/ice_front.joblib" "$R/out/ice_front.tmp" ) \
           && mv out/ice_front.tmp "out/ice_$day.csv" && echo ice >> out/ladder.txt || echo "ice: made without the tilted fronts"
+        # and, since 24 Dec 2026, with the ingredients a forecaster looks at; if their inputs cannot be had, the forecast with the fronts stays
+        cp race/days/hrrr_points.npz "$w/"
+        if grep -qx ice out/ladder.txt 2>/dev/null && [ -f models/ice_ingr.joblib ]; then
+          ( cd "$w" && timeout 200 $PY "$R/pipeline/ingr_live.py" fetch . "$day" ingr && $PY "$R/pipeline/station_ingr_live.py" ice "$day" "$R/models/ice_ingr.joblib" "$R/out/ice_ingr.tmp" ) \
+            && mv out/ice_ingr.tmp "out/ice_$day.csv" && echo ice >> out/ingr.txt || echo "ice: made without the ingredients"
+        fi
       fi ;;
     heat)
       # heat (version 2 of the heat race) also reads the week before the forecast day, the two earlier HRRR runs and this
