@@ -38,6 +38,7 @@ def forecast(models, key, D, ens):
     cat, K = key[:-1], int(key[-1]); M = model(models, f'world_{key}'); assert (M['cat'], M['lead']) == (cat, K); ST = pd.read_csv('stations.csv'); P, clim, ok = sizes(models, cat, K, D)
     s1 = signal(sizes(models, cat, K + 1, D)[0]); s2 = signal(sizes(models, cat, K + 2, D)[0]) if K < 5 else None
     E1 = at_places(f'{ens}/{D:%Y%m%d}_{K}.npz', ST); E2 = at_places(f'{ens}/{D:%Y%m%d}_{K + 1}.npz', ST) if K < 5 else None
+    if K == 1: np.savez(f'parts_{cat}_{D:%Y%m%d}.npz', P=np.array(P), clim=clim, s1=s1, s2=s2, ok=ok)      # used again by ingr_live.py, to save time
     return assemble(M, P, clim, s1, s2, E1, E2, ST, D.month), ok, ST
 if __name__ == '__main__':
     if sys.argv[1] == 'fetch': fetch(int(sys.argv[2]), dtm.date.fromisoformat(sys.argv[3]), sys.argv[4]); sys.exit()

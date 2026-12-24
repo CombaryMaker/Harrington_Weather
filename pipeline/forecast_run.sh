@@ -22,6 +22,12 @@ while read -r cat day <&3; do
         # and, since 23 Dec 2026, with ECMWF's ensemble as a second starting point; if it cannot be had, the ladder forecast stays
         timeout 300 $PY pipeline/world_live.py fetch 1 "$day" work_fc/ens && $PY pipeline/world_live.py "$w" models "${cat}1" "$day" work_fc/ens "out/world_$cat.tmp" \
           && mv "out/world_$cat.tmp" "out/${cat}_$day.csv" && echo "$cat" >> out/world.txt || echo "$cat: made without ECMWF"
+        # and, since 24 Dec 2026, with the ingredients a forecaster looks at (snow and heavy rain) and the multi-gradient analysis (heavy rain);
+        # if their inputs cannot be had, the forecast just made stays
+        if grep -qx "$cat" out/world.txt 2>/dev/null && [ -f "models/ingr_${cat}1.joblib" ]; then
+          timeout 200 $PY pipeline/ingr_live.py fetch "$w" "$day" ingr && { [ "$cat" != rain ] || timeout 200 $PY pipeline/ingr_live.py fetch "$w" "$day" multi; } \
+            && timeout 300 $PY pipeline/ingr_live.py "$w" models "$cat" "$day" work_fc/ens "out/ingr_$cat.tmp" && mv "out/ingr_$cat.tmp" "out/${cat}_$day.csv" && echo "$cat" >> out/ingr.txt || echo "$cat: made without the ingredients"
+        fi
       fi ;;
     hail|wind)
       h="work_fc/storm_$day/hail"; mkdir -p "$h" "work_fc/storm_$day/wind"
@@ -99,6 +105,10 @@ for f in out/rain_*.csv out/snow_*.csv; do
     && mv "out/fine/$key.tmp" "out/fine/$b.csv" || echo "$key: small cells made without the ladder"
   if [ -f "out/fine/$b.csv" ] && grep -qx "$key" out/world.txt 2>/dev/null; then
     $PY pipeline/world_live.py "$w" models "${key}1" "$day" work_fc/ens "out/fine/$key.tmp" && mv "out/fine/$key.tmp" "out/fine/$b.csv" || rm -f "out/fine/$b.csv"   # never small cells that disagree with the large ones
+  fi
+  if [ -f "out/fine/$b.csv" ] && grep -qx "$key" out/ingr.txt 2>/dev/null; then
+    timeout 200 $PY pipeline/ingr_live.py fetch "$w" "$day" ingr && { [ "$key" != rain ] || timeout 300 $PY pipeline/ingr_live.py fetch "$w" "$day" multi; } \
+      && timeout 300 $PY pipeline/ingr_live.py "$w" models "$key" "$day" work_fc/ens "out/fine/$key.tmp" && mv "out/fine/$key.tmp" "out/fine/$b.csv" || rm -f "out/fine/$b.csv"
   fi
 done
 $PY pipeline/fine.py out/fine incoming "$RUN" data || echo "the small cells were not written in this run"

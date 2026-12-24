@@ -166,6 +166,16 @@
    "false_alarms": 225,
    "misses": 254,
    "source": "race/front/front_test.py: highest warning score on 2024-2025, every year forecast from earlier years only; used since 23 Dec 2026 (tilted fronts)"
+  },
+  "rain_ingr": {
+   "cut": 0.21,
+   "cut_exact": 0.20998975181612461,
+   "source": "race/world/world_multi.py: highest warning score on 2023-2024, the years of the last step; used since 24 Dec 2026 (forecaster's ingredients, multi-gradient analysis)"
+  },
+  "snow_ingr": {
+   "cut": 0.2036,
+   "cut_exact": 0.20363898615613552,
+   "source": "race/world/world_ingfreeze.py: highest warning score on 2023-2024, the years of the last step; used since 24 Dec 2026 (forecaster's ingredients)"
   }
  }
 }
