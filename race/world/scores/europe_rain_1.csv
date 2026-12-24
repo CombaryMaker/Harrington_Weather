@@ -1,0 +1,11 @@
+target,lead,period,method,events,accuracy,ranking,warnings,chosen
+rain,1,2022-2024,ECMWF as issued,2673,0.1437000036239624,0.8073,0.1548,Ours: all
+rain,1,2022-2024,ECMWF re-tuned,2673,0.1858,0.964,0.2205,Ours: all
+rain,1,2022-2024,Ours: sizes,2673,0.1961,0.969,0.2284,Ours: all
+rain,1,2022-2024,Ours: model,2673,0.2261,0.9733,0.2432,Ours: all
+rain,1,2022-2024,Ours: all,2673,0.2253,0.9736,0.2434,Ours: all
+rain,1,2025,ECMWF as issued,942,0.2076999992132187,0.8409,0.191,Ours: all
+rain,1,2025,ECMWF re-tuned,942,0.2327,0.9679,0.2554,Ours: all
+rain,1,2025,Ours: sizes,942,0.2488,0.9715,0.2719,Ours: all
+rain,1,2025,Ours: model,942,0.2669,0.9758,0.2866,Ours: all
+rain,1,2025,Ours: all,942,0.2656,0.9758,0.2853,Ours: all

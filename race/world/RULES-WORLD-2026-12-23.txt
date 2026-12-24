@@ -15,3 +15,20 @@ RULES, WRITTEN BEFORE ANY RESULT (23 December 2026). Michael Hugh Harrington. Pa
    harder targets are set aside, to be looked at later with a meteorologist.
 9. THE SEALED MET OFFICE STORE: because the Met Office keeps only two years online, its forecasts at our stations are saved from now on (met_sealed/), by a
    script that only copies station values. They are not scored, plotted, compared or used for anything until the gate opens and ours is frozen.
+
+10. (23 Dec, 22:50, written before any result) Europe, "growing" trees: for each test year the trees learn from every earlier year instead of stopping at 2021, as a
+    live system would. Same inputs, same settings, same choice on 2021, same opponent. Run on ALL ten Europe races, both periods, and all ten are reported.
+    It is kept only as a whole (all ten or none), not picked race by race. Known at this point: the first Europe 2025 pass was 29 of 30 (day-5 rain warnings missed),
+    so 2025 has now been looked at once; a later win on it is a second look, and only live forecasts or later data can be a clean confirmation.
+
+11. (23 Dec, 23:42, written before any result) North America, "growing" trees, days 2 to 5: same step as rule 10 (trees learn from every earlier year), on all eight
+    races (rain and snow, days 2-5), both periods, all reported, kept only as a whole. Second look at 2025, as in rule 10 (known miss: day-5 snow ranking 2025,
+    0.9648 against 0.9671). Clean confirmation can only come from live forecasts or later data.
+    Result of rule 10: Europe 60 of 60 (30 + 30); before it 59 of 60. Kept, all ten.
+
+    STOPPED, 23 Dec 23:52: the first try at rule 11 used world_grow.py, which adds the ingredients of the HRRR run of the event day itself. That is a day-1 input; at 2 to 5
+    days it gives the answer away (day-5 snow accuracy jumped to 0.316). Stopped, moved to thrown_out/, nothing from it is used. Day 1 is not affected.
+12. (23 Dec, 23:55) Rule 11 again without those inputs (world_grow25.py; a guard refuses same-day inputs). Added before the clean run: the choice between our versions
+    (simple, model, all) is renewed every year on the years before it, by accuracy: 2022 on 2021, 2023 on 2022, 2024 on 2022-2023, 2025 on 2022-2024. Said openly: the output
+    of the stopped run also printed the clean versions for day-5 snow 2025, so that race is not blind (simple 0.9648, model 0.9697 ranking). All eight races reported, kept as
+    a whole. For snow the opponent is ECMWF re-tuned with its own temperature.

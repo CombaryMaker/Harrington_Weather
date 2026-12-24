@@ -1,0 +1,13 @@
+target,lead,period,method,events,accuracy,ranking,warnings,chosen
+snow,2,2022-2024,ECMWF as issued,1031,-0.7598999738693237,0.8072,0.1128,Ours: model
+snow,2,2022-2024,ECMWF re-tuned,1031,0.1619,0.965,0.1796,Ours: model
+snow,2,2022-2024,"ECMWF re-tuned, with its temperature",1031,0.1728,0.9734,0.1934,Ours: model
+snow,2,2022-2024,Ours: sizes,1031,0.1631,0.9666,0.1781,Ours: model
+snow,2,2022-2024,Ours: model,1031,0.2712,0.9891,0.276,Ours: model
+snow,2,2022-2024,Ours: all,1031,0.2688,0.9889,0.2681,Ours: model
+snow,2,2025,ECMWF as issued,313,-1.3243999481201172,0.8391,0.0943,Ours: model
+snow,2,2025,ECMWF re-tuned,313,0.1512,0.9602,0.1694,Ours: model
+snow,2,2025,"ECMWF re-tuned, with its temperature",313,0.1673,0.9709,0.176,Ours: model
+snow,2,2025,Ours: sizes,313,0.1567,0.9622,0.1703,Ours: model
+snow,2,2025,Ours: model,313,0.302,0.9883,0.2654,Ours: model
+snow,2,2025,Ours: all,313,0.3003,0.9881,0.2765,Ours: model
