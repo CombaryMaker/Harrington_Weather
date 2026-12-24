@@ -1,0 +1,28 @@
+OURS AGAINST NOAA'S NATIONAL BLEND OF MODELS, DAYS 1 AND 2, ALL STATION CATEGORIES. Rules written 24 December 2026, 13:50 Central, before any result.
+Michael Hugh Harrington. Patent Pending. Measured values only.
+WHY. Days 3 to 5 (snow, heavy rain) were raced against the National Blend; days 1 and 2 were not. The statement "ahead of NOAA in 108 of 108" did not say so. This closes the gap.
+OPPONENT. The National Blend's station forecast (NBS), as archived by the Iowa Environmental Mesonet, 2021-2025.
+  Run used, evening and night categories (heavy rain, snow, freezing rain, cold, fog): the 19 UTC run of the same day; day 2: the 19 UTC run of the day before the event day.
+  Our forecasts are made from the 18 UTC HRRR and ECMWF's 12 UTC run, out by about 20:05 UTC. The 19 UTC Blend is as new as ours or newer. This favours the Blend.
+  Afternoon categories (thunderstorms, heat, humidity): the 13 UTC run. Ours uses the 12 UTC HRRR. This also favours the Blend.
+SCORED TWO WAYS. As issued (its own percent or number, no change) and re-tuned: every field it issues for that weather, the last step fitted on all earlier years, exactly as for us.
+  The better of the two counts, for each score apart. It never gets our inputs or steps.
+OURS. The day-1 and day-2 versions as scored before today (in the app or best tested), same evenings, same stations, unchanged.
+YEARS. The Blend is archived from 2021, so its re-tuning can start with 2022. Test: 2022-2024 and 2025. Accuracy, ranking, warnings (cut-offs from earlier years).
+ALL RESULTS ARE REPORTED, losses first. Hail and severe wind are area forecasts and the Blend has no such station product; they stay with NOAA's Storm Prediction Center.
+
+ADDED 24 December 2026, 14:50 Central, before any result: FOG, HAIL AND SEVERE WIND, 2025. (Result of the first part, 14:12: ours ahead in 44 of 54; losses in humidity and cold.)
+  Ours: the forecasts frozen in the app's models (fog, hail, wind) for every day of 2025, unchanged. They were learned on 2015-2018 and never refitted.
+  Truth, areas, stations, periods and climatology: exactly those of the earlier races (dense fog: visibility below half a mile, 06-12 UTC; hail 1 inch or more and any severe wind
+  report, 2.5-degree areas, 12-12 UTC).
+  Blend, fog: its visibility (station forecast, 19 UTC run) with ceiling, temperature, dew point, wind and sky, re-tuned on 2021-2024; and its visibility as issued.
+  Blend, hail and severe wind: THE BLEND ISSUES NO HAIL FORECAST AND NO SEVERE-WIND FORECAST. The race uses the best that can be made from what it does issue: chance of
+  thunderstorms, wind gusts and storm energy (13 UTC run, whole map, largest and average value per area), re-tuned on 2021-2024. Reports must say this in the same sentence as the score.
+  The Storm Prediction Center stays the main opponent for hail and wind.
+  2022-2024 is not raced for these three: our forecasts for those years are not on this machine and would take hours to remake. Reports say so.
+RESCORE OF THE STATION CATEGORIES with our versions of 23-24 December: same rules, same rows, same Blend. Both results, the older 44 of 54 and the new one, are kept and shown.
+
+ADDED 24 December 2026, 15:50 Central, before any result: NOAA'S LAMP (Localized Aviation MOS Program), raised by an independent methods review the same afternoon.
+  LAMP is NOAA's own product for visibility and ceiling, and it issues chances of lightning and thunder. It was never raced. Opponent now on: dense fog (2025, our frozen forecast)
+  and thunderstorms (2022-2024 and 2025, our version of 24 December). Runs: 18 UTC for fog, 12 UTC for thunderstorms, the runs that match our own inputs (IEM archive holds LAMP
+  every six hours). As issued and re-tuned on earlier years with every field it issues for that weather; the better one counts. All scores reported.

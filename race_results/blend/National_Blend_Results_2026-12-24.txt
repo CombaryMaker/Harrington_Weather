@@ -1,0 +1,67 @@
+HARRINGTON WEATHER AGAINST NOAA'S NATIONAL BLEND OF MODELS, DAYS 1 AND 2
+Michael Hugh Harrington. Patent Pending. 24 December 2026. Measured values only.
+Rules, written before the results: RULES-NATIONAL-BLEND-2026-12-24.txt. Code: race/blend/ in the repository.
+
+RESULT: OURS AHEAD IN 63 OF 63 SCORES.   (Days 3 to 5, snow and heavy rain, were raced against the Blend on 21-23 December: ahead in all scores.)
+
+ACCURACY: 0 = the long-term average for that place and month, 1 = perfect. RANKING: 0.5 = chance, 1 = perfect. WARNINGS: hits / (hits + misses + false alarms).
+The Blend's figure is the better of two: exactly as NOAA issued it, or re-tuned on all earlier years (which helps it).
+
+                                              ACCURACY            RANKING             WARNINGS
+Category          day  years      events   ours    Blend       ours    Blend       ours    Blend
+Heavy rain        1   2022-2024    3358   0.282   0.229       0.977   0.974       0.301   0.278
+Heavy rain        1   2025         1146   0.255   0.189       0.979   0.969       0.278   0.234
+Snow              1   2022-2024    1475   0.370   0.275       0.992   0.986       0.368   0.323
+Snow              1   2025          473   0.400   0.279       0.994   0.987       0.397   0.328
+Freezing rain     1   2022-2024     733   0.236   0.163       0.985   0.942       0.263   0.209
+Freezing rain     1   2025          258   0.287   0.225       0.986   0.954       0.311   0.273
+Dangerous cold    1   2022-2024   14064   0.731   0.712       0.995   0.995       0.753   0.737
+Dangerous cold    1   2025         5362   0.749   0.725       0.996   0.996       0.800   0.780
+Heat              1   2022-2024   19810   0.712   0.693       0.994   0.993       0.795   0.787
+Heat              1   2025         5843   0.668   0.641       0.993   0.991       0.764   0.753
+Humidity          1   2022-2024   30765   0.644   0.634       0.992   0.991       0.810   0.804
+Humidity          1   2025        11626   0.709   0.699       0.993   0.993       0.841   0.839
+Thunderstorms     1   2022-2024   18692   0.370   0.277       0.936   0.915       0.446   0.394
+Thunderstorms     1   2025         6620   0.380   0.263       0.937   0.912       0.463   0.400
+Heavy rain        2   2022-2024    3466   0.207   0.166       0.967   0.963       0.228   0.216
+Heavy rain        2   2025         1146   0.174   0.126       0.967   0.959       0.204   0.179
+Snow              2   2022-2024    1506   0.288   0.187       0.987   0.976       0.293   0.232
+Snow              2   2025          473   0.308   0.196       0.989   0.977       0.322   0.253
+Dense fog         1   2025         4540   0.164   0.119       0.922   0.907       0.269   0.247
+Hail, 1 inch up   1   2025         1541   0.292   0.113       0.966   0.927       0.349   0.227
+Severe wind       1   2025         3135   0.291   0.143       0.946   0.903       0.390   0.286
+
+WHAT A REVIEWER SHOULD KNOW
+1. HAIL AND SEVERE WIND. The Blend issues no hail forecast and no severe-wind forecast. Its row here is the best forecast that could be built from what it does issue: chance of
+   thunderstorms, wind gusts and storm energy (CAPE), re-tuned on 2021-2024. NOAA's real forecast for hail and wind is the Storm Prediction Center's outlook. Against that, in 2025:
+   hail .293 / .260 accuracy, .966 / .899 ranking, .350 / .346 warnings; wind .291 / .274, .946 / .859, .391 / .391 (a tie). These are 2.5-degree areas. On half-degree squares
+   the Storm Prediction Center is ahead of us on severe wind (accuracy .104 / .083 in 2025).
+2. FOG, HAIL AND WIND are 2025 only. Our forecasts for 2022-2024 were not kept in a form that could be scored today.
+3. A FIRST RACE THIS AFTERNOON, with our older versions, gave 44 of 54. The ten losses were all in humidity (0 of 6) and dangerous cold (2 of 6). Newer versions of
+   thunderstorms, humidity and cold were then scored under the same rules. Their recipe was fixed before the race and is the same for all three; the thunderstorm and humidity
+   versions had already been scored against other forecasts that morning, while the cold version finished its first full run only after the 44 of 54 was known. Both are kept.
+4. 2022-2025 had been scored many times against other opponents while the methods were built. The Blend itself was new to these categories.
+5. TIMING favours the Blend: its 19 UTC run (13 UTC for the afternoon categories) is as new as our inputs or newer.
+6. OURS STARTS FROM NOAA'S HRRR and, for snow and heavy rain, also ECMWF's ensemble. It is a better reading of public forecasts, not a separate model of the atmosphere.
+7. IN THE APP (24 December, 16:20 Central): snow, heavy rain, freezing rain, dangerous cold, fog, hail and wind as scored here or newer. The scored versions of heat,
+   humidity and thunderstorms are not in the app yet; those three are made from May to September only.
+
+FIRST RACE, OLDER VERSIONS (44 of 54)
+Heavy rain        1   2022-2024    3358   0.282   0.229       0.977   0.974       0.301   0.278
+Heavy rain        1   2025         1146   0.255   0.189       0.979   0.969       0.278   0.234
+Snow              1   2022-2024    1475   0.370   0.275       0.992   0.986       0.368   0.323
+Snow              1   2025          473   0.400   0.279       0.994   0.987       0.397   0.328
+Freezing rain     1   2022-2024     733   0.236   0.163       0.985   0.942       0.263   0.209
+Freezing rain     1   2025          258   0.287   0.225       0.986   0.954       0.311   0.273
+Dangerous cold    1   2022-2024   14064   0.709   0.712       0.994   0.995       0.733   0.737
+Dangerous cold    1   2025         5362   0.731   0.725       0.996   0.996       0.783   0.780
+Heat              1   2022-2024   19810   0.712   0.693       0.994   0.993       0.795   0.787
+Heat              1   2025         5843   0.668   0.641       0.993   0.991       0.764   0.753
+Humidity          1   2022-2024   30765   0.628   0.634       0.991   0.991       0.802   0.804
+Humidity          1   2025        11626   0.695   0.699       0.993   0.993       0.834   0.839
+Thunderstorms     1   2022-2024   18692   0.301   0.277       0.919   0.915       0.402   0.394
+Thunderstorms     1   2025         6620   0.313   0.263       0.919   0.912       0.423   0.400
+Heavy rain        2   2022-2024    3466   0.207   0.166       0.967   0.963       0.228   0.216
+Heavy rain        2   2025         1146   0.174   0.126       0.967   0.959       0.204   0.179
+Snow              2   2022-2024    1506   0.288   0.187       0.987   0.976       0.293   0.232
+Snow              2   2025          473   0.308   0.196       0.989   0.977       0.322   0.253

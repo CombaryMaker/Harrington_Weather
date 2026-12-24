@@ -51,6 +51,13 @@ while read -r cat day <&3; do
         ( cd "$w" && DAYS="$($PY "$R/pipeline/mem5.py" window "$day")" timeout 420 $PY "$R/pipeline/run_race_tool.py" five nightmem | tail -n 1 \
             && NBACK=90 timeout 480 $PY "$R/pipeline/obs5.py" "$day" && $PY "$R/pipeline/mem5.py" cold "$day" "$R/models/cold_mem.joblib" "$R/out/cold_mem.tmp" ) \
           && mv out/cold_mem.tmp "out/cold_$day.csv" && echo cold >> out/ladder.txt || echo "cold: made without the station memory"
+        # and, since 24 Dec 2026, with tilted fronts, the ingredients, the multi-gradient analysis and biomes; if their inputs cannot be had, the forecast just made stays
+        cp race/days/hrrr_points.npz "$w/"
+        if grep -qx cold out/ladder.txt 2>/dev/null && [ -f models/cold_full.joblib ]; then
+          ( cd "$w" && DAYS="$day" timeout 300 $PY "$R/race/front/front.py" 0 1 | tail -n 1 && timeout 200 $PY "$R/pipeline/ingr_live.py" fetch . "$day" ingr && timeout 200 $PY "$R/pipeline/ingr_live.py" fetch . "$day" multi \
+              && $PY "$R/pipeline/station_full_live.py" cold "$day" "$R/models/cold_full.joblib" "$R/out/cold_full.tmp" ) \
+            && mv out/cold_full.tmp "out/cold_$day.csv" && echo cold >> out/ingr.txt || echo "cold: made without fronts, ingredients, gradients and biomes"
+        fi
       fi
       # freezing rain, since 23 Dec 2026: with tilted fronts (where the front sits at each height and how it leans). If its inputs cannot be had, the forecast stays.
       if [ "$cat" = ice ] && [ -f "out/ice_$day.csv" ] && [ -f models/ice_front.joblib ]; then
