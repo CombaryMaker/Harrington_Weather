@@ -1,0 +1,111 @@
+THUNDERSTORMS 10 AND 12 DAYS AHEAD: RESULTS, 24 December 2026
+Michael Hugh Harrington. Patent Pending. AI-assisted. Measured values only.
+
+QUESTION: will thunder be reported at the station this afternoon (18-00 UTC)? 384 U.S. stations, May to September.
+ACCURACY: share of the climatology forecast's error removed (Brier skill). Higher is better; 0 = no better than the long-term average.
+
+                         2022-2024 (first look)     2025 (one frozen test)
+                         10 days     12 days        10 days     12 days
+Ours                     .0664       .0503          .0808       .0611
+ECMWF re-tuned           .0468       .0344          .0625       .0477
+NOAA GEFS re-tuned       .0302       .0218          .0353       .0296
+Place and date only      .0265       .0276          .0357       .0351
+Bar set in advance       .03         .02            .03         .02
+
+2025: ours is ahead of ECMWF in at least 99.9% of 1,000 redraws, also when whole weeks are redrawn.
+
+LIMITS
+- ECMWF's row is built from its 50 members' rain and temperature. The public archives used do not hold its storm energy,
+  humidity or lightning forecasts, so this is not a race against ECMWF's best thunderstorm forecast.
+- ECMWF and NOAA also pass the bar. On 2025, place and date alone pass both bars, so passing the bar proves little.
+- On 2025 NOAA's row at 10 and 12 days is no better than place and date alone.
+- ECMWF 2025 comes from ECMWF open data, earlier years from WeatherBench 2; checked against each other on one day.
+
+HEAVY RAIN, SAME DISTANCES (October to April only, 2022-2024, not confirmed on 2025)
+  10 days: ours .0234, ECMWF .0255, NOAA .0139 (all miss .03).   12 days: ours .0106, ECMWF .0089, NOAA .0047 (all miss .02).
+
+RAW OUTPUT
+
+--- lt_thunder_10.txt
+== thunder 10 days, test (2022, 2023, 2024): 120,328 station-afternoons, 321 afternoons with complete data, 13,609 events; learning years ECMWF [2020, 2021], GEFS [2015, 2016, 2017, 2018, 2019, 2021]  15 s
+  no weather (place and date)                  +0.0265 0.7234 0.1948 | 90% range +0.0222 to +0.0303 | fails  the bar 0.03 | by year [0.0442, 0.0162, 0.0194]  74 s
+  ECMWF re-tuned                               +0.0468 0.7532 0.2074 | 90% range +0.0422 to +0.0515 | PASSES the bar 0.03 | by year [0.0612, 0.0465, 0.0306]  75 s
+  NOAA GEFS re-tuned                           +0.0302 0.7291 0.2000 | 90% range +0.0271 to +0.0332 | PASSES the bar 0.03 | by year [0.0344, 0.0304, 0.0249]  79 s
+  OURS                                         +0.0664 0.7743 0.2188 | 90% range +0.0610 to +0.0720 | PASSES the bar 0.03 | by year [0.0884, 0.0626, 0.0458]  423 s
+done
+
+--- lt_thunder_12.txt
+== thunder 12 days, test (2022, 2023, 2024): 115,502 station-afternoons, 308 afternoons with complete data, 12,840 events; learning years ECMWF [2021], GEFS [2015, 2016, 2017, 2018, 2019, 2021]  15 s
+  no weather (place and date)                  +0.0276 0.7224 0.1900 | 90% range +0.0234 to +0.0313 | PASSES the bar 0.02 | by year [0.0446, 0.0182, 0.0189]  70 s
+  ECMWF re-tuned                               +0.0344 0.7377 0.1904 | 90% range +0.0298 to +0.0390 | PASSES the bar 0.02 | by year [0.0392, 0.0383, 0.0244]  71 s
+  NOAA GEFS re-tuned                           +0.0218 0.7169 0.1887 | 90% range +0.0190 to +0.0247 | PASSES the bar 0.02 | by year [0.0251, 0.0236, 0.0161]  76 s
+  OURS                                         +0.0503 0.7550 0.2020 | 90% range +0.0450 to +0.0551 | PASSES the bar 0.02 | by year [0.0657, 0.0468, 0.0366]  389 s
+done
+
+--- lt_thunder_10_2025.txt
+== thunder 10 days, test (2025,): 56,895 station-afternoons, 153 afternoons with complete data, 6,838 events; learning years ECMWF [2020, 2021, 2022, 2023, 2024], GEFS [2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]  24 s
+  no weather (place and date)                  +0.0357 0.7413 0.2182 | 90% range +0.0303 to +0.0410 | PASSES the bar 0.03 | by year [0.0357]  45 s
+  ECMWF re-tuned                               +0.0625 0.7723 0.2352 | 90% range +0.0540 to +0.0710 | PASSES the bar 0.03 | by year [0.0625]  46 s
+  NOAA GEFS re-tuned                           +0.0353 0.7458 0.2225 | 90% range +0.0305 to +0.0402 | PASSES the bar 0.03 | by year [0.0353]  48 s
+  OURS                                         +0.0808 0.7837 0.2510 | 90% range +0.0712 to +0.0902 | PASSES the bar 0.03 | by year [0.0808]  174 s
+done
+
+--- lt_thunder_12_2025.txt
+== thunder 12 days, test (2025,): 56,895 station-afternoons, 153 afternoons with complete data, 6,838 events; learning years ECMWF [2021, 2022, 2023, 2024], GEFS [2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]  19 s
+  no weather (place and date)                  +0.0351 0.7409 0.2178 | 90% range +0.0298 to +0.0404 | PASSES the bar 0.02 | by year [0.0351]  41 s
+  ECMWF re-tuned                               +0.0477 0.7514 0.2246 | 90% range +0.0398 to +0.0558 | PASSES the bar 0.02 | by year [0.0477]  41 s
+  NOAA GEFS re-tuned                           +0.0296 0.7399 0.2188 | 90% range +0.0253 to +0.0339 | PASSES the bar 0.02 | by year [0.0296]  43 s
+  OURS                                         +0.0611 0.7630 0.2399 | 90% range +0.0531 to +0.0695 | PASSES the bar 0.02 | by year [0.0611]  170 s
+done
+
+--- pr/p10.txt
+== thunder 10 days, test (2025,): 56,895 station-afternoons, 153 afternoons with complete data, 6,838 events; learning years ECMWF [2020, 2021, 2022, 2023, 2024], GEFS [2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]  22 s
+  no weather (place and date)                  +0.0357 0.7413 0.2182 | 90% range +0.0303 to +0.0410 | PASSES the bar 0.03 | by year [0.0357]  42 s
+  ECMWF re-tuned                               +0.0625 0.7723 0.2352 | 90% range +0.0540 to +0.0710 | PASSES the bar 0.03 | by year [0.0625]  43 s
+  NOAA GEFS re-tuned                           +0.0353 0.7458 0.2225 | 90% range +0.0305 to +0.0402 | PASSES the bar 0.03 | by year [0.0353]  45 s
+  OURS                                         +0.0808 0.7837 0.2510 | 90% range +0.0712 to +0.0902 | PASSES the bar 0.03 | by year [0.0808]  164 s
+done
+PAIRED ours minus no weather (place and date): +0.0451; by afternoon 90% +0.0382 to +0.0522, ahead 100.0%; by whole week 90% +0.0334 to +0.0560, ahead 100.0%
+PAIRED ours minus ECMWF re-tuned: +0.0183; by afternoon 90% +0.0134 to +0.0228, ahead 100.0%; by whole week 90% +0.0119 to +0.0243, ahead 100.0%
+PAIRED ours minus NOAA GEFS re-tuned: +0.0455; by afternoon 90% +0.0387 to +0.0527, ahead 100.0%; by whole week 90% +0.0343 to +0.0555, ahead 100.0%
+
+--- pr/p12.txt
+== thunder 12 days, test (2025,): 56,895 station-afternoons, 153 afternoons with complete data, 6,838 events; learning years ECMWF [2021, 2022, 2023, 2024], GEFS [2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]  19 s
+  no weather (place and date)                  +0.0351 0.7409 0.2178 | 90% range +0.0298 to +0.0404 | PASSES the bar 0.02 | by year [0.0351]  40 s
+  ECMWF re-tuned                               +0.0477 0.7514 0.2246 | 90% range +0.0398 to +0.0558 | PASSES the bar 0.02 | by year [0.0477]  41 s
+  NOAA GEFS re-tuned                           +0.0296 0.7399 0.2188 | 90% range +0.0253 to +0.0339 | PASSES the bar 0.02 | by year [0.0296]  43 s
+  OURS                                         +0.0611 0.7630 0.2399 | 90% range +0.0531 to +0.0695 | PASSES the bar 0.02 | by year [0.0611]  171 s
+done
+PAIRED ours minus no weather (place and date): +0.0260; by afternoon 90% +0.0206 to +0.0313, ahead 100.0%; by whole week 90% +0.0173 to +0.0344, ahead 100.0%
+PAIRED ours minus ECMWF re-tuned: +0.0134; by afternoon 90% +0.0094 to +0.0177, ahead 100.0%; by whole week 90% +0.0077 to +0.0192, ahead 99.9%
+PAIRED ours minus NOAA GEFS re-tuned: +0.0315; by afternoon 90% +0.0258 to +0.0375, ahead 100.0%; by whole week 90% +0.0223 to +0.0401, ahead 100.0%
+
+--- lr_rain_10.txt
+evenings without ECMWF temperature 274 of 1291 ; filled from GEFS 182
+== heavy rain, Oct-Apr, 10 days ahead, 2022-2024: 220,830 station-evenings, 594 evenings, 1,753 events; learning years from 2016, 9 s
+  ECMWF re-tuned                                 +0.0255  0.8570  0.0693 | ahead of ECMWF   0.0% | by year [0.0237 0.0188 0.0343] 14 s
+  ECMWF re-tuned, learning from 2020 only        +0.0245  0.8560  0.0695 | ahead of ECMWF   2.8% | by year [0.0208 0.0186 0.0343] 15 s
+  NOAA GEFS re-tuned                             +0.0139  0.8326  0.0542 | ahead of ECMWF   0.0% | by year [0.0097 0.0121 0.02  ] 16 s
+  no weather (place and date)                    +0.0011  0.7660  0.0262 | ahead of ECMWF   0.0% | by year [0.0011 0.0005 0.0017] 48 s
+  OURS                                           +0.0234  0.8723  0.0664 | ahead of ECMWF  17.4% | by year [0.0192 0.0175 0.0339] 165 s
+ECMWF re-tuned 90% range [0.0197 0.0317]
+ECMWF re-tuned, learning from 2020 only 90% range [0.0192 0.0302]
+NOAA GEFS re-tuned 90% range [0.0098 0.0182]
+no weather (place and date) 90% range [0.0003 0.0017]
+OURS 90% range [0.0194 0.0275]
+done
+
+--- lr_rain_12.txt
+evenings without ECMWF temperature 278 of 1284 ; filled from GEFS 183
+== heavy rain, Oct-Apr, 12 days ahead, 2022-2024: 220,848 station-evenings, 594 evenings, 1,711 events; learning years from 2016, 4 s
+  ECMWF re-tuned                                 +0.0089  0.8099  0.0453 | ahead of ECMWF   0.0% | by year [0.0036 0.0029 0.022 ] 8 s
+  ECMWF re-tuned, learning from 2020 only        +0.0088  0.8086  0.0425 | ahead of ECMWF  52.0% | by year [0.0045 0.0036 0.0202] 9 s
+  NOAA GEFS re-tuned                             +0.0047  0.7900  0.0414 | ahead of ECMWF   1.3% | by year [-0.0004  0.0018  0.0142] 10 s
+  no weather (place and date)                    +0.0012  0.7697  0.0284 | ahead of ECMWF   0.0% | by year [0.0015 0.0003 0.0019] 40 s
+  OURS                                           +0.0106  0.8311  0.0498 | ahead of ECMWF  91.8% | by year [0.0062 0.0059 0.0214] 152 s
+ECMWF re-tuned 90% range [0.0057 0.0121]
+ECMWF re-tuned, learning from 2020 only 90% range [0.0062 0.0115]
+NOAA GEFS re-tuned 90% range [0.0027 0.0068]
+no weather (place and date) 90% range [0.0005 0.0019]
+OURS 90% range [0.0087 0.0128]
+done
