@@ -65,3 +65,10 @@ Heavy rain        2   2022-2024    3466   0.207   0.166       0.967   0.963     
 Heavy rain        2   2025         1146   0.174   0.126       0.967   0.959       0.204   0.179
 Snow              2   2022-2024    1506   0.288   0.187       0.987   0.976       0.293   0.232
 Snow              2   2025          473   0.308   0.196       0.989   0.977       0.322   0.253
+
+ALSO RACED TODAY: NOAA'S LAMP (its own product for visibility and ceiling; it also issues chances of lightning and thunder).   Ours ahead in 9 of 9.
+                                              ACCURACY            RANKING             WARNINGS
+Category          day  years      events   ours    LAMP        ours    LAMP        ours    LAMP
+Dense fog         1   2025         4497   0.165   0.137       0.922   0.908       0.270   0.255
+Thunderstorms     1   2022-2024   16572   0.370   0.307       0.937   0.919       0.444   0.403
+Thunderstorms     1   2025         6620   0.380   0.314       0.937   0.918       0.463   0.419
