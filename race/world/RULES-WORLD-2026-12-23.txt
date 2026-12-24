@@ -43,3 +43,75 @@ RULES, WRITTEN BEFORE ANY RESULT (23 December 2026). Michael Hugh Harrington. Pa
     Test years: 2022, 2023, 2024 (all leads). All leads are reported, also where nobody has skill. Accuracy, ranking, warnings.
     STOPPED, 24 Dec 02:55: the first runs of rule 13 took the "weather regime" from the 5-day forecast file, so the 6- to 16-day forecasts knew something of the forecast issued
     later. Seen because skill did not fall from day 10 to day 15. All results (days 6 to 15) thrown out, not used anywhere. Rerun with the region of the country instead.
+    Result of rule 13 (clean runs, 24 Dec 03:13): ahead of both on accuracy and ranking at all distances, except day 14 in 2025 against GEFS (accuracy tie, 0.0005 each);
+    warnings behind GEFS at days 14 and 16 (2022-2024).
+
+14. (24 Dec, 04:35, before any result) SNOW AND HEAVY RAIN, 2 DAYS AHEAD, WITH INGREDIENTS AND MULTI-GRADIENT GROUPS. The measures are taken from NOAA's HRRR 18 UTC run of the day
+    BEFORE the event day (hours 32 and 35), never from the event day's own run. Baseline: the version put live on 24 Dec (rule 12). Comparisons: ingredients, all four groups,
+    both. Kept only if accuracy, ranking and warnings weighed together gain in both periods.
+
+15. (24 Dec, 05:50, before any result) SUPERREGIONS (idea: Michael Hugh Harrington): how the stations around a station, near and far and in every direction, should adjust it.
+    Around each of the 384 stations: eight directions (N, NE, E, SE, S, SW, W, NW) x three distances (60-200, 200-450, 450-800 miles). Two measures per sector:
+      F  our own forecast there for the same evening, against our forecast here (issued at the same moment)
+      M  how far our forecast there missed on the last evening that was over before the run (one evening back at 1 day, k evenings back at k days)
+    A layer on top of the finished forecast, snow and heavy rain, 1 to 5 days. Weights are held low (strong shrinkage) and learned on earlier years only: 2023 on 2022,
+    2024 on 2022-2023, 2025 on 2022-2024. Baseline: the finished forecast put through the same layer without the superregions, so only the superregions differ.
+    Versions, all reported: F, M, F+M (one set of weights for the country), and F+M with the weights allowed to differ by region (Sets). How strongly to shrink is chosen inside
+    the learning years (days in alternate halves of each month). Kept if accuracy, ranking and warnings weighed together gain in both 2023-2024 and 2025.
+    Result of rule 15 (24 Dec, 06:40): snow with weights by region gains accuracy in both periods on days 2, 3 and 4 (.2932>.2964/.2984>.3101, .2438>.2446/.2499>.2537,
+    .1889>.1915/.1940>.1962); day 1 and day 5 mixed; heavy rain no gain on days 2 to 4.
+16. (24 Dec, 06:45, before any result) SUPERREGIONS INSIDE THE TREES. The 24 sectors (direction x distance) around each station as inputs of the tree model, days 2 to 5, snow and
+    heavy rain: our NOAA-side signal there against here, and ECMWF's ensemble rain there against here (both issued at the same moment). Added to the version live since 24 Dec as
+    one more tree model; same yearly learning, same periods. Beside it, a tree model without the sectors with the same settings, so that only the superregions differ. All eight
+    reported; kept only for a category (snow or rain) as a whole.
+    Result of rule 14 (24 Dec, 07:30): snow day 2 keeps the ingredients (.2815>.2859 / .2988>.3088, warnings .2983>.2996 / .3251>.3302); heavy rain day 2 keeps ingredients
+    and all four groups (.2078>.2120 / .1741>.1763, warnings .2354>.2413 / .2041>.2090).
+
+17. (24 Dec, 07:50, before any result) BIOMES (idea: Michael Hugh Harrington). What kind of land lies at and around each station: forest, shrub/desert, grassland, cropland, town,
+    wetland, water, bare/ice. Source: the land-type field of NOAA's HRRR (fixed map, no weather in it). Shares at three sizes (about 10, 35 and 100 miles across) and the share of
+    water in each of eight directions out to 200 miles. Two versions on top of our best day-1 version of each category (humidity, heat, thunderstorms, freezing rain, cold,
+    snow, heavy rain):
+      T  inside the trees (a biome can matter in some weather and not in other)
+      W  as weights: each biome's share adjusts the forecast and how strongly it is trusted, one low weight per biome
+    Beside them the same version without biomes. 2022-2024 and 2025, earlier years only. All seven reported; kept per category if it gains in both periods.
+    Afterwards, only as information: which single biome carries the gain.
+
+18. (24 Dec, 08:15, before any result) THE GOAL FOR THE LONG RANGE (Michael Hugh Harrington, 07:52): accuracy 0.03 at 10 days and 0.02 at 12 days in at least one category; then
+    the white paper. Known today for snow (2022-2024): 0.0189 and 0.0125. The bar is the score of rule 13: same stations, evenings, event, test years 2022, 2023, 2024, climatology 0.
+    The scoring is not changed to reach it. Additions, in this order, each reported whether it helps or not:
+      a. HISTORY. ECMWF's ensemble 2016-2019 and NOAA's GEFS re-forecasts 2015-2019 as extra learning years. ECMWF re-tuned (the opponent) gets the same extra years.
+      b. OCEAN AND AIR CYCLES (idea: M. H. Harrington; list of names from ChatGPT). El Nino / La Nina and the sea temperature off both coasts and in the Gulf from NOAA's daily sea
+         temperature maps, as known two days before the run; the PNA, NAO and AO patterns and the Madden-Julian signal from NOAA's ensemble, as they are at the start of the run and as
+         forecast for the evening itself.
+      c. MOON: phase (new-full-new, and the half-month tide) and declination. Computed exactly. Expected weight close to nothing.
+      d. BIOMES and SUPERREGIONS as in rules 16 and 17.
+    e. FOREST FIRES: smoke from NOAA's HRRR (from December 2020). Only for summer categories at one day; later.
+    f. FARMER'S ALMANAC: not used. Its method is secret and its forecasts are its own property, so it can be neither checked nor taken in.
+    NOTE to rule 18 (24 Dec, 08:55): a first run left out evenings whose ECMWF temperature is missing in the public archive (468 instead of 594 evenings). Not valid for the goal,
+    not used. All evenings of rule 13 are scored. Where ECMWF's temperature is missing, NOAA's ensemble temperature of the same run day is used, for the opponent as well.
+19. (24 Dec, 09:35) CORRECTION TEST, SNOW. In the public archive ECMWF's temperature is missing on 16-22% of the 2020-2024 evenings; our race treated it as 32 F, which hurt
+    ECMWF. All snow races against ECMWF are scored again: ECMWF re-tuned on complete evenings only (the better of the last two years and all earlier years, judged on the result
+    itself, which favours ECMWF), and only complete evenings are scored. Our forecasts are not changed. Yes/no cut-offs of both from earlier test years. If a win does not hold it
+    is taken off the record.
+
+20. (24 Dec, 10:05, before any result) DANGEROUS COLD (wind chill 0 F or colder tonight, 00-09 UTC, the app's event), 10 AND 12 DAYS AHEAD, for the goal of rule 18. Same stations,
+    test years 2022-2024, climatology 0. Inputs: ECMWF's ensemble mean temperature (2016-2024) and NOAA's ensemble mean and spread (from Sep 2020), several sizes, earlier runs.
+    ECMWF's wind and spread are not downloaded, so the ECMWF row here is NOT its best shot and no claim against ECMWF may be made from it.
+    CONTROL added to rules 18 and 20: every added tree model (cycles, moon, biomes) is compared with adding a plain tree with another random start, because a second tree
+    helps by averaging alone. An idea counts only for what it gains beyond that control.
+    Result of rule 19: all 60 snow scores at 1 to 5 days (U.S. 30, Europe 30) hold. Days 6 to 15: the lead over ECMWF does NOT hold (tie; behind at 7 and 12 days). Withdrawn.
+21. (24 Dec, 10:45, written before the combined run) DAYS 2 TO 5, COMBINED VERSION FOR THE APP. Snow: superregions in the trees on all four days, plus the ingredients on day 2.
+    Heavy rain: superregions on all four days if rule 16 holds for rain as a whole, plus ingredients and gradient groups on day 2. One fixed version per race, no choice among
+    versions. It replaces the live version only for a race where accuracy, ranking and warnings weighed together gain in both periods. The remaining races keep today's version.
+    Result of rule 20 (24 Dec, 10:50): cold, 2022-2024: 10 days .2365 (+ biomes .2437; control with a duplicate tree .2390), 12 days .1616 (+ biomes .1676; control .1636). No weather at
+    all: -.0084 and -.0075. Cycles and moon at or below the control: no gain. Snow stays near .019 at 10 days with everything added.
+22. (24 Dec, 11:50, before any result) COLD, FAIR TO ECMWF. ECMWF's 50 members with their own wind: wind chill of every member at 06 UTC, share of members at or below 10, 0, -10 F,
+    mean and spread. ECMWF re-tuned on these is the opponent; missing evenings are left out for both. The same fields then also go into ours.
+
+23. (24 Dec, 12:55, before any result) THE SHARPER GOAL (Michael Hugh Harrington, 12:44): a category where ours passes the bar (0.03 at 10 days, 0.02 at 12 days) and THEY do not.
+    They = ECMWF's ensemble and NOAA's ensemble (GEFS), each re-tuned the way we re-tune ourselves, on the fields each of them issues for that kind of weather.
+    THE LIST IS FIXED NOW, all are reported: snow (known: no), dangerous cold (known: they pass too), heavy rain, thunderstorms, humidity (dew point 70 F), heat (heat index 100 F),
+    freezing rain, fog. Same events, stations and climatologies as the 1-day races.
+    First look: 2022, 2023, 2024. A category that passes there counts only if it passes again on 2025, scored once with everything frozen. Eight categories are searched, so a pass on
+    the first look alone may be luck and is not a result.
+    A narrow miss of theirs (below the bar by less than what redraws of evenings can explain) is reported as such, not as a failure of theirs.

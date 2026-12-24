@@ -90,12 +90,15 @@ while read -r key day <&3; do
   fi
   $PY pipeline/ladder_live.py "$w" models "$key" "$day" "out/ahead/${key}_$day.csv" || { echo "$key: no forecast made"; continue; }
   # ECMWF's ensemble as a second starting point; if it cannot be had, the forecast just made stays
+  # two days ahead, since 24 Dec 2026: the ingredients (and for heavy rain the multi-gradient groups) from the HRRR run of the day before the evening
+  d2() { [ "$lead" != 2 ] || { timeout 300 $PY pipeline/ingr_live.py fetch "$1" "$day" ingr_d2 && { [ "${key%2}" != rain ] || timeout 300 $PY pipeline/ingr_live.py fetch "$1" "$day" multi_d2; }; } || echo "$key: without the two-day measures"; }
+  d2 "$w"
   timeout 300 $PY pipeline/world_live.py fetch "$lead" "$day" work_fc/ens && $PY pipeline/world_live.py "$w" models "$key" "$day" work_fc/ens "out/world_$key.tmp" \
     && mv "out/world_$key.tmp" "out/ahead/${key}_$day.csv" && touch "work_fc/ens/$key" || echo "$key: made without ECMWF"
   if [ "$lead" -le 3 ]; then                    # the smaller map cells, for two and three days
     c="work_fc/ahead_cells"; mkdir -p "$c" && cp race/cells/* "$c/"
     if [ ! -f "$c/fetched_${lead}_$day" ]; then ( cd "$c" && $PY "$R/pipeline/fetch_ahead.py" "$lead" "$day" ) && touch "$c/fetched_${lead}_$day"; fi
-    if [ -f "work_fc/ens/$key" ]; then $PY pipeline/world_live.py "$c" models "$key" "$day" work_fc/ens "out/fine/${key}_$day.csv" || echo "$key: no small cells"
+    if [ -f "work_fc/ens/$key" ]; then d2 "$c"; $PY pipeline/world_live.py "$c" models "$key" "$day" work_fc/ens "out/fine/${key}_$day.csv" "$w" || echo "$key: no small cells"
     else $PY pipeline/ladder_live.py "$c" models "$key" "$day" "out/fine/${key}_$day.csv" "$w" || echo "$key: no small cells"; fi
   fi
 done 3< plan_ahead.txt

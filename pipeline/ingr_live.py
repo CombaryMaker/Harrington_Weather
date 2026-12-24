@@ -1,24 +1,25 @@
 # Harrington Weather - the one-day snow and heavy-rain forecasts with the ingredients a forecaster looks at (rising air, moisture supply, wind blowing uphill, melting
 # layers, the snow-growth zone, the flow aloft) and, for heavy rain, his multi-gradient analysis (boundaries, wind currents, change and combinations at every height), on top of the two starting points of world_live.py. NOAA HRRR 18 UTC run, hours 8 and 11, as issued.
 # Same steps as race/world/world_ingfreeze.py, with its frozen trees and last step. Michael Hugh Harrington. Patent Pending. Measured model outputs only.
-# Usage (work folder must hold stations.csv and hrrr_points.npz):  python ingr_live.py fetch <work> <evening date> <ingr|multi>
+# Usage (work folder must hold stations.csv and hrrr_points.npz):  python ingr_live.py fetch <work> <evening date> <ingr|multi|ingr_d2|multi_d2>
 #        python ingr_live.py <work> <models> <snow|rain> <evening date> <ens folder> <out.csv>
 import datetime as dtm, os, shutil, sys, numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '..', 'race', 'ingredients'), os.path.join(HERE, '..', 'race', 'multi')]
 def fetch(work, D, kind):
     """kind ingr: race/ingredients/ingr.py;  kind multi: race/multi/multi.py (one kind per process, the second changes the field list of the first)"""
-    os.chdir(work); f = f'{kind}/{D:%Y%m%d}.npy'
+    os.chdir(work); two = kind.endswith('_d2'); folder, kind = kind, kind.split('_')[0]; f = f'{folder}/{D:%Y%m%d}.npy'          # _d2: two days ahead, from the run of the day before
+    run, hours = (D - dtm.timedelta(days=1), (32, 35)) if two else (D, (8, 11))
     if os.path.exists(f): return
     shutil.copy('hrrr_points.npz', 'points.npz'); a = sys.argv; sys.argv = [kind, '0', '1']; import ingr
     if kind == 'multi': import multi
     sys.argv = a; from concurrent.futures import ThreadPoolExecutor
-    ex = ThreadPoolExecutor(14); A = [ingr.hour(D, h, ex) for h in (8, 11)]
+    ex = ThreadPoolExecutor(14); A = [ingr.hour(run, h, ex) for h in hours]
     if any(x is None for x in A): sys.exit('HRRR 18 UTC run not complete')
     gone = [n for x in A for n, v in x.items() if np.isnan(v).all()]
     if gone: sys.exit(f'HRRR fields missing: {gone}')
     if kind == 'ingr': X = np.concatenate([ingr.table(x) for x in A], 1)
     else: a, b = (multi.table(x)[1] for x in A); X = np.concatenate([(a + b) / 2, b - a], 1)
-    os.makedirs(kind, exist_ok=True); np.save(f, X); print(kind, D, X.shape)
+    os.makedirs(folder, exist_ok=True); np.save(f, X); print(kind, D, X.shape)
 def finish(M, P, clim, s1, s2, E1, E2, F, ST, month):
     """the race's own columns, then the frozen trees and last step"""
     from ladder_live import logit; from plain_trees import chance
