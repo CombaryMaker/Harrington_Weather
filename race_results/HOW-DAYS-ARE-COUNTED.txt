@@ -1,0 +1,14 @@
+HOW THE DAYS ARE COUNTED IN EVERY RACE AND IN THE APP
+Harrington Weather. Michael Hugh Harrington. Patent Pending.
+
+The day the forecast is made counts as day 1.
+  "1 day"   = made the same day, hours before the event
+  "2 days"  = made 1 day before
+  "5 days"  = made 4 days before
+  "10 days" = made 9 days before
+  "14 days" = made 13 days before
+Many weather services count the other way and would call our "5 days" a 4-day forecast.
+Every opponent is counted the same way as ours: same event, and only forecasts that were out in time.
+
+RESULTS PER DAY AGAINST ECMWF:  race/world/scores/  (snow_1 to snow_5, rain_1 to rain_5; Europe: europe_...)
+RESULTS AGAINST NOAA'S LAMP:    race_results/blend/lamp_day_1.csv
