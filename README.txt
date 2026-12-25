@@ -60,6 +60,7 @@ app.js, app.css, index.html, vendor/   The app. vendor/ holds the MapLibre map l
 models/     The frozen models, their SHA-256 and their freeze logs. Each freeze also checks that the live code gives the same forecasts
             as the race model on 2025 days.
 .github/workflows/train.yml, train_storm.yml, storm_inputs.yml   one-time freezes and input downloads (run by hand).
+.github/workflows/morning.yml   starts the morning forecast on time when GitHub skips its scheduled start
 .github/workflows/forecast.yml  daily forecasts: hail, wind and tornadoes (pipeline/torn_live.py) after NOAA's HRRR 11 UTC run (about 12:30 UTC);
                                 thunderstorms, heat and humidity after the 12 UTC run (about 13:15 UTC), May to
                                 September; fog, rain, snow, freezing rain and cold after the 18 UTC run (about

@@ -1,0 +1,38 @@
+# Harrington Weather - makes sure the morning forecast (tornado, hail, severe wind; in summer thunderstorms, heat and humidity) starts on time. Patent Pending.
+# GitHub skips many scheduled starts between 12 and 16 UTC. Its starts earlier in the night are more dependable, so this job starts early, waits, and then
+# starts forecast.yml at 12:47 and 13:27 UTC. A forecast run that finds nothing due stops by itself, so an extra start does no harm.
+#
+# Security: this job checks out no code, installs nothing and reads nothing from outside. Its only right is to start this repository's own workflows.
+name: morning
+on:
+  schedule:
+    - cron: '37 8 * * *'
+    - cron: '43 9 * * *'
+    - cron: '23 10 * * *'
+    - cron: '37 11 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: morning
+  cancel-in-progress: false
+jobs:
+  start:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    permissions:
+      actions: write
+    steps:
+      - name: Wait for the morning model runs, then start the forecast
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then gh api -X POST "repos/$REPO/actions/workflows/forecast.yml/dispatches" -f ref=main && echo "forecast started by hand"; exit; fi
+          for t in 12:47 13:27; do
+            left=$(( $(date -u -d "$t" +%s) - $(date -u +%s) ))
+            if [ "$left" -lt -1500 ]; then echo "$t UTC is long past"; continue; fi
+            if [ "$left" -gt 0 ]; then echo "waiting $left seconds for $t UTC"; sleep "$left"; fi
+            started=$(gh api "repos/$REPO/actions/workflows/forecast.yml/runs?per_page=1&created=>=$(date -u +%Y-%m-%dT)$t:00Z" --jq .total_count)
+            if [ "$started" -gt 0 ]; then echo "already started after $t UTC"; continue; fi
+            gh api -X POST "repos/$REPO/actions/workflows/forecast.yml/dispatches" -f ref=main && echo "forecast started"
+          done
