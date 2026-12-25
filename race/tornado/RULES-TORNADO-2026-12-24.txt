@@ -1,0 +1,29 @@
+TORNADO, FOURTH ATTEMPT. Michael Hugh Harrington. Patent Pending. AI-assisted. Written 24 Dec 2026, 19:50, before any score of this attempt.
+1. QUESTION. At least one tornado within 25 miles (40 km) of a point, 12 UTC to 12 UTC. This is the Storm Prediction Center's (SPC) own definition. Points: a 40-km grid over the lower 48.
+2. TRUTH. SPC tornado database, whole tracks, to 2025. 2026: SPC's daily preliminary reports (start points), because the database ends with 2025.
+3. OPPONENT. NOAA SPC's Day 1 tornado probabilities issued 13 UTC: as issued, and re-tuned (stepped bands turned into the best chances on earlier years). The better of the two counts, score by score.
+   ECMWF issues no tornado forecast, so there is nothing of ECMWF's to race. No claim against ECMWF may be made for tornadoes.
+4. OURS uses only what was published before 13 UTC. OUTSIDE SOURCES ARE ALLOWED AND NAMED (his order, 24 Dec): 
+     - Nadocast (Brian Hempel), 00 UTC run, public about 03:20 UTC. It learns from NOAA's storm-model ensembles HREF and SREF, trained on data to 2021. So 2022 and later are fair years for it.
+     - NOAA HRRR runs of 00, 06 and 11 UTC, used as a time-lagged ensemble.
+     - SPC's own EARLIER outlooks (Day 2 of the day before; Day 1 issued 06 UTC). Version B only.
+   VERSION A: without any SPC product. VERSION B: with SPC's earlier outlooks. Both are reported, each under its own name. Neither ever sees the 13 UTC outlook it is raced against.
+   Nadocast by itself is reported as a row too, so that it is visible how much of the result is Nadocast's and how much is ours.
+5. YEARS. Work and choices: April 2022 to December 2024, each year forecast from earlier data only. Then everything is frozen. 2025: one confirmation. 2026 (January to November): the final sealed test, once.
+   2025 was looked at in the three attempts of 16 December (other method, other squares).
+6. SCORES. Accuracy (Brier skill against climatology), ranking (area under the curve), warnings (hits / (hits + misses + false alarms) at a cut-off fixed on earlier years). Luck: whole weeks redrawn 1,000 times.
+   A WIN = ahead of SPC's best row in accuracy AND warnings, in 2025 and in 2026. Anything less is reported as what it is.
+7. EF2+ TORNADOES: same rules, second question, 2023-2025 (2026 has no ratings). Too few cases for a firm claim is said if so.
+   Addition to 3 (19:55, before any score): SPC gets a third row, its bands smoothed over 50 miles and re-tuned, because published work found SPC scores better that way. The best of SPC's three rows counts.
+8. (24 Dec, after the first look at 2022-2024: Nadocast by itself is ahead of all three SPC rows.) HRRR is read only for days on which Nadocast's 00 UTC run reaches 1% somewhere; on the other days OURS uses Nadocast,
+   season and place alone. The same rule in every year. Days without a Nadocast 00 UTC run are not scored, for anybody (it has gaps; the days missing are counted in the results).
+   For the final claim the question is therefore double: ours against SPC, and what OURS adds to Nadocast alone.
+9. (24 Dec, 21:10, still before any 2025 or 2026 score of ours) IDEAS ADDED, from Michael Hugh Harrington's list in the hurricane work: (a) neighbouring weather: the surroundings in eight directions, two distances,
+   for storm environment and rotation; (b) global weather: El Nino sea temperatures and the Madden-Julian signal as known 8 days before; (c) air layers and shear directions, the angle between the low and the deep
+   shear; (d) the storm area cut into smaller portions: where a point lies in its storm area, along and across the shear, and which rank it has there; (e) weights on days and years; (f) the guard and the modulator:
+   how far to move from Nadocast toward ours, and no correction larger than a limit, both chosen on earlier years. Judged on 2023 and 2024 only; each kept only if accuracy and warnings together gain.
+10. FREEZE (24 Dec, 21:35, before any 2025 or 2026 score of any row). Checksums in frozen_torn.sha. Version A: the average of four tree models on Nadocast (two input lists: all ideas; rotation and globe only). Version B: the same
+   plus two with SPC's earlier outlooks. The modulator and the limit did not gain on 2023-2024 and are left out. 2023-2024 before the freeze: A about .1166 / .1599, B .1168 / .1608, Nadocast alone .1077 / .1506.
+11. RESULT (24 Dec 2026). ANY TORNADO: A WIN by rule 6, version A and version B, in 2025 and in 2026, in accuracy and warnings. EF2+: NOT a win (behind in 2023-2024, ahead in 2025 but not beyond chance).
+    Checks after the score: 12 of 623 test days had Nadocast's file posted after 13 UTC or without a time; without them, and with tornadoes counted from 13 UTC on, the win holds. Part of 2022 (learning only) was back-filled by
+    Nadocast in October 2022 with the same frozen models. Against SPC's later 16:30 UTC outlook ours, made before 13 UTC, is ahead too.

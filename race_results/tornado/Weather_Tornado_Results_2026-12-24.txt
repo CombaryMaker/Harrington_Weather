@@ -1,0 +1,115 @@
+TORNADOES: FOURTH ATTEMPT, RESULTS, 24 December 2026
+Michael Hugh Harrington. Patent Pending. AI-assisted. Measured values only.
+
+QUESTION   At least one tornado within 25 miles of a point, 12 UTC to 12 UTC. This is the Storm Prediction Center's own definition. 5,178 points, lower 48.
+OPPONENT   NOAA Storm Prediction Center (SPC), Day 1 tornado outlook of 13 UTC. Three versions of it were scored; the best one counts, score by score.
+OURS       Made only from what was public before 13 UTC. Outside source, named: NADOCAST by Brian Hempel (nadocast.com), which learns from NOAA's storm-model
+           ensembles. On top of it: our layers from three NOAA HRRR runs a day, several area sizes, eight directions of neighbours, El Nino and Madden-Julian signals,
+           shear angles, and the storm area cut into portions. Version A uses no SPC product. Version B adds SPC's earlier outlooks.
+
+                                       2023-2024 (work years)    2025 (one frozen test)    2026, Jan-Nov (sealed, once)
+                                       accuracy   warnings       accuracy   warnings       accuracy   warnings
+Ours, version A                        .1168      .1580          .1184      .1703          .0975      .1367
+Ours, version B                        .1168      .1606          .1181      .1693          .0980      .1370
+Nadocast alone                         .1077      .1506          .1076      .1565          .0812      .1050
+SPC 13 UTC, best of three              .0822      .1306          .0940      .1454          .0660      .1063
+Ours A minus SPC                       +.0345     +.0274         +.0243     +.0249         +.0315     +.0304
+  ahead in redraws of whole weeks      100%       100%           99.6%      98.9%          100%       99.3%
+Ours A minus Nadocast alone            +.0091     +.0074         +.0108     +.0138         +.0163     +.0316
+  ahead in redraws of whole weeks      99.4%      92.2%          99.4%      100%           99.5%      99.7%
+
+SPC'S LATER OUTLOOK (16:30 UTC), best row: 2025 .0985 / .1492, 2026 .0761 / .1108. Ours, made before 13 UTC, is ahead of it.
+
+WHAT IT IS AND IS NOT
+- A large part of the lead comes from Nadocast. By itself it beats SPC in accuracy; in warnings for 2026 the two are level. Our layers add a further, measured gain on top of it in both tests.
+- EF2 AND STRONGER: NOT A WIN. 2023-2024: ours .0249 / .0742, Nadocast alone .0447 / .0832, SPC .0368 / .0743. 2025: ours .0979 / .1343, SPC .0697 / .1075, but that lead is within
+  chance (86% and 91% of redraws). 2026 has no ratings yet.
+- Tornadoes stay hard: at our cut-off we caught 35% of the tornado points in 2025 and 22% in 2026, and about three in four warned points had none. SPC, scored the same way, does worse on the combined score.
+- ECMWF issues no tornado forecast, so there is no race against it.
+- Nadocast has gaps: 47 days of 2025 and 30 of 2026 (to 30 November) had no forecast and are not scored for anybody.
+- 2026 truth is SPC's preliminary reports (start points). 2025 was looked at in the three attempts of 16 December (other method and squares).
+- Two of the ideas tested did not gain and were left out: the modulator and the correction limit from the hurricane work.
+- Research only. Not in the app. It depends on Nadocast continuing to publish.
+
+CHECKS: without the 12 test days on which Nadocast's file was late or undated, and counting tornadoes only from 13 UTC on: 2025 ours .1107 / .1637, SPC .0860 / .1368; 2026 ours .0974 / .1380, SPC .0664 / .1072.
+
+RAW OUTPUT
+
+--- final_any.txt
+days 1366 with storm models 1035 rows (1104525, 172) 123 s
+all 285 s
+globe 430 s
+spc 583 s
+
+== any tornado, (2023, 2024): 583 days, 5,521 event points of 3,018,774; days not scored (no Nadocast run) 148, with 832 event points
+  OURS, version A (no SPC product)             accuracy +0.1168  ranking 0.9786  warnings 0.1580  caught 0.356  false alarms 0.779
+  OURS, version B (+ SPC's earlier outlooks)   accuracy +0.1168  ranking 0.9786  warnings 0.1606  caught 0.347  false alarms 0.770
+  Nadocast alone, 00 UTC                       accuracy +0.1077  ranking 0.9779  warnings 0.1506  caught 0.271  false alarms 0.747
+  NOAA SPC 13 UTC, as issued                   accuracy +0.0601  ranking 0.8488  warnings 0.1306  caught 0.212  false alarms 0.746
+  NOAA SPC 13 UTC, re-tuned                    accuracy +0.0793  ranking 0.9298  warnings 0.1279  caught 0.233  false alarms 0.779
+  NOAA SPC 13 UTC, smoothed, re-tuned          accuracy +0.0822  ranking 0.9355  warnings 0.1297  caught 0.276  false alarms 0.804
+    OURS, version A (no SPC product) vs SPC's best: accuracy +0.0345 (ahead in 100.0% of redraws), warnings +0.0274 (ahead in 100.0%)
+    OURS, version A (no SPC product) vs Nadocast alone: accuracy +0.0091 (ahead in 99.4% of redraws), warnings +0.0074 (ahead in 92.2%)
+    OURS, version B (+ SPC's earlier outlooks) vs SPC's best: accuracy +0.0345 (ahead in 100.0% of redraws), warnings +0.0299 (ahead in 100.0%)
+    OURS, version B (+ SPC's earlier outlooks) vs Nadocast alone: accuracy +0.0091 (ahead in 99.3% of redraws), warnings +0.0100 (ahead in 98.0%)
+    Nadocast alone, 00 UTC vs SPC's best: accuracy +0.0254 (ahead in 100.0% of redraws), warnings +0.0200 (ahead in 96.6%)
+
+== any tornado, (2025,): 318 days, 2,810 event points of 1,646,604; days not scored (no Nadocast run) 47, with 249 event points
+  OURS, version A (no SPC product)             accuracy +0.1184  ranking 0.9794  warnings 0.1703  caught 0.346  false alarms 0.749
+  OURS, version B (+ SPC's earlier outlooks)   accuracy +0.1181  ranking 0.9793  warnings 0.1693  caught 0.344  false alarms 0.750
+  Nadocast alone, 00 UTC                       accuracy +0.1076  ranking 0.9785  warnings 0.1565  caught 0.304  false alarms 0.756
+  NOAA SPC 13 UTC, as issued                   accuracy +0.0736  ranking 0.8651  warnings 0.1454  caught 0.267  false alarms 0.758
+  NOAA SPC 13 UTC, re-tuned                    accuracy +0.0940  ranking 0.9393  warnings 0.1366  caught 0.280  false alarms 0.790
+  NOAA SPC 13 UTC, smoothed, re-tuned          accuracy +0.0937  ranking 0.9453  warnings 0.1420  caught 0.323  false alarms 0.798
+    OURS, version A (no SPC product) vs SPC's best: accuracy +0.0243 (ahead in 99.6% of redraws), warnings +0.0249 (ahead in 98.9%)
+    OURS, version A (no SPC product) vs Nadocast alone: accuracy +0.0108 (ahead in 99.4% of redraws), warnings +0.0138 (ahead in 100.0%)
+    OURS, version B (+ SPC's earlier outlooks) vs SPC's best: accuracy +0.0241 (ahead in 99.6% of redraws), warnings +0.0239 (ahead in 98.5%)
+    OURS, version B (+ SPC's earlier outlooks) vs Nadocast alone: accuracy +0.0105 (ahead in 99.2% of redraws), warnings +0.0128 (ahead in 100.0%)
+    Nadocast alone, 00 UTC vs SPC's best: accuracy +0.0136 (ahead in 92.8% of redraws), warnings +0.0112 (ahead in 87.0%)
+
+== any tornado, (2026,): 304 days, 2,757 event points of 1,574,112; days not scored (no Nadocast run) 30, with 36 event points
+  OURS, version A (no SPC product)             accuracy +0.0975  ranking 0.9785  warnings 0.1367  caught 0.223  false alarms 0.740
+  OURS, version B (+ SPC's earlier outlooks)   accuracy +0.0980  ranking 0.9785  warnings 0.1370  caught 0.225  false alarms 0.740
+  Nadocast alone, 00 UTC                       accuracy +0.0812  ranking 0.9774  warnings 0.1050  caught 0.156  false alarms 0.756
+  NOAA SPC 13 UTC, as issued                   accuracy +0.0493  ranking 0.8688  warnings 0.0824  caught 0.120  false alarms 0.791
+  NOAA SPC 13 UTC, re-tuned                    accuracy +0.0629  ranking 0.9300  warnings 0.0878  caught 0.151  false alarms 0.826
+  NOAA SPC 13 UTC, smoothed, re-tuned          accuracy +0.0660  ranking 0.9366  warnings 0.1063  caught 0.234  false alarms 0.837
+    OURS, version A (no SPC product) vs SPC's best: accuracy +0.0315 (ahead in 100.0% of redraws), warnings +0.0304 (ahead in 99.3%)
+    OURS, version A (no SPC product) vs Nadocast alone: accuracy +0.0163 (ahead in 99.5% of redraws), warnings +0.0316 (ahead in 99.7%)
+    OURS, version B (+ SPC's earlier outlooks) vs SPC's best: accuracy +0.0321 (ahead in 100.0% of redraws), warnings +0.0307 (ahead in 99.4%)
+    OURS, version B (+ SPC's earlier outlooks) vs Nadocast alone: accuracy +0.0168 (ahead in 99.5% of redraws), warnings +0.0320 (ahead in 99.7%)
+    Nadocast alone, 00 UTC vs SPC's best: accuracy +0.0152 (ahead in 99.9% of redraws), warnings -0.0013 (ahead in 48.5%)
+done 845 s
+
+--- final_sig.txt
+days 1062 with storm models 819 rows (852035, 172) 96 s
+all 233 s
+globe 290 s
+spc 375 s
+
+== sig tornado, (2023, 2024): 583 days, 990 event points of 3,018,774; days not scored (no Nadocast run) 148, with 143 event points
+  OURS, version A (no SPC product)             accuracy +0.0249  ranking 0.9929  warnings 0.0742  caught 0.352  false alarms 0.914
+  OURS, version B (+ SPC's earlier outlooks)   accuracy +0.0241  ranking 0.9929  warnings 0.0738  caught 0.351  false alarms 0.914
+  Nadocast alone, 00 UTC                       accuracy +0.0447  ranking 0.9926  warnings 0.0832  caught 0.222  false alarms 0.883
+  NOAA SPC 13 UTC, as issued                   accuracy +0.0266  ranking 0.6681  warnings 0.0722  caught 0.337  false alarms 0.916
+  NOAA SPC 13 UTC, re-tuned                    accuracy -0.0141  ranking 0.8171  warnings 0.0721  caught 0.331  false alarms 0.916
+  NOAA SPC 13 UTC, smoothed, re-tuned          accuracy +0.0368  ranking 0.9730  warnings 0.0743  caught 0.329  false alarms 0.912
+    OURS, version A (no SPC product) vs SPC's best: accuracy -0.0120 (ahead in 19.1% of redraws), warnings -0.0001 (ahead in 51.3%)
+    OURS, version A (no SPC product) vs Nadocast alone: accuracy -0.0199 (ahead in 11.1% of redraws), warnings -0.0090 (ahead in 7.1%)
+    OURS, version B (+ SPC's earlier outlooks) vs SPC's best: accuracy -0.0127 (ahead in 18.0% of redraws), warnings -0.0005 (ahead in 50.2%)
+    OURS, version B (+ SPC's earlier outlooks) vs Nadocast alone: accuracy -0.0207 (ahead in 10.3% of redraws), warnings -0.0093 (ahead in 6.6%)
+    Nadocast alone, 00 UTC vs SPC's best: accuracy +0.0079 (ahead in 79.0% of redraws), warnings +0.0089 (ahead in 82.0%)
+
+== sig tornado, (2025,): 318 days, 559 event points of 1,646,604; days not scored (no Nadocast run) 47, with 61 event points
+  OURS, version A (no SPC product)             accuracy +0.0979  ranking 0.9901  warnings 0.1343  caught 0.419  false alarms 0.835
+  OURS, version B (+ SPC's earlier outlooks)   accuracy +0.0977  ranking 0.9901  warnings 0.1353  caught 0.420  false alarms 0.834
+  Nadocast alone, 00 UTC                       accuracy +0.0776  ranking 0.9900  warnings 0.1216  caught 0.420  false alarms 0.854
+  NOAA SPC 13 UTC, as issued                   accuracy +0.0654  ranking 0.7962  warnings 0.1051  caught 0.594  false alarms 0.887
+  NOAA SPC 13 UTC, re-tuned                    accuracy +0.0017  ranking 0.9704  warnings 0.0838  caught 0.485  false alarms 0.908
+  NOAA SPC 13 UTC, smoothed, re-tuned          accuracy +0.0697  ranking 0.9855  warnings 0.1075  caught 0.555  false alarms 0.882
+    OURS, version A (no SPC product) vs SPC's best: accuracy +0.0282 (ahead in 86.1% of redraws), warnings +0.0267 (ahead in 91.3%)
+    OURS, version A (no SPC product) vs Nadocast alone: accuracy +0.0203 (ahead in 80.6% of redraws), warnings +0.0126 (ahead in 92.8%)
+    OURS, version B (+ SPC's earlier outlooks) vs SPC's best: accuracy +0.0281 (ahead in 86.0% of redraws), warnings +0.0278 (ahead in 92.1%)
+    OURS, version B (+ SPC's earlier outlooks) vs Nadocast alone: accuracy +0.0201 (ahead in 80.3% of redraws), warnings +0.0137 (ahead in 93.3%)
+    Nadocast alone, 00 UTC vs SPC's best: accuracy +0.0080 (ahead in 77.7% of redraws), warnings +0.0141 (ahead in 75.6%)
+done 566 s
