@@ -4,7 +4,7 @@
 # Usage: python3 validate_data.py <incoming folder> <data folder>
 import json, os, re, shutil, sys
 
-CATS = {'fog', 'snow', 'rain', 'wind', 'hail', 'thunder', 'heat', 'humid', 'cold', 'ice'}
+CATS = {'tornado', 'fog', 'snow', 'rain', 'wind', 'hail', 'thunder', 'heat', 'humid', 'cold', 'ice'}
 MAX_BYTES = 8_000_000; MAX_CELLS = 60_000
 ISO = re.compile(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$'); DAY = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 
@@ -83,7 +83,7 @@ def pop(src, dst):
         if len(q['p']) != n or not all(type(x) is int and -1 <= x <= 100 for x in q['p']): raise ValueError('bad values')
     shutil.copyfile(f, os.path.join(dst, 'noaa_pop.json')); print('NOAA chance of rain accepted:', len(d['periods']), 'periods')
 
-FINE = {'fog', 'snow', 'rain'} | {c + k for c in ('snow', 'rain', 'cold', 'heat', 'humid') for k in '2345'}
+FINE = {'fog', 'snow', 'rain', 'tornado'} | {c + k for c in ('snow', 'rain', 'cold', 'heat', 'humid') for k in '2345'}
 def fine(src, dst):
     """the small cells: whole numbers only, one per map cell"""
     f = os.path.join(src, 'harrington_fine.json')

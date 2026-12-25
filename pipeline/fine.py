@@ -7,7 +7,7 @@ def main(indir, outdir, run_time, data):
     n = len(json.load(open(os.path.join(data, 'pop_cells.json')))); sets = {}
     land = {r['sid'] for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'race', 'cells', 'stations.csv'))) if r['land'] == '1'}   # tested on land only
     for fn in sorted(glob.glob(os.path.join(indir, '*.csv'))):
-        m = re.fullmatch(r'((fog|snow|rain|cold|heat|humid)[2-5]?)_(\d{4}-\d{2}-\d{2})\.csv', os.path.basename(fn))
+        m = re.fullmatch(r'((fog|snow|rain|cold|heat|humid|tornado)[2-5]?)_(\d{4}-\d{2}-\d{2})\.csv', os.path.basename(fn))
         if not m: continue
         p = [-1] * n
         for r in csv.DictReader(open(fn)):

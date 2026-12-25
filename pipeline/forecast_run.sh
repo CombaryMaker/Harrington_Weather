@@ -37,6 +37,10 @@ while read -r cat day <&3; do
         touch "$h/fetched"
       fi
       ( cd "work_fc/storm_$day/$cat" && $PY "$R/pipeline/live_storm.py" "$cat" "$day" "$R/models/$cat.joblib" "$R/out/${cat}_$day.csv" ) || echo "$cat: no forecast made" ;;
+    tornado)                                      # since 25 Dec 2026: HRRR runs of 00, 06 and 11 UTC and SPC's early outlook (race/tornado, version L)
+      mkdir -p out/fine
+      timeout 900 $PY pipeline/torn_live.py "$day" models/tornado.joblib race/cells/stations.csv out/tornado.tmp out/fine/tornado.tmp \
+        && mv out/tornado.tmp "out/tornado_$day.csv" && mv out/fine/tornado.tmp "out/fine/tornado_$day.csv" || echo "tornado: no forecast made" ;;
     thunder|humid|cold|ice)
       case "$cat" in thunder|humid) set5=pm ;; *) set5=night ;; esac
       w="work_fc/five_${set5}_$day"; mkdir -p "$w" && cp race/five/stations.csv "$w/"

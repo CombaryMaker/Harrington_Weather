@@ -1,2 +1,3 @@
 Nadocast tornado forecasts and the ideas behind them: Brian Hempel, https://github.com/brianhempel/nadocast and http://data.nadocast.com. None of its code is copied here; its published forecasts are an input.
 NOAA HRRR, NOAA Storm Prediction Center outlooks, tornado database and daily reports: U.S. government data.
+Version L, the one in the app (live1.py, live2.py), does not use Nadocast.

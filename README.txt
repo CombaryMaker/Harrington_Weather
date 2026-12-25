@@ -12,11 +12,12 @@ Harrington forecasts are used where they beat NOAA's own guidance in blind tests
 dense fog, snow, heavy rain, severe thunderstorm wind and hail one inch and larger, and, added on 22 December 2026,
 afternoon thunderstorms, dangerous heat (heat index of 100 F or more) and high humidity (dew point of 70 F or more),
 each from May to September, and freezing rain and dangerous cold (wind chill of 0 F or lower), each from October to
-April. Each forecast is issued only in the months it was raced in. Tornadoes and hurricanes use NOAA's forecasts (Storm
-Prediction Center, National Hurricane Center); fire weather uses NOAA's alerts. Until a Harrington forecast is
+April. Each forecast is issued only in the months it was raced in. Since 25 December 2026 tornadoes too: ours uses the Storm
+Prediction Center's early outlook (06 UTC) as one input and was ahead of the Center's 13 UTC outlook in 2025 and in January to
+November 2026 (race/tornado, race_results/tornado). Hurricanes use NOAA's forecasts (National Hurricane Center); fire weather uses NOAA's alerts. Until a Harrington forecast is
 published, and outside its months, the app shows NOAA for that category and says so. NOAA issues no forecast of a dew
 point of 70 F or more, so the humidity layer shows the Harrington forecast or nothing. Active National Weather Service
-warnings stay on the map in either mode.
+warnings (for tornadoes the watches too) stay on the map in either mode.
 
 This app is not made or endorsed by NOAA. For warnings that affect your safety, follow your local National Weather Service office.
 
@@ -57,7 +58,7 @@ app.js, app.css, index.html, vendor/   The app. vendor/ holds the MapLibre map l
 models/     The frozen models, their SHA-256 and their freeze logs. Each freeze also checks that the live code gives the same forecasts
             as the race model on 2025 days.
 .github/workflows/train.yml, train_storm.yml, storm_inputs.yml   one-time freezes and input downloads (run by hand).
-.github/workflows/forecast.yml  daily forecasts: hail and wind after NOAA's HRRR 11 UTC run (about 12:30 UTC);
+.github/workflows/forecast.yml  daily forecasts: hail, wind and tornadoes (pipeline/torn_live.py) after NOAA's HRRR 11 UTC run (about 12:30 UTC);
                                 thunderstorms, heat and humidity after the 12 UTC run (about 13:15 UTC), May to
                                 September; fog, rain, snow, freezing rain and cold after the 18 UTC run (about
                                 19:30 UTC), the last three October to April.

@@ -22,6 +22,7 @@ WINDOWS = {
     'rain': (24, 30),   # 00-06 UTC (6 pm to midnight Central): half an inch of rain or more
     'wind': (12, 36),   # 12 UTC to 12 UTC: severe thunderstorm wind in the 2.5-degree area
     'hail': (12, 36),   # 12 UTC to 12 UTC: hail one inch and larger in the 2.5-degree area
+    'tornado': (12, 36),  # 12 UTC to 12 UTC: a tornado within 25 miles of the middle of the cell
     'thunder': (18, 24),  # 18-00 UTC (noon to 6 pm Central): thunder reported at or near the station
     'heat': (18, 24),     # 18-00 UTC: heat index of 100 F or more
     'humid': (18, 24),    # 18-00 UTC: dew point of 70 F or more
@@ -65,9 +66,9 @@ def main(indir, outdir, run_time, published=None):
         rows = list(csv.DictReader(open(fn)))
         if not rows: continue
         cats[cat] = window(cat, day); days.append(str(day))
-        cells = area_cells(rows) if 'lat0' in rows[0] else station_cells(rows)
+        cells = {r['cell']: float(r['p']) for r in rows} if 'cell' in rows[0] else area_cells(rows) if 'lat0' in rows[0] else station_cells(rows)
         for c, p in cells.items():
-            if not (0.10 <= p <= 1.0): continue  # the app shows nothing below a 10% chance
+            if not ((0.02 if cat == 'tornado' else 0.10) <= p <= 1.0): continue  # the app shows nothing below a 10% chance (tornado: 2%, as NOAA's outlook)
             ring = [(round(lng, 4), round(lat, 4)) for lat, lng in h3.cell_to_boundary(c)]; ring.append(ring[0])
             feats.append({'type': 'Feature', 'geometry': {'type': 'Polygon', 'coordinates': [ring]},
                           'properties': {'cat': cat, 'p': round(p, 3)}})

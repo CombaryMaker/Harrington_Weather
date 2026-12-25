@@ -27,3 +27,13 @@ TORNADO, FOURTH ATTEMPT. Michael Hugh Harrington. Patent Pending. AI-assisted. W
 11. RESULT (24 Dec 2026). ANY TORNADO: A WIN by rule 6, version A and version B, in 2025 and in 2026, in accuracy and warnings. EF2+: NOT a win (behind in 2023-2024, ahead in 2025 but not beyond chance).
     Checks after the score: 12 of 623 test days had Nadocast's file posted after 13 UTC or without a time; without them, and with tornadoes counted from 13 UTC on, the win holds. Part of 2022 (learning only) was back-filled by
     Nadocast in October 2022 with the same frozen models. Against SPC's later 16:30 UTC outlook ours, made before 13 UTC, is ahead too.
+12. (24 Dec, 22:10) CORRECTION: Nadocast's archive ends on 3 November 2026. 27 of the 30 days without a run in 2026 are 4 to 30 November. The 2026 test therefore covers 1 January to 3 November. Versions A and B cannot be run live.
+13. (24 Dec, 22:15, before any score) VERSION L, FOR THE APP, only from sources that are published every day: NOAA HRRR runs of 00, 06 and 11 UTC, SPC's outlook of 06 UTC and its Day 2 outlook of the day before, place, season, and the
+    global signals. No Nadocast anywhere, also not in learning. Learning from 2019. HRRR is read on days on which SPC's 06 UTC outlook has a tornado area; on other days the version gives the long-term chance re-tuned for such days, and
+    the map shows nothing. Every day of the year is scored, also days without Nadocast. Work years 2023 and 2024; one version is then frozen and scored on 2025 and on 1 January to 30 November 2026. These two are a SECOND look
+    (versions A and B were scored on them), with a new method. It goes on the map only if it is ahead of SPC's best row of 13 UTC in accuracy AND warnings in both.
+    SPC'S EARLY OUTLOOK IS AN INPUT and is named as such on the map's information page.
+14. (25 Dec, 01:25) FREEZE OF VERSION L before any 2025 or 2026 score of it: all inputs except the global signals (El Nino, Madden-Julian), which did not help on 2023-2024 and could be late on a live day; average of two tree models,
+   200 rounds each, on top of SPC's 06 UTC outlook re-tuned. Checksums in frozen_L.sha. 2023-2024 before the freeze, accuracy / warnings: version L .1055 / .1513 (live_dev_2023_2024.txt), SPC 13 UTC best row .0816 / .1270.
+   From here one score on 2025 and on 1 January to 30 November 2026, whatever comes out.
+15. (25 Dec, 01:45) RESULT OF VERSION L: A WIN by rules 6 and 13, in 2025 (whole year) and in 2026 (1 January to 30 November), in accuracy and warnings (final_L.txt). It goes into the app.

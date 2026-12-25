@@ -1,0 +1,15 @@
+The app's tornado code (pipeline/torn_live.py) against the research code (race/tornado), 25 December 2026. Twelve days drawn at random from 2025 and 2026 (race/tornado/replay_app.py).
+Same model in both. "Fresh": the app's code downloaded NOAA's files again by itself; "stored": both read the stored files. Every input and every chance is identical.
+day | points in the trees same | largest input difference (relative) | inputs off by more than 0.1% | largest difference in the chance, stored inputs vs app | highest chance
+2025-02-06 fresh from NOAA | True | 0.00e+00 | 0 of 92592 | 0.00e+00 | 0.051
+2025-03-09 fresh from NOAA | True | 0.00e+00 | 0 of 63504 | 0.00e+00 | 0.066
+2025-06-13 fresh from NOAA | True | 0.00e+00 | 0 of 411840 | 0.00e+00 | 0.077
+2025-06-15 stored | True | 0.00e+00 | 0 of 418032 | 0.00e+00 | 0.073
+2025-08-03 stored | True | 0.00e+00 | 0 of 229680 | 0.00e+00 | 0.015
+2025-10-18 stored | True | 0.00e+00 | 0 of 210816 | 0.00e+00 | 0.186
+2025-12-01 stored | True | 0.00e+00 | 0 of 18720 | 0.00e+00 | 0.014
+2026-04-18 stored | True | 0.00e+00 | 0 of 169488 | 0.00e+00 | 0.023
+2026-05-06 stored | True | 0.00e+00 | 0 of 240912 | 0.00e+00 | 0.343
+2026-07-02 stored | True | 0.00e+00 | 0 of 295488 | 0.00e+00 | 0.092
+2026-07-04 stored | True | 0.00e+00 | 0 of 372096 | 0.00e+00 | 0.038
+2026-11-02 stored | True | 0.00e+00 | 0 of 155088 | 0.00e+00 | 0.116

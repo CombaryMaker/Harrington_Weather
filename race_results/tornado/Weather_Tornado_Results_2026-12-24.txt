@@ -1,4 +1,4 @@
-TORNADOES: FOURTH ATTEMPT, RESULTS, 24 December 2026
+TORNADOES: FOURTH ATTEMPT, RESULTS, 24 December 2026 (corrected and extended on 25 December: version L, the one in the app)
 Michael Hugh Harrington. Patent Pending. AI-assisted. Measured values only.
 
 QUESTION   At least one tornado within 25 miles of a point, 12 UTC to 12 UTC. This is the Storm Prediction Center's own definition. 5,178 points, lower 48.
@@ -7,7 +7,7 @@ OURS       Made only from what was public before 13 UTC. Outside source, named: 
            ensembles. On top of it: our layers from three NOAA HRRR runs a day, several area sizes, eight directions of neighbours, El Nino and Madden-Julian signals,
            shear angles, and the storm area cut into portions. Version A uses no SPC product. Version B adds SPC's earlier outlooks.
 
-                                       2023-2024 (work years)    2025 (one frozen test)    2026, Jan-Nov (sealed, once)
+                                       2023-2024 (work years)    2025 (one frozen test)    2026, 1 Jan-3 Nov (sealed, once)
                                        accuracy   warnings       accuracy   warnings       accuracy   warnings
 Ours, version A                        .1168      .1580          .1184      .1703          .0975      .1367
 Ours, version B                        .1168      .1606          .1181      .1693          .0980      .1370
@@ -26,14 +26,49 @@ WHAT IT IS AND IS NOT
   chance (86% and 91% of redraws). 2026 has no ratings yet.
 - Tornadoes stay hard: at our cut-off we caught 35% of the tornado points in 2025 and 22% in 2026, and about three in four warned points had none. SPC, scored the same way, does worse on the combined score.
 - ECMWF issues no tornado forecast, so there is no race against it.
-- Nadocast has gaps: 47 days of 2025 and 30 of 2026 (to 30 November) had no forecast and are not scored for anybody.
+- CORRECTION, 25 December: Nadocast's published archive ends on 3 November 2026. Of the 30 days of 2026 without a forecast, 27 are 4 to 30 November. The first issue of this file said "Jan-Nov";
+  the test of versions A and B covers 1 January to 3 November. 47 days of 2025 had no Nadocast forecast either. Days without one are not scored for anybody.
 - 2026 truth is SPC's preliminary reports (start points). 2025 was looked at in the three attempts of 16 December (other method and squares).
 - Two of the ideas tested did not gain and were left out: the modulator and the correction limit from the hurricane work.
-- Research only. Not in the app. It depends on Nadocast continuing to publish.
+- Versions A and B are research only: without Nadocast they cannot be run on a new day. Version L below can, and it is the one in the app.
 
 CHECKS: without the 12 test days on which Nadocast's file was late or undated, and counting tornadoes only from 13 UTC on: 2025 ours .1107 / .1637, SPC .0860 / .1368; 2026 ours .0974 / .1380, SPC .0664 / .1072.
 
+VERSION L, THE ONE IN THE APP (25 December 2026)
+Made only from sources published every day: NOAA HRRR runs of 00, 06 and 11 UTC with our layers (neighbours, shear angles, storm portions), place, season, and SPC'S OWN EARLIER OUTLOOKS (06 UTC the same day, Day 2 of the
+day before) as an input. No Nadocast anywhere. It is raced against SPC's next outlook, 13 UTC, which it never sees. Every day counts, also the days without Nadocast (so SPC's figures differ a little from the table above).
+
+                                       2023-2024 (work years)    2025 (whole year, once)   2026, 1 Jan-30 Nov (once)
+                                       accuracy   warnings       accuracy   warnings       accuracy   warnings
+Ours, version L                        .1055      .1513          .1140      .1624          .0852      .1270
+SPC 06 UTC, re-tuned (its start)       .0755      .1167          .0967      .1444          .0538      .0913
+SPC 13 UTC, best of three              .0816      .1270          .0986      .1518          .0649      .1065
+Ours L minus SPC 13 UTC                +.0239     +.0242         +.0154     +.0106         +.0203     +.0205
+  ahead in redraws of whole weeks      100%       100%           99.9%      95.5%          100%       99.8%
+- Ranking: 2025 .9567 against SPC's best .9478; 2026 .9480 against .9390.
+- At our cut-off version L caught 39% of the tornado points in 2025 and 25% in 2026; 78% and 79% of the warned points had none.
+- 2025 and 2026 had been scored once before with versions A and B, so this is a second look at those years with another method. Choices for version L were made on 2023 and 2024 only and frozen first (rule 14).
+- The app's version has the same recipe, learned on 2019 to 30 November 2026. The app's code gives exactly the research numbers on 12 days, three of them downloaded again from NOAA (REPLAY-app-code.txt).
+
 RAW OUTPUT
+
+--- final_L.txt
+rows (2263295, 151)
+baselines 138 s
+== any tornado, (2025,): 364 days, 3059 event points
+  SPC 06 UTC outlook, re-tuned (our start)       accuracy +0.0967 ranking 0.9448 warnings 0.1444 caught 0.339 false alarms 0.799
+  NOAA SPC 13 UTC, as issued                     accuracy +0.0755 ranking 0.8700 warnings 0.1518 caught 0.282 false alarms 0.752
+  NOAA SPC 13 UTC, re-tuned                      accuracy +0.0974 ranking 0.9419 warnings 0.1469 caught 0.282 false alarms 0.765
+  NOAA SPC 13 UTC, smoothed, re-tuned            accuracy +0.0986 ranking 0.9478 warnings 0.1439 caught 0.378 false alarms 0.812
+  OURS L                                         accuracy +0.1140 ranking 0.9567 warnings 0.1624 caught 0.385 false alarms 0.781
+    OURS L minus SPC's best: accuracy +0.0154 (99.9%), warnings +0.0106 (95.5%)
+== any tornado, (2026,): 334 days, 2793 event points
+  SPC 06 UTC outlook, re-tuned (our start)       accuracy +0.0538 ranking 0.9334 warnings 0.0913 caught 0.184 false alarms 0.847
+  NOAA SPC 13 UTC, as issued                     accuracy +0.0491 ranking 0.8700 warnings 0.0817 caught 0.118 false alarms 0.791
+  NOAA SPC 13 UTC, re-tuned                      accuracy +0.0612 ranking 0.9327 warnings 0.0779 caught 0.116 false alarms 0.809
+  NOAA SPC 13 UTC, smoothed, re-tuned            accuracy +0.0649 ranking 0.9390 warnings 0.1065 caught 0.262 false alarms 0.848
+  OURS L                                         accuracy +0.0852 ranking 0.9480 warnings 0.1270 caught 0.247 false alarms 0.793
+    OURS L minus SPC's best: accuracy +0.0203 (100.0%), warnings +0.0205 (99.8%)
 
 --- final_any.txt
 days 1366 with storm models 1035 rows (1104525, 172) 123 s
