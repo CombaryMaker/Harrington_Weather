@@ -45,12 +45,16 @@ sizes; "any" is any severe wind and "sig" is 65 kt and above. Wind has no "sig" 
 WHERE NOAA LEADS IN THESE TABLES (the main cases; each report gives its own)
 Hail two inches and larger: on 2.5-degree areas in the blind years SPC's raw hatching has the higher warning score
  (0.228 against 0.224). On 0.5-degree squares SPC leads accuracy in both periods and the warning score in the blind years.
-Severe wind: SPC leads significant wind (65 kt and above) and the 0.5-degree squares. On 2.5-degree areas the 2025
+Severe wind: SPC leads significant wind (65 kt and above) and the 0.5-degree squares (see severe_fine/ for the newer test). On 2.5-degree areas the 2025
  warning score is a tie (0.391).
 Heavy snow (0.25 inch melted): the warning score is a tie in the blind years (0.218 against 0.217) and NOAA's is higher
  in 2025 (0.237 against 0.195).
 Hit rate: SPC catches more areas for one-inch hail and for severe wind.
 Heavy rain: in 2025 MOS rescaled has a slightly lower false-alarm ratio (0.617 against 0.623).
+
+NEWER TEST, 25 DECEMBER 2026 (folder severe_fine/)
+Hail and wind on SPC's own terms (a report within 25 miles, points 24 miles apart), 2025 and January to November 2026: ours is ahead of
+SPC's 13 UTC outlook for 2-inch hail, any severe wind and 1-inch hail. It is not ahead for wind of 65 kt and above. Research only, not in the app.
 
 THE FIVE RACES OF 22 DECEMBER 2026 (folder five/)
 Afternoon thunderstorms, freezing rain, dangerous heat, high humidity and dangerous cold, raced the same way (learn

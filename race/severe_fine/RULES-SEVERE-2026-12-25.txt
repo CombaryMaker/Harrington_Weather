@@ -1,0 +1,22 @@
+RULES, WRITTEN BEFORE ANY SCORE (25 December 2026, 00:35 Central). Michael Hugh Harrington. Patent Pending. Measured values only.
+SEVERE HAIL AND WIND ON THE FINE GRID: hail of 2 inches and larger, wind of 65 knots and higher, any severe wind (and hail of 1 inch and larger, for the record).
+Why: these are the scores on which NOAA's Storm Prediction Center (SPC) was still ahead of ours in the races of 15-16 December.
+1. FORECAST: chance of a report within 25 miles of a point, 12 to 12 UTC, 5,178 points 39 km (24 miles) apart in the lower 48 states. This is what SPC's own percentages mean. The December races counted reports inside
+   half-degree squares (about 35 miles). To close that question too, the frozen version is also scored on "a report in the point's own 24-mile cell", which is stricter, for every row alike.
+2. OPPONENT: SPC's outlook of 13 UTC in three rows: as issued; re-tuned on earlier years (its percentages, its hatched area, place and season); smoothed over 25 miles and re-tuned. The best of the three counts, for each score separately.
+   For the two significant events "as issued" is the hatched area for the warnings; it has no percentage of its own there, so accuracy uses the re-tuned rows.
+3. OURS uses only what is public before 13 UTC: NOAA HRRR runs of 00, 06 and 11 UTC (hail size, wind at 10 m, storm rotation, storm fuel, shear, layers), place, season, global signals. Two versions, both reported:
+   VERSION A without any SPC product. VERSION B also with SPC's EARLIER outlooks (06 UTC, and Day 2 of the day before), named as an input. Neither sees the 13 UTC outlook it is raced against.
+4. HRRR is read on days on which SPC's 06 UTC outlook has 15% or more for hail or wind somewhere (1,270 days). On other days version A gives place and season for such quiet days and version B the 06 UTC outlook re-tuned.
+   Knowing whether a day is active comes from SPC in both versions; this is said openly.
+5. YEARS: learning from 2019. Choices on 2023 and 2024, each forecast from earlier years only. Then one version is frozen and scored once on 2025 and once on 1 January to 30 November 2026.
+   65 knots is not scored in 2026: SPC's preliminary reports give no speed for 25,185 of 32,350 wind reports. 2025 has NOAA's final record with speeds.
+   2025 was looked at in December with another method on other squares.
+6. SCORES: accuracy (Brier skill against climatology 1995-2017), ranking, warnings (cut-off fixed on earlier years). Luck: whole weeks redrawn 1,000 times. A WIN = ahead of SPC's best row in accuracy AND warnings in every test year.
+7. FREEZE (25 December, before any 2025 or 2026 score of these versions): all inputs, two tree models averaged, 300 rounds each, learning on every second point; the same for all four questions. MAIN CLAIM: version B.
+   Version A (no SPC product) is reported beside it. Checksums in frozen_severe.sha. 2023-2024 before the freeze: s_dev_2023_2024.txt.
+8. (25 December) After the 2-inch hail scores had been printed, the run stopped in the second question of rule 1 (own 24-mile cell) because sfeats.py did not load the cell truth. Only that loading and the order of saving were changed;
+   the model, the settings and the cut-offs were not. The first run's output is kept (s_final_first_run.txt), and 2-inch hail is run again with the same result expected.
+9. (25 December) RESULT 65 KNOTS, 2025: NOT A WIN. The machine ran out of memory after it, so the other questions run one per process; same code, same settings.
+10. (25 December) RESULTS: 2-inch hail, any severe wind and 1-inch hail: WINS by rule 6 in 2025 and in 2026, also on the own 24-mile cells. 65 knots: NOT a win (2025). It is not adjusted on 2025; the next fair year is 2026,
+    once NOAA's final record with wind speeds is out.

@@ -2,7 +2,7 @@
 # Version L of race/tornado (rules 13-15): NOAA's HRRR runs of 00, 06 and 11 UTC, SPC's EARLY outlooks (06 UTC today, Day 2 of yesterday) as an input, place and season.
 # The input calculations are those of race/tornado (hrrr40.py, hfeats.py, ideas.py, live1.py), checked number by number against them (race_results/tornado/REPLAY-app-code.txt).
 # Usage: python torn_live.py <day> <models/tornado.joblib> <race/cells/stations.csv> <out csv for the large cells> <out csv for the small cells>
-import csv, io, os, sys, time, zipfile, warnings, datetime as dtm; from concurrent.futures import ThreadPoolExecutor
+import csv, hashlib, io, os, sys, time, zipfile, warnings, datetime as dtm; from concurrent.futures import ThreadPoolExecutor
 import numpy as np, joblib, requests, eccodes, pyproj, shapefile, shapely, shapely.geometry as sg
 from scipy.ndimage import gaussian_filter, maximum_filter, convolve
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from plain_trees import raw
@@ -117,8 +117,12 @@ P_ = pyproj.Proj(proj='lcc', lat_1=38.5, lat_2=38.5, lat_0=38.5, lon_0=-97.5, R=
 def at(M, z, lat, lon):
     """the forecast between its points: from the (up to four) points around a place, by distance; nothing farther than 45 km from every point"""
     from scipy.spatial import cKDTree; dist, k = cKDTree(np.c_[P_(M['lon'], M['lat'])]).query(np.c_[P_(lon, lat)], k=4); w = np.maximum(1 - dist / 55000, 0) ** 2 + 1e-9 * (dist < 45000); ok = dist[:, 0] < 45000; p = np.where(ok, 1 / (1 + np.exp(-(w * z[k]).sum(1) / np.maximum(w.sum(1), 1e-12))), 0); return p
+def load(model):
+    """the model file must match the SHA-256 recorded beside it when it was frozen, or it is not loaded"""
+    if hashlib.sha256(open(model, 'rb').read()).hexdigest() != open(model + '.sha256').read().split()[0].lower(): raise SystemExit('the model file does not match its recorded SHA-256; not loading it')
+    return joblib.load(model)
 def main(day, model, cells, big, small):
-    import h3; d = dtm.date.fromisoformat(day); y = d - dtm.timedelta(1); M = joblib.load(model); A = 'https://www.spc.noaa.gov/products/outlook/archive/'; d1 = outlook(get(f'{A}{d.year}/day1otlk_{d:%Y%m%d}_1200-shp.zip'), M['lat'], M['lon'])
+    import h3; d = dtm.date.fromisoformat(day); y = d - dtm.timedelta(1); M = load(model); A = 'https://www.spc.noaa.gov/products/outlook/archive/'; d1 = outlook(get(f'{A}{d.year}/day1otlk_{d:%Y%m%d}_1200-shp.zip'), M['lat'], M['lon'])
     if d1 is None: raise SystemExit("SPC's 06 UTC outlook is not there yet")
     d2 = outlook(get(f'{A}{y.year}/day2otlk_{y:%Y%m%d}_1730-shp.zip'), M['lat'], M['lon']); z = forecast(M, d, d1, d2); R = list(csv.DictReader(open(cells))); p = at(M, z, np.array([float(r['lat']) for r in R]), np.array([float(r['lon']) for r in R])); os.makedirs(os.path.dirname(small) or '.', exist_ok=True)
     with open(small, 'w') as f: f.write('sid,p\n' + ''.join(f"{r['sid']},{v:.5f}\n" for r, v in zip(R, p)))

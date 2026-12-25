@@ -1,0 +1,161 @@
+rows (1654814, 300) learning 826877 33 s
+sighail A 343 s
+sighail B 558 s
+== sighail, (2023, 2024): 729 days, 4166 event points
+  SPC 06 UTC outlook, re-tuned (start of version B)  accuracy +0.0440 ranking 0.9775 warnings 0.0876 caught 0.343 false alarms 0.895
+  NOAA SPC 13 UTC, hatched area as issued            accuracy -inf ranking 0.0000 warnings 0.0895 caught 0.435 false alarms 0.899
+  NOAA SPC 13 UTC, re-tuned                          accuracy +0.0429 ranking 0.9770 warnings 0.0910 caught 0.311 false alarms 0.886
+  NOAA SPC 13 UTC, smoothed, re-tuned                accuracy +0.0494 ranking 0.9813 warnings 0.0902 caught 0.357 false alarms 0.892
+  OURS A, 100 rounds                                 accuracy +0.0511 ranking 0.9680 warnings 0.0938 caught 0.266 false alarms 0.873
+  OURS A, 200 rounds                                 accuracy +0.0574 ranking 0.9691 warnings 0.1029 caught 0.253 false alarms 0.852
+  OURS A, 300 rounds                                 accuracy +0.0603 ranking 0.9698 warnings 0.1038 caught 0.273 false alarms 0.856
+  OURS B, 100 rounds                                 accuracy +0.0596 ranking 0.9824 warnings 0.1040 caught 0.364 false alarms 0.873
+  OURS B, 200 rounds                                 accuracy +0.0633 ranking 0.9837 warnings 0.1095 caught 0.391 false alarms 0.868
+  OURS B, 300 rounds                                 accuracy +0.0653 ranking 0.9844 warnings 0.1106 caught 0.396 false alarms 0.867
+    OURS A, 100 rounds minus SPC's best: accuracy +0.0017 (71.2%), warnings +0.0028 (69.7%)
+    OURS A, 200 rounds minus SPC's best: accuracy +0.0080 (99.1%), warnings +0.0118 (97.6%)
+    OURS A, 300 rounds minus SPC's best: accuracy +0.0110 (99.9%), warnings +0.0128 (98.3%)
+    OURS B, 100 rounds minus SPC's best: accuracy +0.0102 (99.4%), warnings +0.0129 (100.0%)
+    OURS B, 200 rounds minus SPC's best: accuracy +0.0139 (99.9%), warnings +0.0185 (100.0%)
+    OURS B, 300 rounds minus SPC's best: accuracy +0.0159 (100.0%), warnings +0.0196 (100.0%)
+== sighail, (2023,): 364 days, 2313 event points
+  SPC 06 UTC outlook, re-tuned (start of version B)  accuracy +0.0433 ranking 0.9764 warnings 0.0955 caught 0.267 false alarms 0.871
+  NOAA SPC 13 UTC, hatched area as issued            accuracy -inf ranking 0.0000 warnings 0.0983 caught 0.409 false alarms 0.885
+  NOAA SPC 13 UTC, re-tuned                          accuracy +0.0457 ranking 0.9770 warnings 0.1027 caught 0.246 false alarms 0.850
+  NOAA SPC 13 UTC, smoothed, re-tuned                accuracy +0.0520 ranking 0.9804 warnings 0.1041 caught 0.279 false alarms 0.858
+  OURS A, 100 rounds                                 accuracy +0.0499 ranking 0.9665 warnings 0.0957 caught 0.197 false alarms 0.843
+  OURS A, 200 rounds                                 accuracy +0.0575 ranking 0.9675 warnings 0.1040 caught 0.215 false alarms 0.832
+  OURS A, 300 rounds                                 accuracy +0.0605 ranking 0.9683 warnings 0.1055 caught 0.201 false alarms 0.818
+  OURS B, 100 rounds                                 accuracy +0.0642 ranking 0.9814 warnings 0.1148 caught 0.291 false alarms 0.841
+  OURS B, 200 rounds                                 accuracy +0.0680 ranking 0.9829 warnings 0.1222 caught 0.331 false alarms 0.838
+  OURS B, 300 rounds                                 accuracy +0.0703 ranking 0.9836 warnings 0.1243 caught 0.341 false alarms 0.836
+    OURS A, 100 rounds minus SPC's best: accuracy -0.0021 (22.6%), warnings -0.0084 (10.1%)
+    OURS A, 200 rounds minus SPC's best: accuracy +0.0055 (94.6%), warnings -0.0000 (50.8%)
+    OURS A, 300 rounds minus SPC's best: accuracy +0.0085 (98.8%), warnings +0.0014 (58.0%)
+    OURS B, 100 rounds minus SPC's best: accuracy +0.0122 (100.0%), warnings +0.0107 (99.6%)
+    OURS B, 200 rounds minus SPC's best: accuracy +0.0160 (100.0%), warnings +0.0181 (100.0%)
+    OURS B, 300 rounds minus SPC's best: accuracy +0.0183 (100.0%), warnings +0.0202 (100.0%)
+== sighail, (2024,): 365 days, 1853 event points
+  SPC 06 UTC outlook, re-tuned (start of version B)  accuracy +0.0450 ranking 0.9809 warnings 0.0824 caught 0.437 false alarms 0.908
+  NOAA SPC 13 UTC, hatched area as issued            accuracy -inf ranking 0.0000 warnings 0.0815 caught 0.466 false alarms 0.910
+  NOAA SPC 13 UTC, re-tuned                          accuracy +0.0395 ranking 0.9788 warnings 0.0836 caught 0.392 false alarms 0.904
+  NOAA SPC 13 UTC, smoothed, re-tuned                accuracy +0.0461 ranking 0.9827 warnings 0.0818 caught 0.453 false alarms 0.909
+  OURS A, 100 rounds                                 accuracy +0.0525 ranking 0.9706 warnings 0.0926 caught 0.351 false alarms 0.888
+  OURS A, 200 rounds                                 accuracy +0.0573 ranking 0.9719 warnings 0.1019 caught 0.302 false alarms 0.867
+  OURS A, 300 rounds                                 accuracy +0.0602 ranking 0.9724 warnings 0.1027 caught 0.363 false alarms 0.875
+  OURS B, 100 rounds                                 accuracy +0.0539 ranking 0.9857 warnings 0.0967 caught 0.454 false alarms 0.891
+  OURS B, 200 rounds                                 accuracy +0.0574 ranking 0.9862 warnings 0.1003 caught 0.466 false alarms 0.887
+  OURS B, 300 rounds                                 accuracy +0.0590 ranking 0.9865 warnings 0.1005 caught 0.464 false alarms 0.886
+    OURS A, 100 rounds minus SPC's best: accuracy +0.0064 (85.7%), warnings +0.0090 (92.3%)
+    OURS A, 200 rounds minus SPC's best: accuracy +0.0111 (96.1%), warnings +0.0183 (99.2%)
+    OURS A, 300 rounds minus SPC's best: accuracy +0.0141 (98.6%), warnings +0.0191 (99.9%)
+    OURS B, 100 rounds minus SPC's best: accuracy +0.0078 (87.3%), warnings +0.0131 (99.9%)
+    OURS B, 200 rounds minus SPC's best: accuracy +0.0113 (91.3%), warnings +0.0167 (99.9%)
+    OURS B, 300 rounds minus SPC's best: accuracy +0.0129 (92.8%), warnings +0.0169 (99.9%)
+sigwind A 862 s
+sigwind B 1067 s
+== sigwind, (2023, 2024): 729 days, 5943 event points
+  SPC 06 UTC outlook, re-tuned (start of version B)  accuracy +0.0503 ranking 0.9565 warnings 0.0941 caught 0.275 false alarms 0.875
+  NOAA SPC 13 UTC, hatched area as issued            accuracy -inf ranking 0.0000 warnings 0.0912 caught 0.216 false alarms 0.863
+  NOAA SPC 13 UTC, re-tuned                          accuracy +0.0519 ranking 0.9550 warnings 0.0945 caught 0.279 false alarms 0.875
+  NOAA SPC 13 UTC, smoothed, re-tuned                accuracy +0.0540 ranking 0.9601 warnings 0.0971 caught 0.294 false alarms 0.873
+  OURS A, 100 rounds                                 accuracy +0.0475 ranking 0.9377 warnings 0.0919 caught 0.210 false alarms 0.859
+  OURS A, 200 rounds                                 accuracy +0.0525 ranking 0.9388 warnings 0.0936 caught 0.187 false alarms 0.842
+  OURS A, 300 rounds                                 accuracy +0.0540 ranking 0.9393 warnings 0.0949 caught 0.198 false alarms 0.846
+  OURS B, 100 rounds                                 accuracy +0.0617 ranking 0.9617 warnings 0.1011 caught 0.274 false alarms 0.862
+  OURS B, 200 rounds                                 accuracy +0.0638 ranking 0.9625 warnings 0.1039 caught 0.268 false alarms 0.855
+  OURS B, 300 rounds                                 accuracy +0.0649 ranking 0.9629 warnings 0.1046 caught 0.285 false alarms 0.858
+    OURS A, 100 rounds minus SPC's best: accuracy -0.0065 (4.7%), warnings -0.0052 (17.5%)
+    OURS A, 200 rounds minus SPC's best: accuracy -0.0015 (32.0%), warnings -0.0035 (23.2%)
+    OURS A, 300 rounds minus SPC's best: accuracy -0.0000 (50.6%), warnings -0.0022 (32.9%)
+    OURS B, 100 rounds minus SPC's best: accuracy +0.0077 (99.2%), warnings +0.0040 (91.1%)
+    OURS B, 200 rounds minus SPC's best: accuracy +0.0099 (99.8%), warnings +0.0068 (97.3%)
+    OURS B, 300 rounds minus SPC's best: accuracy +0.0109 (100.0%), warnings +0.0075 (97.9%)
+== sigwind, (2023,): 364 days, 2817 event points
+  SPC 06 UTC outlook, re-tuned (start of version B)  accuracy +0.0450 ranking 0.9574 warnings 0.0912 caught 0.263 false alarms 0.877
+  NOAA SPC 13 UTC, hatched area as issued            accuracy -inf ranking 0.0000 warnings 0.0935 caught 0.205 false alarms 0.853
+  NOAA SPC 13 UTC, re-tuned                          accuracy +0.0507 ranking 0.9567 warnings 0.0921 caught 0.272 false alarms 0.878
+  NOAA SPC 13 UTC, smoothed, re-tuned                accuracy +0.0530 ranking 0.9624 warnings 0.0956 caught 0.284 false alarms 0.874
+  OURS A, 100 rounds                                 accuracy +0.0413 ranking 0.9387 warnings 0.0871 caught 0.156 false alarms 0.836
+  OURS A, 200 rounds                                 accuracy +0.0485 ranking 0.9399 warnings 0.0888 caught 0.147 false alarms 0.817
+  OURS A, 300 rounds                                 accuracy +0.0509 ranking 0.9402 warnings 0.0915 caught 0.153 false alarms 0.814
+  OURS B, 100 rounds                                 accuracy +0.0597 ranking 0.9638 warnings 0.1051 caught 0.268 false alarms 0.852
+  OURS B, 200 rounds                                 accuracy +0.0623 ranking 0.9647 warnings 0.1097 caught 0.254 false alarms 0.838
+  OURS B, 300 rounds                                 accuracy +0.0635 ranking 0.9651 warnings 0.1088 caught 0.288 false alarms 0.851
+    OURS A, 100 rounds minus SPC's best: accuracy -0.0116 (0.5%), warnings -0.0085 (8.9%)
+    OURS A, 200 rounds minus SPC's best: accuracy -0.0044 (11.4%), warnings -0.0068 (15.6%)
+    OURS A, 300 rounds minus SPC's best: accuracy -0.0020 (30.6%), warnings -0.0041 (24.5%)
+    OURS B, 100 rounds minus SPC's best: accuracy +0.0068 (97.8%), warnings +0.0095 (96.6%)
+    OURS B, 200 rounds minus SPC's best: accuracy +0.0094 (99.4%), warnings +0.0140 (97.1%)
+    OURS B, 300 rounds minus SPC's best: accuracy +0.0105 (99.9%), warnings +0.0132 (98.8%)
+== sigwind, (2024,): 365 days, 3126 event points
+  SPC 06 UTC outlook, re-tuned (start of version B)  accuracy +0.0552 ranking 0.9558 warnings 0.0965 caught 0.286 false alarms 0.873
+  NOAA SPC 13 UTC, hatched area as issued            accuracy -inf ranking 0.0000 warnings 0.0894 caught 0.225 false alarms 0.871
+  NOAA SPC 13 UTC, re-tuned                          accuracy +0.0529 ranking 0.9534 warnings 0.0967 caught 0.285 false alarms 0.872
+  NOAA SPC 13 UTC, smoothed, re-tuned                accuracy +0.0549 ranking 0.9584 warnings 0.0984 caught 0.304 false alarms 0.873
+  OURS A, 100 rounds                                 accuracy +0.0530 ranking 0.9370 warnings 0.0947 caught 0.258 false alarms 0.870
+  OURS A, 200 rounds                                 accuracy +0.0561 ranking 0.9379 warnings 0.0967 caught 0.224 false alarms 0.854
+  OURS A, 300 rounds                                 accuracy +0.0567 ranking 0.9387 warnings 0.0970 caught 0.238 false alarms 0.859
+  OURS B, 100 rounds                                 accuracy +0.0634 ranking 0.9599 warnings 0.0979 caught 0.279 false alarms 0.869
+  OURS B, 200 rounds                                 accuracy +0.0652 ranking 0.9606 warnings 0.0996 caught 0.280 false alarms 0.866
+  OURS B, 300 rounds                                 accuracy +0.0661 ranking 0.9611 warnings 0.1011 caught 0.283 false alarms 0.864
+    OURS A, 100 rounds minus SPC's best: accuracy -0.0019 (37.2%), warnings -0.0037 (31.1%)
+    OURS A, 200 rounds minus SPC's best: accuracy +0.0012 (59.1%), warnings -0.0017 (40.5%)
+    OURS A, 300 rounds minus SPC's best: accuracy +0.0018 (63.8%), warnings -0.0014 (41.1%)
+    OURS B, 100 rounds minus SPC's best: accuracy +0.0086 (93.6%), warnings -0.0005 (46.5%)
+    OURS B, 200 rounds minus SPC's best: accuracy +0.0104 (95.2%), warnings +0.0012 (63.2%)
+    OURS B, 300 rounds minus SPC's best: accuracy +0.0112 (97.0%), warnings +0.0027 (70.4%)
+wind A 1365 s
+wind B 1582 s
+== wind, (2023, 2024): 729 days, 47358 event points
+  SPC 06 UTC outlook, re-tuned (start of version B)  accuracy +0.1428 ranking 0.9330 warnings 0.2010 caught 0.437 false alarms 0.729
+  NOAA SPC 13 UTC, as issued                         accuracy +0.1157 ranking 0.8733 warnings 0.2139 caught 0.458 false alarms 0.714
+  NOAA SPC 13 UTC, re-tuned                          accuracy +0.1515 ranking 0.9319 warnings 0.2115 caught 0.460 false alarms 0.719
+  NOAA SPC 13 UTC, smoothed, re-tuned                accuracy +0.1588 ranking 0.9391 warnings 0.2116 caught 0.455 false alarms 0.717
+  OURS A, 100 rounds                                 accuracy +0.1634 ranking 0.9139 warnings 0.2418 caught 0.433 false alarms 0.646
+  OURS A, 200 rounds                                 accuracy +0.1749 ranking 0.9154 warnings 0.2479 caught 0.442 false alarms 0.639
+  OURS A, 300 rounds                                 accuracy +0.1787 ranking 0.9162 warnings 0.2501 caught 0.441 false alarms 0.634
+  OURS B, 100 rounds                                 accuracy +0.1905 ranking 0.9425 warnings 0.2406 caught 0.469 false alarms 0.669
+  OURS B, 200 rounds                                 accuracy +0.2003 ranking 0.9438 warnings 0.2491 caught 0.472 false alarms 0.655
+  OURS B, 300 rounds                                 accuracy +0.2050 ranking 0.9445 warnings 0.2520 caught 0.480 false alarms 0.653
+    OURS A, 100 rounds minus SPC's best: accuracy +0.0045 (82.7%), warnings +0.0279 (100.0%)
+    OURS A, 200 rounds minus SPC's best: accuracy +0.0161 (100.0%), warnings +0.0340 (100.0%)
+    OURS A, 300 rounds minus SPC's best: accuracy +0.0199 (100.0%), warnings +0.0362 (100.0%)
+    OURS B, 100 rounds minus SPC's best: accuracy +0.0316 (100.0%), warnings +0.0267 (100.0%)
+    OURS B, 200 rounds minus SPC's best: accuracy +0.0415 (100.0%), warnings +0.0353 (100.0%)
+    OURS B, 300 rounds minus SPC's best: accuracy +0.0462 (100.0%), warnings +0.0381 (100.0%)
+== wind, (2023,): 364 days, 24017 event points
+  SPC 06 UTC outlook, re-tuned (start of version B)  accuracy +0.1481 ranking 0.9364 warnings 0.2029 caught 0.439 false alarms 0.726
+  NOAA SPC 13 UTC, as issued                         accuracy +0.1193 ranking 0.8753 warnings 0.2221 caught 0.464 false alarms 0.701
+  NOAA SPC 13 UTC, re-tuned                          accuracy +0.1601 ranking 0.9372 warnings 0.2181 caught 0.471 false alarms 0.711
+  NOAA SPC 13 UTC, smoothed, re-tuned                accuracy +0.1677 ranking 0.9436 warnings 0.2163 caught 0.461 false alarms 0.711
+  OURS A, 100 rounds                                 accuracy +0.1732 ranking 0.9202 warnings 0.2508 caught 0.455 false alarms 0.642
+  OURS A, 200 rounds                                 accuracy +0.1846 ranking 0.9213 warnings 0.2572 caught 0.465 false alarms 0.635
+  OURS A, 300 rounds                                 accuracy +0.1884 ranking 0.9217 warnings 0.2594 caught 0.466 false alarms 0.631
+  OURS B, 100 rounds                                 accuracy +0.1974 ranking 0.9462 warnings 0.2484 caught 0.491 false alarms 0.666
+  OURS B, 200 rounds                                 accuracy +0.2073 ranking 0.9475 warnings 0.2566 caught 0.497 false alarms 0.653
+  OURS B, 300 rounds                                 accuracy +0.2122 ranking 0.9480 warnings 0.2583 caught 0.510 false alarms 0.657
+    OURS A, 100 rounds minus SPC's best: accuracy +0.0055 (75.0%), warnings +0.0287 (99.9%)
+    OURS A, 200 rounds minus SPC's best: accuracy +0.0169 (98.3%), warnings +0.0351 (100.0%)
+    OURS A, 300 rounds minus SPC's best: accuracy +0.0207 (99.4%), warnings +0.0373 (100.0%)
+    OURS B, 100 rounds minus SPC's best: accuracy +0.0298 (100.0%), warnings +0.0263 (100.0%)
+    OURS B, 200 rounds minus SPC's best: accuracy +0.0396 (100.0%), warnings +0.0345 (100.0%)
+    OURS B, 300 rounds minus SPC's best: accuracy +0.0445 (100.0%), warnings +0.0362 (100.0%)
+== wind, (2024,): 365 days, 23341 event points
+  SPC 06 UTC outlook, re-tuned (start of version B)  accuracy +0.1375 ranking 0.9294 warnings 0.1991 caught 0.435 false alarms 0.732
+  NOAA SPC 13 UTC, as issued                         accuracy +0.1121 ranking 0.8711 warnings 0.2058 caught 0.452 false alarms 0.726
+  NOAA SPC 13 UTC, re-tuned                          accuracy +0.1427 ranking 0.9264 warnings 0.2048 caught 0.449 false alarms 0.726
+  NOAA SPC 13 UTC, smoothed, re-tuned                accuracy +0.1497 ranking 0.9344 warnings 0.2069 caught 0.449 false alarms 0.723
+  OURS A, 100 rounds                                 accuracy +0.1533 ranking 0.9074 warnings 0.2323 caught 0.411 false alarms 0.652
+  OURS A, 200 rounds                                 accuracy +0.1650 ranking 0.9094 warnings 0.2380 caught 0.418 false alarms 0.644
+  OURS A, 300 rounds                                 accuracy +0.1689 ranking 0.9104 warnings 0.2401 caught 0.416 false alarms 0.638
+  OURS B, 100 rounds                                 accuracy +0.1833 ranking 0.9387 warnings 0.2323 caught 0.447 false alarms 0.674
+  OURS B, 200 rounds                                 accuracy +0.1931 ranking 0.9401 warnings 0.2411 caught 0.447 false alarms 0.657
+  OURS B, 300 rounds                                 accuracy +0.1977 ranking 0.9408 warnings 0.2450 caught 0.449 false alarms 0.650
+    OURS A, 100 rounds minus SPC's best: accuracy +0.0036 (73.6%), warnings +0.0253 (100.0%)
+    OURS A, 200 rounds minus SPC's best: accuracy +0.0153 (99.3%), warnings +0.0310 (100.0%)
+    OURS A, 300 rounds minus SPC's best: accuracy +0.0192 (99.7%), warnings +0.0331 (100.0%)
+    OURS B, 100 rounds minus SPC's best: accuracy +0.0336 (100.0%), warnings +0.0253 (100.0%)
+    OURS B, 200 rounds minus SPC's best: accuracy +0.0434 (100.0%), warnings +0.0342 (100.0%)
+    OURS B, 300 rounds minus SPC's best: accuracy +0.0480 (100.0%), warnings +0.0381 (100.0%)
+hail A 1906 s
