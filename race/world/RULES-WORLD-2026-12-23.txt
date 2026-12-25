@@ -144,3 +144,13 @@ RULES, WRITTEN BEFORE ANY RESULT (23 December 2026). Michael Hugh Harrington. Pa
       14 days: ours .0354 | .0512; ECMWF .0228 | .0391; GEFS .0177 | .0297; no weather .0180 | .0321; no weather, strong .0256 | .0435. Ours minus the strong row +.0099 | +.0077, ahead in 100.0% |
       97.5% of redraws of whole weeks. HOLDS. ECMWF and GEFS are below the strong row in both periods.
       16 days: ours .0293 | .0410; GEFS .0153 | .0271; no weather .0172 | .0326; no weather, strong .0263 | .0435. Ours minus the strong row +.0030 | -.0025. DOES NOT HOLD: no forecast skill shown.
+
+27. (24 Dec, 18:55, before any result) HEAVY RAIN AT 14 AND 16 DAYS, on his order. Same event (as the 1-5 day heavy rain races), stations and climatology. October to April evenings only: the
+    long-range evening fields on this machine cover those months. Two periods, both reported: 2022-2024 and 2025. 14 days: ECMWF re-tuned (learning from 2016, or as many years as could be
+    fetched, named in the output), GEFS re-tuned (from Oct 2020), ours from both. 16 days: ECMWF's ensemble ends at 15 days, so GEFS, and ours from GEFS alone. Ours, one version, no choice:
+    six sizes ECMWF, four sizes GEFS, biomes, region, season, one tree model, one last step. THE TEST, as in rule 26: ours must beat the STRONGEST place-and-date row (place, date, biomes, two
+    trees, all years from 2016) in both periods, in redraws of whole weeks. That row is in the design from the start this time.
+    Result of rule 27 (24 Dec, 19:30). Accuracy 2022-2024 | 2025.
+      14 days: ours .0055 | .0068; ECMWF .0049 | .0033; GEFS .0016 | .0028; place and date, strongest .0018 | .0018. Ours minus the strongest place-and-date row +.0037 | +.0050, ahead in 100.0% | 99.6%
+      of redraws of whole weeks: HOLDS. Ours minus ECMWF +.0005 (77.8%: a tie) | +.0035 (99.9%). The size of the skill is very small: about half of one percent of the error removed.
+      16 days: ours .0015 | .0029; GEFS .0002 | .0018; strongest .0016 | .0018. Ours minus the strongest row -.0002 | +.0011 (86.6%). DOES NOT HOLD.

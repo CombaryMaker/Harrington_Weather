@@ -1,0 +1,64 @@
+HEAVY RAIN 14 AND 16 DAYS AHEAD: RESULTS, 24 December 2026
+Michael Hugh Harrington. Patent Pending. AI-assisted. Measured values only.
+
+QUESTION: the app's heavy-rain event, evening 00-06 UTC, 384 U.S. stations, OCTOBER TO APRIL ONLY.
+ACCURACY: share of the climatology forecast's error removed (Brier skill). Higher is better.
+
+                                   14 days                16 days
+                                   2022-24    2025        2022-24    2025
+Ours                               .0055      .0068       .0015      .0029
+ECMWF re-tuned                     .0049      .0033       (its ensemble ends at 15 days)
+NOAA GEFS re-tuned                 .0016      .0028       .0002      .0018
+Place and date, strongest version  .0018      .0018       .0016      .0018
+
+14 DAYS: HOLDS against place and date in both periods (ahead in 100.0% and 99.6% of 1,000 redraws of whole weeks).
+  Against ECMWF: a tie in 2022-24 (ahead in 77.8%), ahead in 2025 (99.9%).
+16 DAYS: DOES NOT HOLD. No better than place and date in 2022-24; the small lead in 2025 (86.6%) is not proof.
+
+LIMITS
+- The skill at 14 days is very small: about half of one percent of the error is removed.
+- May to September, when most heavy rain falls, was not tested at these distances.
+- "14 days" is the 12 UTC run made 13 days before the day of the event, as counted in all our races.
+- 14 days, 2022-24: 589 evenings, those with ECMWF data in the public archive.
+
+RAW OUTPUT
+
+--- r14_A
+== heavy rain, Oct-Apr, 14 days, (2022, 2023, 2024): 218,990 station-evenings, 589 evenings, 1,680 events; learning years ECMWF [2016, 2017, 2018, 2019, 2020, 2021], GEFS [2020, 2021]  11 s
+  place and date, strongest                  +0.0018 0.7713 0.0274 | 90% range +0.0010 to +0.0026 | by year [0.0015, 0.0013, 0.0025]  262 s
+  ECMWF re-tuned                             +0.0049 0.7807 0.0367 | 90% range +0.0033 to +0.0065 | by year [0.003, 0.0005, 0.0111]  265 s
+  NOAA GEFS re-tuned                         +0.0016 0.7765 0.0275 | 90% range +0.0002 to +0.0030 | by year [-0.0004, 0.0008, 0.0044]  267 s
+  OURS                                       +0.0055 0.8016 0.0368 | 90% range +0.0041 to +0.0068 | by year [0.0037, 0.0026, 0.01]  378 s
+PAIRED ours minus place and date, strongest: +0.0037; whole weeks 90% +0.0023 to +0.0049, ahead 100.0%
+PAIRED ours minus ECMWF re-tuned: +0.0005; whole weeks 90% -0.0006 to +0.0016, ahead 77.8%
+PAIRED ours minus NOAA GEFS re-tuned: +0.0038; whole weeks 90% +0.0029 to +0.0048, ahead 100.0%
+done
+
+--- r14_B
+== heavy rain, Oct-Apr, 14 days, (2025,): 78,127 station-evenings, 211 evenings, 530 events; learning years ECMWF [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024], GEFS [2020, 2021, 2022, 2023, 2024]  14 s
+  place and date, strongest                  +0.0018 0.7751 0.0277 | 90% range +0.0005 to +0.0032 | by year [0.0018]  145 s
+  ECMWF re-tuned                             +0.0033 0.7783 0.0365 | 90% range +0.0006 to +0.0065 | by year [0.0033]  146 s
+  NOAA GEFS re-tuned                         +0.0028 0.7843 0.0299 | 90% range +0.0002 to +0.0059 | by year [0.0028]  147 s
+  OURS                                       +0.0068 0.8052 0.0342 | 90% range +0.0040 to +0.0101 | by year [0.0068]  242 s
+PAIRED ours minus place and date, strongest: +0.0050; whole weeks 90% +0.0018 to +0.0085, ahead 99.6%
+PAIRED ours minus ECMWF re-tuned: +0.0035; whole weeks 90% +0.0018 to +0.0050, ahead 99.9%
+PAIRED ours minus NOAA GEFS re-tuned: +0.0040; whole weeks 90% +0.0018 to +0.0064, ahead 99.7%
+done
+
+--- r16_A
+== heavy rain, Oct-Apr, 16 days, (2022, 2023, 2024): 236,807 station-evenings, 637 evenings, 1,865 events; learning years ECMWF [], GEFS [2020, 2021]  2 s
+  place and date, strongest                  +0.0016 0.7749 0.0284 | 90% range +0.0009 to +0.0024 | by year [0.0015, 0.0009, 0.0025]  347 s
+  NOAA GEFS re-tuned                         +0.0002 0.7654 0.0283 | 90% range -0.0010 to +0.0014 | by year [-0.0013, -0.0003, 0.0022]  349 s
+  OURS                                       +0.0015 0.7769 0.0294 | 90% range +0.0005 to +0.0024 | by year [-0.0, 0.0008, 0.0036]  475 s
+PAIRED ours minus place and date, strongest: -0.0002; whole weeks 90% -0.0009 to +0.0006, ahead 34.6%
+PAIRED ours minus NOAA GEFS re-tuned: +0.0013; whole weeks 90% +0.0009 to +0.0017, ahead 100.0%
+done
+
+--- r16_B
+== heavy rain, Oct-Apr, 16 days, (2025,): 78,127 station-evenings, 211 evenings, 530 events; learning years ECMWF [], GEFS [2020, 2021, 2022, 2023, 2024]  8 s
+  place and date, strongest                  +0.0018 0.7751 0.0277 | 90% range +0.0005 to +0.0032 | by year [0.0018]  165 s
+  NOAA GEFS re-tuned                         +0.0018 0.7811 0.0303 | 90% range -0.0008 to +0.0046 | by year [0.0018]  166 s
+  OURS                                       +0.0029 0.7876 0.0344 | 90% range +0.0011 to +0.0048 | by year [0.0029]  237 s
+PAIRED ours minus place and date, strongest: +0.0011; whole weeks 90% -0.0006 to +0.0027, ahead 86.6%
+PAIRED ours minus NOAA GEFS re-tuned: +0.0011; whole weeks 90% -0.0003 to +0.0022, ahead 91.7%
+done
