@@ -1,0 +1,74 @@
+THUNDERSTORMS 14 AND 16 DAYS AHEAD: RESULTS, 24 December 2026
+Michael Hugh Harrington. Patent Pending. AI-assisted. Measured values only.
+
+QUESTION: will thunder be reported at the station this afternoon (18-00 UTC)? 384 U.S. stations, May to September.
+ACCURACY: share of the climatology forecast's error removed (Brier skill). Higher is better.
+
+                                   14 days                16 days
+                                   2023-24    2025        2023-24    2025
+Ours                               .0354      .0512       .0293      .0410
+ECMWF re-tuned                     .0228      .0391       (its ensemble ends at 15 days)
+NOAA GEFS re-tuned                 .0177      .0297       .0153      .0271
+Place and date, strongest version  .0256      .0435       .0263      .0435
+
+14 DAYS: HOLDS. Ours was the only one of the three forecasts to beat the strongest place-and-date forecast, in both periods.
+  Ours was ahead of it in 100.0% (2023-24) and 97.5% (2025) of 1,000 redraws of whole weeks.
+16 DAYS: DOES NOT HOLD. Ours was slightly ahead of place and date in 2023-24 and slightly behind in 2025.
+
+LIMITS
+- ECMWF's row uses its 50 members' rain and temperature. The public archives used do not hold its storm energy, humidity or
+  lightning forecasts, so this is not a race against ECMWF's best thunderstorm forecast.
+- The strongest place-and-date row learned from every year since 2015 and knows each place's land cover. It was added after the
+  first 16-day score was seen and before all 14-day scores. Ours was not changed. ECMWF's and NOAA's rows learned from 2021 on.
+- 14 days, 2023-24: 199 of 306 afternoons, those with complete ECMWF data in the public archive.
+- "14 days" is the 12 UTC run made 13 days before the day of the event, as counted in all our races.
+
+RAW OUTPUT
+
+--- f14_2024
+== thunder 14 days, test (2023, 2024): 74,658 station-afternoons, 199 afternoons with complete data, 8,036 events; learning years ECMWF [2021, 2022], GEFS [2021, 2022]  11 s
+  no weather (place and date)                  +0.0180 0.7073 0.1715 | 90% range +0.0135 to +0.0227 | by year [0.0123, 0.0247]  24 s
+  ECMWF re-tuned                               +0.0228 0.7179 0.1744 | 90% range +0.0170 to +0.0280 | by year [0.028, 0.0166]  24 s
+  NOAA GEFS re-tuned                           +0.0177 0.7117 0.1694 | 90% range +0.0127 to +0.0221 | by year [0.0221, 0.0126]  25 s
+  OURS                                         +0.0354 0.7333 0.1817 | 90% range +0.0299 to +0.0411 | by year [0.0374, 0.0331]  89 s
+done
+  no weather, strong (all years, biomes)       +0.0256 0.7235 0.1772 | 90% range +0.0205 to +0.0304 | by year [0.0284, 0.0222]  232 s
+PAIRED ours minus no weather (place and date): +0.0174; by afternoon 90% +0.0133 to +0.0213, ahead 100.0%; by whole week 90% +0.0119 to +0.0230, ahead 100.0%
+PAIRED ours minus ECMWF re-tuned: +0.0127; by afternoon 90% +0.0092 to +0.0165, ahead 100.0%; by whole week 90% +0.0083 to +0.0174, ahead 100.0%
+PAIRED ours minus NOAA GEFS re-tuned: +0.0177; by afternoon 90% +0.0138 to +0.0222, ahead 100.0%; by whole week 90% +0.0133 to +0.0223, ahead 100.0%
+PAIRED ours minus no weather, strong (all years, biomes): +0.0099; by afternoon 90% +0.0058 to +0.0138, ahead 100.0%; by whole week 90% +0.0048 to +0.0144, ahead 100.0%
+
+--- f14_2025
+== thunder 14 days, test (2025,): 56,895 station-afternoons, 153 afternoons with complete data, 6,838 events; learning years ECMWF [2021, 2022, 2023, 2024], GEFS [2021, 2022, 2023, 2024]  14 s
+  no weather (place and date)                  +0.0321 0.7391 0.2156 | 90% range +0.0269 to +0.0373 | by year [0.0321]  23 s
+  ECMWF re-tuned                               +0.0391 0.7440 0.2209 | 90% range +0.0324 to +0.0462 | by year [0.0391]  23 s
+  NOAA GEFS re-tuned                           +0.0297 0.7373 0.2131 | 90% range +0.0242 to +0.0352 | by year [0.0297]  24 s
+  OURS                                         +0.0512 0.7543 0.2350 | 90% range +0.0435 to +0.0590 | by year [0.0512]  77 s
+done
+  no weather, strong (all years, biomes)       +0.0435 0.7485 0.2265 | 90% range +0.0371 to +0.0498 | by year [0.0435]  161 s
+PAIRED ours minus no weather (place and date): +0.0190; by afternoon 90% +0.0139 to +0.0246, ahead 100.0%; by whole week 90% +0.0100 to +0.0279, ahead 100.0%
+PAIRED ours minus ECMWF re-tuned: +0.0121; by afternoon 90% +0.0079 to +0.0162, ahead 100.0%; by whole week 90% +0.0055 to +0.0183, ahead 99.9%
+PAIRED ours minus NOAA GEFS re-tuned: +0.0214; by afternoon 90% +0.0162 to +0.0265, ahead 100.0%; by whole week 90% +0.0137 to +0.0287, ahead 100.0%
+PAIRED ours minus no weather, strong (all years, biomes): +0.0077; by afternoon 90% +0.0036 to +0.0116, ahead 99.9%; by whole week 90% +0.0012 to +0.0140, ahead 97.5%
+
+--- f16_2024
+== thunder 16 days, test (2023, 2024): 114,766 station-afternoons, 306 afternoons with complete data, 12,836 events; learning years ECMWF [2021, 2022], GEFS [2021, 2022]  1 s
+  no weather (place and date)                  +0.0172 0.7015 0.1748 | 90% range +0.0133 to +0.0216 | by year [0.0126, 0.0227]  14 s
+  NOAA GEFS re-tuned                           +0.0153 0.7020 0.1663 | 90% range +0.0112 to +0.0193 | by year [0.0177, 0.0124]  15 s
+  OURS                                         +0.0293 0.7226 0.1809 | 90% range +0.0252 to +0.0340 | by year [0.0294, 0.0292]  53 s
+done
+  no weather, strong (all years, biomes)       +0.0263 0.7191 0.1810 | 90% range +0.0221 to +0.0309 | by year [0.0291, 0.023]  196 s
+PAIRED ours minus no weather (place and date): +0.0121; by afternoon 90% +0.0096 to +0.0145, ahead 100.0%; by whole week 90% +0.0086 to +0.0155, ahead 100.0%
+PAIRED ours minus NOAA GEFS re-tuned: +0.0140; by afternoon 90% +0.0111 to +0.0174, ahead 100.0%; by whole week 90% +0.0097 to +0.0188, ahead 100.0%
+PAIRED ours minus no weather, strong (all years, biomes): +0.0030; by afternoon 90% +0.0008 to +0.0053, ahead 98.5%; by whole week 90% -0.0003 to +0.0060, ahead 92.9%
+
+--- f16_2025
+== thunder 16 days, test (2025,): 56,895 station-afternoons, 153 afternoons with complete data, 6,838 events; learning years ECMWF [2021, 2022, 2023, 2024], GEFS [2021, 2022, 2023, 2024]  1 s
+  no weather (place and date)                  +0.0326 0.7390 0.2152 | 90% range +0.0273 to +0.0379 | by year [0.0326]  10 s
+  NOAA GEFS re-tuned                           +0.0271 0.7356 0.2119 | 90% range +0.0218 to +0.0325 | by year [0.0271]  11 s
+  OURS                                         +0.0410 0.7460 0.2207 | 90% range +0.0343 to +0.0477 | by year [0.041]  38 s
+done
+  no weather, strong (all years, biomes)       +0.0435 0.7485 0.2265 | 90% range +0.0371 to +0.0498 | by year [0.0435]  122 s
+PAIRED ours minus no weather (place and date): +0.0084; by afternoon 90% +0.0048 to +0.0118, ahead 100.0%; by whole week 90% +0.0033 to +0.0132, ahead 99.5%
+PAIRED ours minus NOAA GEFS re-tuned: +0.0139; by afternoon 90% +0.0095 to +0.0183, ahead 100.0%; by whole week 90% +0.0077 to +0.0200, ahead 100.0%
+PAIRED ours minus no weather, strong (all years, biomes): -0.0025; by afternoon 90% -0.0051 to +0.0001, ahead 5.8%; by whole week 90% -0.0057 to +0.0009, ahead 12.2%

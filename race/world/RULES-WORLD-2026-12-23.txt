@@ -133,3 +133,14 @@ RULES, WRITTEN BEFORE ANY RESULT (23 December 2026). Michael Hugh Harrington. Pa
     Result of rule 25: IT HOLDS. 2025, 153 afternoons, 6,838 events. 10 days: ours .0808, ECMWF .0625, GEFS .0353, no weather .0357. 12 days: ours .0611, ECMWF .0477, GEFS .0296,
     no weather .0351. All pass the bar. Ours minus ECMWF: +.0183 (10 d), +.0134 (12 d); ahead in 99.9% or more of redraws, also when whole weeks are redrawn (computed after the score, same
     frozen forecasts). ECMWF 2025 comes from its own open data (2020-2024 from WeatherBench 2); checked on 1 July 2024: the two sources agree (correlation .99 and up on 10-day fields).
+
+26. (24 Dec, 18:00, before any result) THUNDERSTORMS AT 14 AND 16 DAYS, on his question. Same event, stations, climatology and steps as rule 25 (long_cat.py), with these differences, fixed now:
+    learning years start in 2021 (the 2015-2019 re-forecasts are not on this machine for these leads); first look 2023 and 2024, then 2025, all three reported; no version choice.
+    14 days: ECMWF, NOAA GEFS, ours from both (plus GEFS one day earlier). 16 days: ECMWF's ensemble ends at 15 days, so GEFS and ours from GEFS alone. "K days" means as in all races the
+    12 UTC run of K - 1 days before the day of the event. No bar was set for 14 and 16 days: the test is whether ours beats PLACE AND DATE ONLY and the opponents, in redraws of whole weeks.
+    Control added to rule 26 (24 Dec, 18:20, after the 16-day 2023-2024 score, before all the others): a STRONGER "no weather" row: place, date and biomes, two trees, learned on ALL years from
+    2015. Ours has biomes and the first "no weather" row did not, so part of ours' lead could be geography. A lead counts as forecast skill only against this stronger row. Ours is not changed.
+    Result of rule 26 (24 Dec, 18:45). Accuracy 2023-2024 | 2025.
+      14 days: ours .0354 | .0512; ECMWF .0228 | .0391; GEFS .0177 | .0297; no weather .0180 | .0321; no weather, strong .0256 | .0435. Ours minus the strong row +.0099 | +.0077, ahead in 100.0% |
+      97.5% of redraws of whole weeks. HOLDS. ECMWF and GEFS are below the strong row in both periods.
+      16 days: ours .0293 | .0410; GEFS .0153 | .0271; no weather .0172 | .0326; no weather, strong .0263 | .0435. Ours minus the strong row +.0030 | -.0025. DOES NOT HOLD: no forecast skill shown.
