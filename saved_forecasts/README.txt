@@ -18,8 +18,8 @@ COLUMNS   happened                     1 = it happened, 0 = it did not
 
 WHAT COUNTS AS THE EVENT   ("date" is the U.S. day; the hours are UTC)
   heavy rain      half an inch or more, 00 to 06 UTC (the evening of "date")
-  snow            0.10 inch or more of water falling with the temperature near or below freezing, 00 to 06 UTC
-  freezing rain   freezing rain reported, 00 to 06 UTC
+  snow            snow reported, with 0.10 inch or more of melted precipitation, 00 to 06 UTC
+  freezing rain   freezing rain or freezing drizzle reported, 00 to 06 UTC
   dangerous cold  wind chill of 0 F or lower, 06 to 12 UTC (the night after "date")
   dense fog       visibility below half a mile, 06 to 12 UTC
   thunderstorms   thunder reported, 18 to 00 UTC;   heat: heat index 100 F or more;   humidity: dew point 70 F or more (same hours)
