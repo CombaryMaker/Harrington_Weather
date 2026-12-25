@@ -83,7 +83,7 @@ def pop(src, dst):
         if len(q['p']) != n or not all(type(x) is int and -1 <= x <= 100 for x in q['p']): raise ValueError('bad values')
     shutil.copyfile(f, os.path.join(dst, 'noaa_pop.json')); print('NOAA chance of rain accepted:', len(d['periods']), 'periods')
 
-FINE = {'fog', 'snow', 'rain', 'tornado'} | {c + k for c in ('snow', 'rain', 'cold', 'heat', 'humid') for k in '2345'}
+FINE = {'fog', 'snow', 'rain', 'tornado', 'hail', 'sighail', 'wind'} | {c + k for c in ('snow', 'rain', 'cold', 'heat', 'humid') for k in '2345'}
 def fine(src, dst):
     """the small cells: whole numbers only, one per map cell"""
     f = os.path.join(src, 'harrington_fine.json')

@@ -94,7 +94,11 @@ function spcSev(cat, dn) {
   const steps = cat === 'tornado' ? [2, 5, 10, 30] : [5, 15, 30, 45];
   let s = 0; for (let i = 0; i < 4; i++) if (dn >= steps[i]) s = i + 1; return s;
 }
-const oursSev = (p, cat) => cat === 'tornado' ? spcSev('tornado', Math.round(p * 100)) : oursLevel(p);      // tornado chances are small numbers: 2, 5, 10, 30%
+// Hail and wind come as the chance within 25 miles (small cells, since 25 Dec 2026) or, when those could not be made, somewhere in a large region.
+const near = cat => { const w = oursWindow(cat), f = fineData && popCells && fineData[cat]; return !!(w && f && f.from === +w.from); };
+const within25 = cat => cat === 'tornado' || ((cat === 'hail' || cat === 'wind') && near(cat));
+const oursSev = (p, cat) => within25(cat) ? spcSev(cat, Math.round(p * 100)) : oursLevel(p);      // chances within 25 miles are small numbers: NOAA's own steps
+const oursWhat = cat => within25(cat) && cat !== 'tornado' ? { hail: 'hail of 1 inch or more within 25 miles', wind: 'severe thunderstorm wind (58 mph or more, or damage) within 25 miles' }[cat] : OURS_WHAT[cat];
 function oursLevel(p) { return p >= 0.75 ? 4 : p >= 0.5 ? 3 : p >= 0.25 ? 2 : p >= 0.10 ? 1 : 0; }
 
 // ---------- map ----------
@@ -192,10 +196,12 @@ function popFeatures() {
 const FINE_ZOOM = 5;
 const zoomedIn = () => map.getZoom() >= FINE_ZOOM;
 function cellsOf(key, w, big) {      // the features of one Harrington forecast: small cells when zoomed in and issued, else the large ones
-  const small = key === 'tornado', f = fineData && popCells && (small || zoomedIn()) ? fineData[key] : null, least = small ? 2 : 10;      // tornado: always the small cells
+  const small = within25(key), f = fineData && popCells && (small || zoomedIn()) ? fineData[key] : null, least = key === 'tornado' ? 2 : small ? 5 : 10;      // tornado, hail and wind: always the small cells
   if (!f || f.from !== +w.from) return big.features.filter(x => x.properties.cat === key).map(x => ({ geometry: x.geometry, p: x.properties.p }));
-  const out = []; for (let i = 0; i < f.p.length; i++) if (f.p[i] >= least) out.push({ geometry: popCells[i], p: f.p[i] / 100 }); return out;
+  const out = []; for (let i = 0; i < f.p.length; i++) if (f.p[i] >= least) out.push({ geometry: popCells[i], p: f.p[i] / 100, i }); return out;
 }
+// the chance of 2-inch hail in the same cell, for the hail box
+function bigHail(cat, i, w) { const f = cat === 'hail' && i !== undefined && fineData && fineData.sighail; return f && f.from === +w.from && f.p[i] >= 1 ? `${f.p[i]}% chance of 2-inch hail · ` : ''; }
 let wasIn = false;
 map.on('zoomend', () => { if (zoomedIn() !== wasIn) { wasIn = zoomedIn(); redraw(); } });
 function buildAhead() {
@@ -243,7 +249,7 @@ function buildWx() {
     if (w) {
       const sub = windowText(w);
       for (const f of cellsOf(c.id, w, oursFC))
-        push(f, c.id, oursSev(f.p, c.id), 'Harrington', `${Math.round(f.p * 100)}% chance of ${OURS_WHAT[c.id]}`, sub);
+        push(f, c.id, oursSev(f.p, c.id), 'Harrington', `${Math.round(f.p * 100)}% chance of ${oursWhat(c.id)}`, bigHail(c.id, f.i, w) + sub);
       // Safety: active National Weather Service warnings stay on the map while a Harrington forecast is shown.
       for (const f of alertsFC.features) {
         const cl = classifyAlert(f.properties.prod_type); if (!cl || cl.sev < (c.id === 'tornado' ? 2 : 3) || !cl.cats.includes(c.id)) continue;      // tornado: watches stay too
@@ -446,7 +452,7 @@ async function loadPop() {
     }
     const g = await getJSON('data/harrington_fine.json').catch(() => null), sets = {};
     if (g && g.sets && typeof g.sets === 'object') for (const [k, q] of Object.entries(g.sets))
-      if (/^((fog|snow|rain|cold|heat|humid)[2-5]?|tornado)$/.test(k) && isFinite(Date.parse(q.from)) && Array.isArray(q.p) && q.p.length === popCells.length && q.p.every(x => Number.isInteger(x) && x >= -1 && x <= 100)) sets[k] = { from: Date.parse(q.from), p: q.p };
+      if (/^((fog|snow|rain|cold|heat|humid)[2-5]?|tornado|hail|sighail|wind)$/.test(k) && isFinite(Date.parse(q.from)) && Array.isArray(q.p) && q.p.length === popCells.length && q.p.every(x => Number.isInteger(x) && x >= -1 && x <= 100)) sets[k] = { from: Date.parse(q.from), p: q.p };
     fineData = sets;
     const d = await getJSON('data/noaa_pop.json');
     popData = d.periods.slice(0, 12).map(q => ({ from: Date.parse(q.from), to: Date.parse(q.to), p: q.p }));
@@ -522,6 +528,8 @@ function scaleSteps(c) {
   if (c.id === 'pop') return { what: 'any rain or snow (0.01 inch or more), NOAA', white: '<15%', steps: ['15%', '25%', '55%', '75%'], at: [15, 25, 55, 75, 101] };
   if (c.id === 'tornado' && hasOurs(c) && state.cats[c.id].src === 'ours' && curWindow(c.id))
     return { what: 'chance of ' + OURS_WHAT.tornado + '. NOAA watches and warnings are drawn on top, in the 2nd and 3rd colour', white: '<2%', steps: ['2%', '5%', '10%', '30%'], at: [2, 5, 10, 30, 101] };
+  if (within25(c.id) && lead === 1 && hasOurs(c) && state.cats[c.id].src === 'ours' && curWindow(c.id))
+    return { what: 'chance of ' + oursWhat(c.id) + '. NOAA warnings are drawn on top', white: '<5%', steps: ['5%', '15%', '30%', '45%'], at: [5, 15, 30, 45, 101] };
   if (hasOurs(c) && state.cats[c.id].src === 'ours' && curWindow(c.id))
     return { what: 'chance of ' + OURS_WHAT[c.id], white: '<10%', steps: ['10%', '25%', '50%', '75%'], at: [10, 25, 50, 75, 101] };
   const o = { tornado: ['2%', '5%', '10%', '30%'], wind: ['5%', '15%', '30%', '45%'], hail: ['5%', '15%', '30%', '45%'] }[c.id];

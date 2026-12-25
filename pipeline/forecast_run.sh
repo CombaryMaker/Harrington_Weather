@@ -30,6 +30,13 @@ while read -r cat day <&3; do
         fi
       fi ;;
     hail|wind)
+      # since 25 Dec 2026: hail (1 inch, 2 inches) and severe wind within 25 miles on the small cells (race/severe_fine, version B); one run makes both.
+      # If its inputs cannot be had, the forecast by 2.5-degree regions below is made instead, and the app says "somewhere in this region".
+      mkdir -p out/fine
+      if [ ! -f "out/severe_$day.done" ] && [ ! -f "out/severe_$day.no" ]; then
+        timeout 900 $PY pipeline/severe_live.py "$day" models/severe.joblib race/cells/stations.csv out && touch "out/severe_$day.done" || { rm -f out/{hail,wind}_"$day".csv out/fine/{hail,wind,sighail}_"$day".csv; touch "out/severe_$day.no"; echo "hail and wind: made by regions"; }
+      fi
+      [ ! -f "out/severe_$day.done" ] || continue
       h="work_fc/storm_$day/hail"; mkdir -p "$h" "work_fc/storm_$day/wind"
       if [ ! -f "$h/fetched" ]; then   # the HRRR 11 UTC inputs are shared by hail and wind
         ( cd "$h" && $PY "$R/pipeline/run_race_tool.py" grid "$R/models/$cat.joblib" \

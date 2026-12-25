@@ -68,7 +68,7 @@ def main(indir, outdir, run_time, published=None):
         cats[cat] = window(cat, day); days.append(str(day))
         cells = {r['cell']: float(r['p']) for r in rows} if 'cell' in rows[0] else area_cells(rows) if 'lat0' in rows[0] else station_cells(rows)
         for c, p in cells.items():
-            if not ((0.02 if cat == 'tornado' else 0.10) <= p <= 1.0): continue  # the app shows nothing below a 10% chance (tornado: 2%, as NOAA's outlook)
+            if not ((0.02 if cat == 'tornado' else 0.05 if cat in ('hail', 'wind') and 'cell' in rows[0] else 0.10) <= p <= 1.0): continue  # the app shows nothing below a 10% chance (tornado 2%, hail and wind 5%, as NOAA's outlook)
             ring = [(round(lng, 4), round(lat, 4)) for lat, lng in h3.cell_to_boundary(c)]; ring.append(ring[0])
             feats.append({'type': 'Feature', 'geometry': {'type': 'Polygon', 'coordinates': [ring]},
                           'properties': {'cat': cat, 'p': round(p, 3)}})

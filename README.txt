@@ -14,7 +14,9 @@ afternoon thunderstorms, dangerous heat (heat index of 100 F or more) and high h
 each from May to September, and freezing rain and dangerous cold (wind chill of 0 F or lower), each from October to
 April. Each forecast is issued only in the months it was raced in. Since 25 December 2026 tornadoes too: ours uses the Storm
 Prediction Center's early outlook (06 UTC) as one input and was ahead of the Center's 13 UTC outlook in 2025 and in January to
-November 2026 (race/tornado, race_results/tornado). Hurricanes use NOAA's forecasts (National Hurricane Center); fire weather uses NOAA's alerts. Until a Harrington forecast is
+November 2026 (race/tornado, race_results/tornado). From the same day hail (1 inch, 2 inches) and severe wind are forecast
+the same way on the small cells, within 25 miles (pipeline/severe_live.py, race/severe_fine, race_results/severe_fine); the
+first versions, by 2.5-degree regions, are made only when the new inputs cannot be had. Hurricanes use NOAA's forecasts (National Hurricane Center); fire weather uses NOAA's alerts. Until a Harrington forecast is
 published, and outside its months, the app shows NOAA for that category and says so. NOAA issues no forecast of a dew
 point of 70 F or more, so the humidity layer shows the Harrington forecast or nothing. Active National Weather Service
 warnings (for tornadoes the watches too) stay on the map in either mode.

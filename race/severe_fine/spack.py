@@ -1,0 +1,4 @@
+# puts the three app models, the climatology and the last known El Nino and Madden-Julian files into one file for the app -> models/severe.joblib
+import joblib, numpy as np, sys; exec(open('sfeats.py').read().split("if __name__ ==")[0].replace('os.path.abspath(__file__)', "os.path.abspath('sfeats.py')")); K = ('hail', 'sighail', 'wind'); A = {k: joblib.load(f'app_{k}.joblib') for k in K}
+assert all(len(x) == len(y) and all(np.array_equal(p, q) for p, q in zip(x['edges'], y['edges'])) for x in A.values() for y in A.values())
+joblib.dump(dict(target='severe', order=KS, clim=np.stack([np.log(CLS[k]).astype(np.float32) for k in KS]), models={k: dict(start=A[k]['start'], trees=A[k]['trees']) for k in K}, edges=A['hail']['edges'], jj=jj, ii=ii, lat=B['lat'], lon=B['lon'], wk=open('wk.txt').read(), romi=open('romi.txt').read(), note='Version B, rules 7-10; learned 2019 to 30 Nov 2026'), sys.argv[1], compress=3)

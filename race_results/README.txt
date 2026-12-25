@@ -54,7 +54,7 @@ Heavy rain: in 2025 MOS rescaled has a slightly lower false-alarm ratio (0.617 a
 
 NEWER TEST, 25 DECEMBER 2026 (folder severe_fine/)
 Hail and wind on SPC's own terms (a report within 25 miles, points 24 miles apart), 2025 and January to November 2026: ours is ahead of
-SPC's 13 UTC outlook for 2-inch hail, any severe wind and 1-inch hail. It is not ahead for wind of 65 kt and above. Research only, not in the app.
+SPC's 13 UTC outlook for 2-inch hail, any severe wind and 1-inch hail. It is not ahead for wind of 65 kt and above. The three wins are in the app since 25 December 2026.
 
 THE FIVE RACES OF 22 DECEMBER 2026 (folder five/)
 Afternoon thunderstorms, freezing rain, dangerous heat, high humidity and dangerous cold, raced the same way (learn

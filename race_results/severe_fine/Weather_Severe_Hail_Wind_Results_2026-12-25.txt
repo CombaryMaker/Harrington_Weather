@@ -41,7 +41,8 @@ WHAT IT IS AND IS NOT
 - These events stay hard to pin down: at our cut-off, 2-inch hail caught 42% and 45% of the points, and about 87 in 100 warned points had none. SPC, scored the same way, does worse on the combined score.
 - 2026 truth is SPC's preliminary reports; 2019-2025 is NOAA's final record. 2025 had been looked at in December with another method.
 - SPC changed the format of its marked significant areas in 2026; any marked area counts as marked.
-- Research only. Not in the app: the hail and wind layers there are still the December versions.
+- In the app since 25 December 2026: version B for 1-inch hail, 2-inch hail and severe wind, same recipe, learned on 2019 to 30 November 2026. The app's code gives the research numbers on 12 days
+  (REPLAY-app-code.txt); one rule was added, that 2-inch hail is never shown as more likely than 1-inch hail. 65 knots is not in the app.
 - During the final run a file-loading slip and lack of memory stopped the script after scores had been printed; model and settings were unchanged, and the repeated 2-inch hail run gave the same numbers (rules 8 and 9).
 
 RAW OUTPUT

@@ -46,14 +46,14 @@ def storm_model(d):
     if np.isnan(u[2, :15, 0]).any() or np.isnan(e[:, 0, 0]).any() or np.isnan(u[:2, :, 0]).all((1, 2, 3)).any(): raise SystemExit('NOAA HRRR runs not complete')
     return np.round(np.nan_to_num(u, nan=-1) * 4).clip(-4, 32000).astype(np.int16), e.astype(np.float16)
 # ---------- SPC outlook shapes ----------
-def outlook(b, lat, lon):
-    """tornado chance at each point, and inside the marked significant area or not; None if the file is not there"""
+def outlook(b, lat, lon, word='torn'):
+    """SPC's chance (tornado, or the kind named by word) at each point, and inside the marked significant area or not; None if the file is not there"""
     if b is None: return None
     try: z = zipfile.ZipFile(io.BytesIO(b))
     except Exception: return None
     N = z.namelist(); out = np.zeros((2, len(lat)), np.float32); got = False
-    for s in [x for x in N if x.endswith('.shp') and 'torn' in x.lower()]:
-        b = s[:-4]; r = shapefile.Reader(shp=io.BytesIO(z.read(s)), dbf=io.BytesIO(z.read(b + '.dbf'))); prj = z.read(b + '.prj').decode() if b + '.prj' in N else 'EPSG:4326'; xy = pyproj.Transformer.from_crs('EPSG:4326', pyproj.CRS.from_user_input(prj), always_xy=True).transform(lon, lat); sig = 'sigtorn' in b.lower() or 'cig' in b.lower(); got |= not sig
+    for s in [x for x in N if x.endswith('.shp') and word in x.lower()]:
+        b = s[:-4]; r = shapefile.Reader(shp=io.BytesIO(z.read(s)), dbf=io.BytesIO(z.read(b + '.dbf'))); prj = z.read(b + '.prj').decode() if b + '.prj' in N else 'EPSG:4326'; xy = pyproj.Transformer.from_crs('EPSG:4326', pyproj.CRS.from_user_input(prj), always_xy=True).transform(lon, lat); sig = 'sig' + word in b.lower() or 'cig' in b.lower(); got |= not sig
         for sh, rec in zip(r.shapes(), r.records()):
             if sh.shapeType == 0 or not sh.points: continue
             v = str(rec.as_dict().get('DN', rec[0])); lab = str(rec.as_dict().get('LABEL', '')); g = sg.shape(sh.__geo_interface__); m = shapely.contains_xy(g if g.is_valid else g.buffer(0), *xy)
