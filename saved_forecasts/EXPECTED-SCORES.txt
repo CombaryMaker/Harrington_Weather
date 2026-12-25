@@ -1,0 +1,41 @@
+dangerous_cold_day1        2022-2024 noaa_blend_retuned  days   636 events  14064 | accuracy ours 0.7312 theirs 0.7117 | ranking ours 0.9951 theirs 0.9946 | warnings ours 0.7534 theirs 0.7371
+dangerous_cold_day1        2025      noaa_blend_retuned  days   211 events   5362 | accuracy ours 0.7488 theirs 0.7246 | ranking ours 0.9964 theirs 0.9959 | warnings ours 0.7997 theirs 0.7802
+dense_fog_day1_2025        2025      noaa_blend_retuned  days   364 events   4540 | accuracy ours 0.1642 theirs 0.1192 | ranking ours 0.9219 theirs 0.9069 | warnings ours 0.2688 theirs 0.2474
+freezing_rain_day1         2022-2024 noaa_blend_retuned  days   636 events    733 | accuracy ours 0.2364 theirs 0.1545 | ranking ours 0.9846 theirs 0.9417 | warnings ours 0.2627 theirs 0.2089
+freezing_rain_day1         2025      noaa_blend_retuned  days   211 events    258 | accuracy ours 0.2870 theirs 0.2161 | ranking ours 0.9848 theirs 0.9545 | warnings ours 0.3111 theirs 0.2702
+hail_1_inch_day1_2025      2025      noaa_blend_retuned  days   364 events   1541 | accuracy ours 0.2924 theirs 0.1134 | ranking ours 0.9661 theirs 0.9266 | warnings ours 0.3485 theirs 0.2273
+heat_day1                  2022-2024 noaa_blend_retuned  days   459 events  19810 | accuracy ours 0.7121 theirs 0.6929 | ranking ours 0.9940 theirs 0.9930 | warnings ours 0.7947 theirs 0.7871
+heat_day1                  2025      noaa_blend_retuned  days   152 events   5843 | accuracy ours 0.6683 theirs 0.6413 | ranking ours 0.9928 theirs 0.9913 | warnings ours 0.7636 theirs 0.7532
+heavy_rain_day1            2022-2024 noaa_blend_retuned  days  1015 events   3358 | accuracy ours 0.2824 theirs 0.2294 | ranking ours 0.9766 theirs 0.9733 | warnings ours 0.3006 theirs 0.2783
+heavy_rain_day1            2022-2024 ecmwf_retuned       days  1017 events   3367 | accuracy ours 0.2818 theirs 0.1998 | ranking ours 0.9765 theirs 0.9598
+heavy_rain_day1            2025      noaa_blend_retuned  days   364 events   1146 | accuracy ours 0.2554 theirs 0.1891 | ranking ours 0.9788 theirs 0.9693 | warnings ours 0.2780 theirs 0.2337
+heavy_rain_day1            2025      ecmwf_retuned       days   364 events   1146 | accuracy ours 0.2554 theirs 0.1739 | ranking ours 0.9788 theirs 0.9595
+heavy_rain_day2            2022-2024 noaa_blend_retuned  days  1036 events   3466 | accuracy ours 0.2070 theirs 0.1656 | ranking ours 0.9669 theirs 0.9628 | warnings ours 0.2279 theirs 0.2158
+heavy_rain_day2            2022-2024 ecmwf_retuned       days  1037 events   3471 | accuracy ours 0.2067 theirs 0.1631 | ranking ours 0.9668 theirs 0.9534
+heavy_rain_day2            2025      noaa_blend_retuned  days   364 events   1146 | accuracy ours 0.1741 theirs 0.1258 | ranking ours 0.9665 theirs 0.9585 | warnings ours 0.2041 theirs 0.1792
+heavy_rain_day2            2025      ecmwf_retuned       days   364 events   1146 | accuracy ours 0.1741 theirs 0.1312 | ranking ours 0.9665 theirs 0.9523
+heavy_rain_day3            2022-2024 ecmwf_retuned       days  1017 events   3378 | accuracy ours 0.1633 theirs 0.1324 | ranking ours 0.9587 theirs 0.9446
+heavy_rain_day3            2025      ecmwf_retuned       days   364 events   1146 | accuracy ours 0.1530 theirs 0.1217 | ranking ours 0.9587 theirs 0.9431
+heavy_rain_day4            2022-2024 ecmwf_retuned       days  1020 events   3480 | accuracy ours 0.1300 theirs 0.1092 | ranking ours 0.9484 theirs 0.9350
+heavy_rain_day4            2025      ecmwf_retuned       days   364 events   1160 | accuracy ours 0.1239 theirs 0.1013 | ranking ours 0.9492 theirs 0.9334
+heavy_rain_day5            2022-2024 ecmwf_retuned       days  1022 events   3447 | accuracy ours 0.0956 theirs 0.0810 | ranking ours 0.9320 theirs 0.9180
+heavy_rain_day5            2025      ecmwf_retuned       days   364 events   1160 | accuracy ours 0.0916 theirs 0.0771 | ranking ours 0.9326 theirs 0.9162
+humidity_day1              2022-2024 noaa_blend_retuned  days   459 events  30765 | accuracy ours 0.6444 theirs 0.6336 | ranking ours 0.9917 theirs 0.9910 | warnings ours 0.8105 theirs 0.8041
+humidity_day1              2025      noaa_blend_retuned  days   152 events  11626 | accuracy ours 0.7095 theirs 0.6986 | ranking ours 0.9934 theirs 0.9927 | warnings ours 0.8410 theirs 0.8388
+severe_wind_day1_2025      2025      noaa_blend_retuned  days   364 events   3135 | accuracy ours 0.2914 theirs 0.1427 | ranking ours 0.9460 theirs 0.9026 | warnings ours 0.3899 theirs 0.2856
+snow_day1                  2022-2024 noaa_blend_retuned  days   594 events   1475 | accuracy ours 0.3702 theirs 0.2753 | ranking ours 0.9921 theirs 0.9864 | warnings ours 0.3676 theirs 0.3178
+snow_day1                  2022-2024 ecmwf_retuned       days   496 events   1223 | accuracy ours 0.3739 theirs 0.2741 | ranking ours 0.9924 theirs 0.9806
+snow_day1                  2025      noaa_blend_retuned  days   211 events    473 | accuracy ours 0.4002 theirs 0.2794 | ranking ours 0.9937 theirs 0.9870 | warnings ours 0.3973 theirs 0.3284
+snow_day1                  2025      ecmwf_retuned       days   211 events    473 | accuracy ours 0.4002 theirs 0.3083 | ranking ours 0.9937 theirs 0.9865
+snow_day2                  2022-2024 noaa_blend_retuned  days   605 events   1506 | accuracy ours 0.2879 theirs 0.1868 | ranking ours 0.9874 theirs 0.9759 | warnings ours 0.2933 theirs 0.2310
+snow_day2                  2022-2024 ecmwf_retuned       days   472 events   1225 | accuracy ours 0.2971 theirs 0.2336 | ranking ours 0.9873 theirs 0.9817
+snow_day2                  2025      noaa_blend_retuned  days   211 events    473 | accuracy ours 0.3083 theirs 0.1957 | ranking ours 0.9890 theirs 0.9773 | warnings ours 0.3221 theirs 0.2530
+snow_day2                  2025      ecmwf_retuned       days   211 events    473 | accuracy ours 0.3083 theirs 0.2583 | ranking ours 0.9890 theirs 0.9863
+snow_day3                  2022-2024 ecmwf_retuned       days   485 events   1193 | accuracy ours 0.2440 theirs 0.1902 | ranking ours 0.9829 theirs 0.9762
+snow_day3                  2025      ecmwf_retuned       days   211 events    473 | accuracy ours 0.2573 theirs 0.1918 | ranking ours 0.9849 theirs 0.9815
+snow_day4                  2022-2024 ecmwf_retuned       days   470 events   1153 | accuracy ours 0.1717 theirs 0.1380 | ranking ours 0.9746 theirs 0.9688
+snow_day4                  2025      ecmwf_retuned       days   211 events    475 | accuracy ours 0.1944 theirs 0.1643 | ranking ours 0.9781 theirs 0.9763
+snow_day5                  2022-2024 ecmwf_retuned       days   480 events   1198 | accuracy ours 0.1479 theirs 0.1242 | ranking ours 0.9654 theirs 0.9607
+snow_day5                  2025      ecmwf_retuned       days   211 events    475 | accuracy ours 0.1654 theirs 0.1400 | ranking ours 0.9700 theirs 0.9672
+thunderstorms_day1         2022-2024 noaa_blend_retuned  days   459 events  18692 | accuracy ours 0.3695 theirs 0.2773 | ranking ours 0.9357 theirs 0.9151 | warnings ours 0.4456 theirs 0.3939
+thunderstorms_day1         2025      noaa_blend_retuned  days   152 events   6620 | accuracy ours 0.3801 theirs 0.2633 | ranking ours 0.9365 theirs 0.9117 | warnings ours 0.4625 theirs 0.4001
