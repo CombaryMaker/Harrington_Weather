@@ -307,7 +307,7 @@ day,target,sid,window_from,window_to,made_utc,ours_p,ours_cut,ours_call,mos_run,
 2026-12-24,snow,SBN,2026-12-25T00:00Z,2026-12-25T06:00Z,2026-12-24T20:18Z,0.0004,0.2036,0,2026-12-24T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 99%, type S yes",0,"0.00 in melted, snow reported, 6 reports",scored,2026-12-25T07:37Z
 2026-12-24,snow,SEP,2026-12-25T00:00Z,2026-12-25T06:00Z,2026-12-24T20:18Z,0.0000,0.2036,0,2026-12-24T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 32%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-25T07:37Z
 2026-12-24,snow,SLC,2026-12-25T00:00Z,2026-12-25T06:00Z,2026-12-24T20:18Z,0.0000,0.2036,0,2026-12-24T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 96%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-25T07:37Z
-2026-12-24,snow,TCM,2026-12-25T00:00Z,2026-12-25T06:00Z,2026-12-24T20:18Z,0.0023,0.2036,0,2026-12-24T18:00Z,0,"amount category 1 (2 = 0.10 in or more), snow chance 4%, type S no",,,open,
+2026-12-24,snow,TCM,2026-12-25T00:00Z,2026-12-25T06:00Z,2026-12-24T20:18Z,0.0023,0.2036,0,2026-12-24T18:00Z,0,"amount category 1 (2 = 0.10 in or more), snow chance 4%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
 2026-12-24,snow,TTN,2026-12-25T00:00Z,2026-12-25T06:00Z,2026-12-24T20:18Z,0.0009,0.2036,0,2026-12-24T18:00Z,0,"amount category 4 (2 = 0.10 in or more), snow chance 2%, type S no",0,"0.27 in melted, snow not reported, 6 reports",scored,2026-12-25T07:37Z
 2026-12-24,rain,ABE,2026-12-25T00:00Z,2026-12-25T06:00Z,2026-12-24T20:18Z,0.1284,0.2100,0,2026-12-24T18:00Z,1,"amount category 4 (4 = 0.50 in or more), chance of precipitation 100%",0,"0.41 in, 6 reports",scored,2026-12-25T07:37Z
 2026-12-24,rain,ACT,2026-12-25T00:00Z,2026-12-25T06:00Z,2026-12-24T20:18Z,0.0000,0.2100,0,2026-12-24T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 1%",0,"0.00 in, 6 reports",scored,2026-12-25T07:37Z
@@ -332,7 +332,7 @@ day,target,sid,window_from,window_to,made_utc,ours_p,ours_cut,ours_call,mos_run,
 2026-12-24,rain,SBN,2026-12-25T00:00Z,2026-12-25T06:00Z,2026-12-24T20:18Z,0.0001,0.2100,0,2026-12-24T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2026-12-25T07:37Z
 2026-12-24,rain,SEP,2026-12-25T00:00Z,2026-12-25T06:00Z,2026-12-24T20:18Z,0.0000,0.2100,0,2026-12-24T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2026-12-25T07:37Z
 2026-12-24,rain,SLC,2026-12-25T00:00Z,2026-12-25T06:00Z,2026-12-24T20:18Z,0.0001,0.2100,0,2026-12-24T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2026-12-25T07:37Z
-2026-12-24,rain,TCM,2026-12-25T00:00Z,2026-12-25T06:00Z,2026-12-24T20:18Z,0.0017,0.2100,0,2026-12-24T18:00Z,0,"amount category 1 (4 = 0.50 in or more), chance of precipitation 75%",,,open,
+2026-12-24,rain,TCM,2026-12-25T00:00Z,2026-12-25T06:00Z,2026-12-24T20:18Z,0.0017,0.2100,0,2026-12-24T18:00Z,0,"amount category 1 (4 = 0.50 in or more), chance of precipitation 75%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
 2026-12-24,rain,TTN,2026-12-25T00:00Z,2026-12-25T06:00Z,2026-12-24T20:18Z,0.1034,0.2100,0,2026-12-24T18:00Z,1,"amount category 4 (4 = 0.50 in or more), chance of precipitation 100%",0,"0.27 in, 6 reports",scored,2026-12-25T07:37Z
 2026-12-24,cold,ABE,2026-12-25T06:00Z,2026-12-25T12:00Z,2026-12-24T19:54Z,0.0000,0.4797,0,2026-12-24T18:00Z,0,lowest wind chill 27 F (from MOS temperature and wind),0,"lowest wind chill 25 F, 12 reports",scored,2026-12-25T13:26Z
 2026-12-24,cold,ACT,2026-12-25T06:00Z,2026-12-25T12:00Z,2026-12-24T19:54Z,0.0002,0.4797,0,2026-12-24T18:00Z,0,lowest wind chill 12 F (from MOS temperature and wind),0,"lowest wind chill 19 F, 6 reports",scored,2026-12-25T13:26Z
@@ -409,56 +409,56 @@ day,target,sid,window_from,window_to,made_utc,ours_p,ours_cut,ours_call,mos_run,
 2026-12-25,fog,SLC,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0483,0.1772,0,,,,,,open,
 2026-12-25,fog,TCM,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0933,0.1772,0,,,,,,open,
 2026-12-25,fog,TTN,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0025,0.1772,0,,,,,,open,
-2026-12-25,snow,ABE,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,,,,,,open,
-2026-12-25,snow,ACT,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,,,,,,open,
-2026-12-25,snow,AKO,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.2036,0,,,,,,open,
-2026-12-25,snow,ATL,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,,,,,,open,
-2026-12-25,snow,BKF,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,,,,,,open,
-2026-12-25,snow,BLI,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,,,,,,open,
-2026-12-25,snow,COS,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,,,,,,open,
-2026-12-25,snow,CYS,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,,,,,,open,
-2026-12-25,snow,EWR,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,,,,,,open,
-2026-12-25,snow,GVT,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,,,,,,open,
-2026-12-25,snow,HQM,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.2036,0,,,,,,open,
-2026-12-25,snow,LNR,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,,,,,,open,
-2026-12-25,snow,LXV,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0069,0.2036,0,,,,,,open,
-2026-12-25,snow,MCN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,,,,,,open,
-2026-12-25,snow,MDW,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,,,,,,open,
-2026-12-25,snow,MKE,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,,,,,,open,
-2026-12-25,snow,MSN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,,,,,,open,
-2026-12-25,snow,NOW,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,,,,,,open,
-2026-12-25,snow,PHL,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,,,,,,open,
-2026-12-25,snow,PVU,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0018,0.2036,0,,,,,,open,
-2026-12-25,snow,SBN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,,,,,,open,
-2026-12-25,snow,SEP,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,,,,,,open,
-2026-12-25,snow,SLC,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0266,0.2036,0,,,,,,open,
-2026-12-25,snow,TCM,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,,,,,,open,
-2026-12-25,snow,TTN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,,,,,,open,
-2026-12-25,rain,ABE,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,,,,,,open,
-2026-12-25,rain,ACT,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,,,,,,open,
-2026-12-25,rain,AKO,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.2100,0,,,,,,open,
-2026-12-25,rain,ATL,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,,,,,,open,
-2026-12-25,rain,BKF,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.2100,0,,,,,,open,
-2026-12-25,rain,BLI,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.2100,0,,,,,,open,
-2026-12-25,rain,COS,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.2100,0,,,,,,open,
-2026-12-25,rain,CYS,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.2100,0,,,,,,open,
-2026-12-25,rain,EWR,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,,,,,,open,
-2026-12-25,rain,GVT,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,,,,,,open,
-2026-12-25,rain,HQM,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0004,0.2100,0,,,,,,open,
-2026-12-25,rain,LNR,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,,,,,,open,
-2026-12-25,rain,LXV,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0002,0.2100,0,,,,,,open,
-2026-12-25,rain,MCN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,,,,,,open,
-2026-12-25,rain,MDW,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,,,,,,open,
-2026-12-25,rain,MKE,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,,,,,,open,
-2026-12-25,rain,MSN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,,,,,,open,
-2026-12-25,rain,NOW,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.2100,0,,,,,,open,
-2026-12-25,rain,PHL,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,,,,,,open,
-2026-12-25,rain,PVU,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0002,0.2100,0,,,,,,open,
-2026-12-25,rain,SBN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,,,,,,open,
-2026-12-25,rain,SEP,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,,,,,,open,
-2026-12-25,rain,SLC,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0002,0.2100,0,,,,,,open,
-2026-12-25,rain,TCM,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.2100,0,,,,,,open,
-2026-12-25,rain,TTN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,,,,,,open,
+2026-12-25,snow,ABE,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 93%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,ACT,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 0%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,AKO,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 82%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,ATL,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 26%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,BKF,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 98%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,BLI,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 12%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,COS,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 98%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,CYS,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 98%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,EWR,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 91%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,GVT,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 0%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,HQM,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 0%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,LNR,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 62%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,LXV,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0069,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 99%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,MCN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 19%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,MDW,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 57%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,MKE,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 52%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,MSN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 65%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,NOW,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 2%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,PHL,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 92%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,PVU,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0018,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 97%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,SBN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 66%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,SEP,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 0%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,SLC,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0266,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 97%, type S yes",0,"0.00 in melted, snow reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,snow,TCM,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 8%, type S no",,,open,
+2026-12-25,snow,TTN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 92%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,ABE,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,ACT,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,AKO,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 3%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,ATL,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,BKF,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,BLI,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 24%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,COS,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,CYS,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 4%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,EWR,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,GVT,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,HQM,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0004,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 23%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,LNR,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,LXV,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0002,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 9%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,MCN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,MDW,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,MKE,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,MSN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,NOW,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 13%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,PHL,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,PVU,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0002,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 16%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,SBN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,SEP,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,SLC,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0002,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 18%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,rain,TCM,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 7%",,,open,
+2026-12-25,rain,TTN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
 2026-12-25,cold,ABE,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,,,,,,open,
 2026-12-25,cold,ACT,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,,,,,,open,
 2026-12-25,cold,AKO,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0016,0.4794,0,,,,,,open,
@@ -484,28 +484,28 @@ day,target,sid,window_from,window_to,made_utc,ours_p,ours_cut,ours_call,mos_run,
 2026-12-25,cold,SLC,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0010,0.4794,0,,,,,,open,
 2026-12-25,cold,TCM,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,,,,,,open,
 2026-12-25,cold,TTN,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,,,,,,open,
-2026-12-25,ice,ABE,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0005,0.3429,0,,,,,,open,
-2026-12-25,ice,ACT,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.3429,0,,,,,,open,
-2026-12-25,ice,AKO,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0002,0.3429,0,,,,,,open,
-2026-12-25,ice,ATL,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0003,0.3429,0,,,,,,open,
-2026-12-25,ice,BKF,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0008,0.3429,0,,,,,,open,
-2026-12-25,ice,BLI,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0018,0.3429,0,,,,,,open,
-2026-12-25,ice,COS,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.3429,0,,,,,,open,
-2026-12-25,ice,CYS,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.3429,0,,,,,,open,
-2026-12-25,ice,EWR,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0004,0.3429,0,,,,,,open,
-2026-12-25,ice,GVT,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.3429,0,,,,,,open,
-2026-12-25,ice,HQM,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.3429,0,,,,,,open,
-2026-12-25,ice,LNR,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0002,0.3429,0,,,,,,open,
-2026-12-25,ice,LXV,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0002,0.3429,0,,,,,,open,
-2026-12-25,ice,MCN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.3429,0,,,,,,open,
-2026-12-25,ice,MDW,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0004,0.3429,0,,,,,,open,
-2026-12-25,ice,MKE,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0010,0.3429,0,,,,,,open,
-2026-12-25,ice,MSN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0035,0.3429,0,,,,,,open,
-2026-12-25,ice,NOW,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0002,0.3429,0,,,,,,open,
-2026-12-25,ice,PHL,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.3429,0,,,,,,open,
-2026-12-25,ice,PVU,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0002,0.3429,0,,,,,,open,
-2026-12-25,ice,SBN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0008,0.3429,0,,,,,,open,
-2026-12-25,ice,SEP,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.3429,0,,,,,,open,
-2026-12-25,ice,SLC,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0013,0.3429,0,,,,,,open,
-2026-12-25,ice,TCM,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0110,0.3429,0,,,,,,open,
-2026-12-25,ice,TTN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0004,0.3429,0,,,,,,open,
+2026-12-25,ice,ABE,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0005,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,ACT,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,AKO,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0002,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,ATL,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0003,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,BKF,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0008,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,BLI,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0018,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,COS,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,CYS,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,EWR,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0004,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,GVT,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 18 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,HQM,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,LNR,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0002,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,LXV,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0002,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,MCN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,MDW,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0004,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,MKE,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0010,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,MSN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0035,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,NOW,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0002,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 17 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,PHL,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,PVU,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0002,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 8 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,SBN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0008,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,SEP,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 18 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,SLC,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0013,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 8 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,TCM,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0110,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 32 reports",scored,2026-12-26T10:15Z
+2026-12-25,ice,TTN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0004,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
