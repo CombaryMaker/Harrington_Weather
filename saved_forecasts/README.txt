@@ -32,6 +32,7 @@ KNOWN LIMITS, SAID UP FRONT
   - ECMWF's public archives used here hold its rain and temperature only.
   - 2022-2024 are the years on which versions were compared. Some versions were looked at on 2025 more than once.
   - The race against NOAA's Storm Prediction Center for hail and wind is in ../race_results/hail and ../race_results/wind.
-  - Forecasts for 10 days and more are not in this folder yet; their scores are in ../race_results/long_range.
+  - Forecasts for 6 to 14 days (snow, heavy rain, thunderstorms) and the 25 December versions of days 1 to 5 are in the
+    folder 2026-12-25, with their own README and score script. Their scores are in ../race_results/2026-12-25.
   - The most independent check is the outcome itself: airport reports are public at the Iowa Environmental Mesonet (IEM ASOS archive),
     hail and wind reports at NOAA's Storm Prediction Center.

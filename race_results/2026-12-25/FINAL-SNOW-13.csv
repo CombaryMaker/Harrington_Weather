@@ -1,0 +1,4 @@
+weather,day,period,events,evenings,accuracy_ours,accuracy_ECMWF,error_saved_pct,ahead_pct_of_redraws,ranking_ours,ranking_ECMWF,warnings_ours,warnings_ECMWF
+Snow,13,2019-2024,1883,768,0.0108,0.0084,0.246,100.0,0.8365,0.8254,0.0618,0.0599
+Snow,13,2025,475,211,0.0088,0.0076,0.117,74.9,0.8612,0.8504,0.0587,0.0617
+Snow,13,2019-2025,2358,979,0.0104,0.0082,0.22,100.0,0.8417,0.8307,0.0609,0.0604

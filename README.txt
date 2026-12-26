@@ -21,6 +21,13 @@ published, and outside its months, the app shows NOAA for that category and says
 point of 70 F or more, so the humidity layer shows the Harrington forecast or nothing. Active National Weather Service
 warnings (for tornadoes the watches too) stay on the map in either mode.
 
+RESEARCH RESULTS OF 25 DECEMBER 2026 (not in the app yet)
+The scorecard for forecast days 1 to 14 is in race_results/2026-12-25: 230 races, 686 scores, ahead on 665, level on 1,
+behind on 20; with a chance test on accuracy, 117 proven ahead, 17 ties, 2 proven behind, 94 never chance-tested. New that
+day: snow at 6 to 13 days and heavy rain at 9 to 14 days against ECMWF's ensemble, and a station-memory layer for days 1 to
+5. Every forecast behind the new rows is in saved_forecasts/2026-12-25, with a script that reprints the scores. The limits
+are listed in race_results/2026-12-25/README.txt. These are our own measurements; no outside party has rerun them.
+
 This app is not made or endorsed by NOAA. For warnings that affect your safety, follow your local National Weather Service office.
 
 THE CITY WATCH LOG (added 22 December 2026)

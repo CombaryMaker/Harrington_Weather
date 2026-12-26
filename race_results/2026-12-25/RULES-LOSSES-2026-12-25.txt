@@ -1,0 +1,64 @@
+CLEANING UP THE LOSSES. Michael Hugh Harrington. Patent Pending. AI-assisted. Rules written before each score. 25 December 2026.
+
+1. (14:30, before any result) HEAT, COLD, HUMIDITY, 4 AND 5 DAYS, against NOAA's National Blend (NBE, 19 UTC run of the run day), as raced on 23 December: same evenings, stations, events,
+   climatology, yearly re-tuning on the two years before (from 2021), same warning rule. Years 2022-2024 and 2025, both reported. The Blend is scored at its best (re-tuned, or as issued).
+   VERSION B (main): our 23 December forecast (unchanged) plus guidance that was public BEFORE the Blend issue it is raced against:
+     - the Blend of the DAY BEFORE for the same evening (19 UTC the day before, one day longer lead);
+     - NOAA's extended MOS of 12 UTC the same day.
+   Never the Blend issue it is raced against. One last step (logistic, C 0.5) on the same two years as the opponent. One fixed design, no choice among versions.
+   VERSION A: the same without any Blend (extended MOS only). Reported beside it.
+   CONTROL: the guidance alone, without our forecast (yesterday's Blend + MOS). If B is not ahead of the control, the gain is NOAA's and not ours, and that is said.
+   A win = ahead of the Blend in accuracy, and warnings and ranking weighed with it, in BOTH periods, in 95% or more of 1,000 redraws of whole weeks for accuracy.
+
+   Result of rule 1 (14:38): HEAT 4 d: ahead of the Blend 82% / 100% of redraws; 5 d: 75% / 92%. HUMIDITY 4 d: behind by .0011 (41%) / ahead 100%; 5 d: 88% / 90%. COLD 4 d: behind, 4% / 17%.
+   Cold 5 d not scored: the older Blend was not downloaded far enough out. Control (guidance alone) is beaten everywhere. Not yet the win defined in rule 1.
+2. (14:50, before any result) VERSION C = version B plus
+     cold: ECMWF's ensemble mean temperature at 06 UTC (12 UTC run of the run day; point and about 100 miles around), and the run of the day before for the same evening;
+     all three: NOAA's ensemble (GEFS, 12 UTC run of the run day), mean and spread of temperature, humidity and wind at the hours of the event, turned into wind chill, heat index or dew point.
+   Also for all three: our memory of each station's recent errors (over before the run day) for yesterday's Blend, the way we already do it for the GFS.
+   Same last step, same years, same opponent, one design. Cold 5 d gets the older Blend once it is downloaded. Versions B and C are both reported.
+3. (14:50, before any result) THE BLEND PAST DAY 5: snow at 6, 7 and 8 days against NBE of 19 UTC, on whatever evenings the archive holds, scored exactly as at days 4 and 5.
+
+4. (15:00) SNOW AT 10 AND 12 DAYS, against ECMWF re-tuned, 2022-2024, same rows as rule 19's fair race with extra learning years (scores_long2). Known: each of our versions alone is level or just
+   behind. New: an EQUAL-WEIGHT AVERAGE of two of our own forecasts that err differently: "ECMWF start only, six sizes" and "both starts + tree + biomes". No weights are fitted. The single
+   scores had been seen before this was written, the average had not. 2022-2024 is therefore only a first look; it counts as a win only if the same average also leads on 2025.
+   Result of rule 4: 10 days level (51.5%), 12 days behind (0.4%). NOT A WIN.
+5. (15:10, before any result) SNOW 10 AND 12 DAYS, HEAVY RAIN 10 DAYS, "ONE BIG ENSEMBLE": ECMWF's 50 members of the run, plus the 50 of the run a day earlier and of two days earlier (all public before),
+   plus NOAA's ensemble, pooled. Few numbers on purpose: for each run the share of members with the event at the point and at the ~100-mile size, and the temperature term for snow; one logistic step
+   (C 0.5) on all earlier years since 2016; NOAA's part joined on the years that have it, as in the race before. No trees. One design. Opponent, rows and years as in the race of 24 December.
+   Result of rule 5, first look 2022-2024: RAIN 10 d .0269 against ECMWF .0255 (92.6% of redraws), warnings .0689 / .0693 (level). SNOW 10 d .0193 / .0196 (37%): not a win.
+6. (15:20, before any 2025 value was fetched) RAIN 10 D ON 2025: the same "ECMWF runs only" design, frozen, learned on 2016-2024, scored once on October-April evenings of 2025. Snow 10 d is scored the
+   same way for the record. A win for rain = ahead in accuracy in both periods and in 95% of redraws over both periods together.
+
+7. (15:35, the single scores were known, the averages were not) 75 MPH WIND (2025) and TORNADOES EF2+ (2023-2024 and 2025): the equal-weight average of our own versions A and B. No weights fitted.
+   Also for the record: how the size of our chances compares with what happened (calibration), because a forecast can rank well and still lose accuracy by being too high or too low.
+   Result of rule 7: 75 MPH WIND 2025: the average is level with the Storm Prediction Center (+0.08%, ahead in 57% of redraws; before: B behind by 1.0%). EF2+ TORNADOES: the average is ahead in both
+   periods (+0.25%, 58%; +2.90%, 89%; together +1.19%, 87%), before: behind in 2023-2024. Better, not proven.
+
+8. (15:50, before any result) HEAVY SNOW (0.25 inch melted), 1 AND 2 DAYS. The heavy snow figures so far are from our oldest method (16-22 December). New: one logistic step (C 0.5) on five numbers we already
+   have for the same evening: our current snow chance (0.10 inch), our current heavy rain chance (0.50 inch), and from ECMWF's ensemble the share of members with 5 mm and 10 mm and its mean temperature.
+   Learned on all earlier years since 2020 (day 1) or 2019 (day 2). Opponents, each re-tuned on all earlier years and as issued, best one counts score by score: NOAA's National Blend (never raced here
+   before) and GFS MOS. 2022-2024 and 2025. One design.
+   Change to rule 8 before any score was seen (the saved chances of rule 8 start only in 2022): our snow and rain chances are the four-size chances of the 1- and 2-day methods (saved from 2020 on), averaged;
+   for 2 days also the four-size heavy snow chance. Learning years 2021 on, the same as the Blend's.
+RESULT rule 8 (heavy snow, same stations and days, ours learned on 2021 on; our base chances learned 2015-2016 for 1 day and 2018-2020 for 2 days, so no test year is in any learning):
+   1 day: accuracy .2758 against Blend .2040 and GFS MOS .1571 (2022-24); 2025 .2721 / .1955 / .1533. Warnings 2022-25 .3027 against Blend as issued .2609, MOS as issued .2413. Ahead in both periods, 100% of redraws pooled.
+   2 days: accuracy .1966 against Blend .1139 (2022-24); 2025 .1864 / .1103. Warnings 2022-25 .2241 against Blend as issued .1839. Ahead in both periods, 100% of redraws pooled.  -> WIN
+9. (14:50, before any result) SNOW AT 6, 7 AND 8 DAYS against ECMWF, both on equal learning data (the fair race), and against the National Blend (rule 3).
+   Ours = the fair-race version plus yesterday's issues, public the day before: ECMWF's ensemble of the evening before (one day longer lead) and the Blend of the evening before.
+   One design only, written before scoring. Learning years: all before the scored year; Blend columns are zero with a "missing" flag before it exists. Rows for ECMWF: as in the fair race.
+   Rows for the Blend: those with the Blend's forecast of the same evening. Win = ahead with at least 95% of redraws.
+   Rule 8, 2 days, NOAA's GFS MOS added as a third opponent on the same rows (14:41): accuracy .1972 against Blend .1180, MOS .1219 (2022-24); 2025 .1861 / .1141 / .0762. Warnings pooled .2228 against
+   Blend as issued .1860 and MOS as issued .1868 (99.5% of redraws; for 2022-24 alone against MOS as issued 92%). These replace the 2-day figures above.
+CORRECTION (14:40): the ledger's two lines "Heavy snow, day 3" were 2-day results under a wrong label. Heavy snow has never been raced at 3 days. To be removed from the ledger and from the film draft.
+RESULT rule 2, cold 4 days, version C: 2022-24 .5972 against Blend .6074 (1% of redraws) BEHIND; 2025 .6412 / .6265 (98.4%) AHEAD; warnings .6425/.6484 and .7156/.7114. By year (ours, Blend):
+   2022 .5855/.6065, 2023 .5621/.5667, 2024 .6565/.6541, 2025 .6412/.6265. The gap closes as our version gets more years to learn from (1, 2, 3, 4 years). Not a win under the rule.
+RESULT rule 2, cold 5 days, version C: 2022-24 .5380 against Blend .5551 (1.0%) BEHIND; 2025 .5875/.5659 (100%) AHEAD; warnings .6009/.6090 and .6815/.6716. Not a win under the rule.
+RESULT rule 2, version C, heat and humidity (accuracy ours / Blend, share of redraws ahead): HEAT 4 d .5702/.5645 (92.0%), 2025 .5230/.5053 (100%), pooled .5591/.5506 (99.4%). HEAT 5 d .5267/.5241 (71.6%), 2025 .4806/.4690 (99.2%), pooled 88.8%.
+   HUMIDITY 4 d .4842/.4864 (33.1%), 2025 .5728/.5572 (100%), pooled .5089/.5061 (75.5%). HUMIDITY 5 d .4376/.4300 (91.2%), 2025 .5246/.5161 (89.6%), pooled .4618/.4540 (95.9%).
+   Pooled 2022-2025 for cold: 4 d .6105/.6132 (26.1%), 5 d .5531/.5584 (19.1%).
+   None meets the rule-1 bar (95% in BOTH periods separately). Heat 4 d and humidity 5 d reach 95% only with both periods pooled; that pooling was not in the rule.
+RESULT rule 9 and rule 3, snow, 2022-2024 (ECMWF's snow data for 2025 at these days not fetched): against ECMWF 6 d .0860/.0847 (59.4%) level; 7 d .0620/.0628 (39.3%) level; 8 d .0393/.0413 (18.2%) BEHIND. No win.
+   Against the National Blend: 6 d .0860/.0516, 7 d .0619/.0322, 8 d .0393/.0180, ahead in 100% of redraws each -> WIN at all three. At 8 d ECMWF alone also beats the Blend.
+RESULT rule 6, one frozen test on 2025: RAIN 10 d 2025 .0166/.0151 (74.1%); both periods together .0245/.0230 (93.5%) -> ahead in both periods, just short of the 95% bar, NOT a win under the rule.
+   SNOW 10 d 2025 .0221/.0250 (1.9%) BEHIND.

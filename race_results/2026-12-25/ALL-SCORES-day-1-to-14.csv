@@ -1,0 +1,231 @@
+weather,day,years,opponent,accuracy ours,accuracy theirs,accuracy result,ranking ours,ranking theirs,ranking result,warnings ours,warnings theirs,warnings result,note,accuracy: win or tie?
+Dangerous cold,1,2022-2024,NOAA National Blend,0.7316,0.7117,ahead,0.9952,0.9945,ahead,0.7253,0.6999,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Dangerous cold,1,2025,NOAA National Blend,0.7504,0.7246,ahead,0.9964,0.9959,ahead,0.7977,0.7814,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Dense fog,1,2025,NOAA LAMP,0.1645,0.1365,ahead,0.9216,0.9079,ahead,0.2699,0.2548,ahead,,PROVEN AHEAD (100% of redraws)
+Freezing rain,1,2022-2024,NOAA National Blend,0.2364345267937965,0.16343033455805644,ahead,0.9845644960099268,0.9415332658688873,ahead,0.2626728110599078,0.2089009990917348,ahead,,PROVEN AHEAD (100% of redraws)
+Freezing rain,1,2025,NOAA National Blend,0.2869999944320344,0.2251336361819467,ahead,0.9858201622408315,0.9543623313835139,ahead,0.3110539845758355,0.2727272727272727,ahead,,PROVEN AHEAD (100% of redraws)
+Hail 1 in,1,2025,NOAA Storm Prediction Center,0.1368,0.0923,ahead,0.9644,0.9548,ahead,0.1844,0.1448,ahead,ours uses the Center's own earlier outlook as an input,PROVEN AHEAD (100% of redraws)
+Hail 1 in,1,Jan-Nov 2026,NOAA Storm Prediction Center,0.1498,0.1008,ahead,0.9587,0.9477,ahead,0.1941,0.1615,ahead,ours uses the Center's own earlier outlook as an input,PROVEN AHEAD (100% of redraws)
+Hail 2 in,1,2025,NOAA Storm Prediction Center,0.0754,0.0447,ahead,0.9881,0.9847,ahead,0.114,0.0804,ahead,ours uses the Center's own earlier outlook as an input,PROVEN AHEAD (100% of redraws)
+Hail 2 in,1,Jan-Nov 2026,NOAA Storm Prediction Center,0.0768,0.0457,ahead,0.9794,0.9741,ahead,0.1109,0.0774,ahead,ours uses the Center's own earlier outlook as an input,PROVEN AHEAD (100% of redraws)
+Heat,1,2022-2024,NOAA National Blend,0.7131,0.6929,ahead,0.994,0.993,ahead,0.8105,0.8016,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heat,1,2025,NOAA National Blend,0.6722,0.6413,ahead,0.9929,0.9913,ahead,0.7674,0.7496,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heavy rain,1,2022-2024,NOAA National Blend,0.2856,0.2294,ahead,0.9774,0.9736,ahead,0.3059,0.2804,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heavy rain,1,2025,NOAA National Blend,0.2588,0.1891,ahead,0.9789,0.9694,ahead,0.2778,0.2418,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heavy rain (Europe),1,2022-2024,ECMWF,0.2253,0.1858,ahead,0.9736,0.964,ahead,0.2434,0.2205,ahead,,not resampled
+Heavy rain (Europe),1,2025,ECMWF,0.2656,0.2327,ahead,0.9758,0.9679,ahead,0.2853,0.2554,ahead,,not resampled
+Heavy rain (U.S.),1,2022-2024,ECMWF,0.285,0.1998,ahead,0.9773,0.9599,ahead,0.3053,0.2369,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heavy rain (U.S.),1,2025,ECMWF,0.2588,0.1739,ahead,0.9789,0.9595,ahead,0.2778,0.2126,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heavy snow (0.25 in melted),1,2022-2024,NOAA GFS MOS,0.2758,0.1571,ahead,0.9947,0.9874,ahead,0.3,0.2364,ahead,25 December version,PROVEN AHEAD (100% of redraws)
+Heavy snow (0.25 in melted),1,2022-2024,NOAA National Blend,0.2758,0.204,ahead,0.9947,0.9913,ahead,0.3,0.2601,ahead,25 December version,PROVEN AHEAD (100% of redraws)
+Heavy snow (0.25 in melted),1,2025,NOAA GFS MOS,0.2721,0.1533,ahead,0.9922,0.9875,ahead,0.3099,0.2551,ahead,25 December version,PROVEN AHEAD (100% of redraws)
+Heavy snow (0.25 in melted),1,2025,NOAA National Blend,0.2721,0.1955,ahead,0.9922,0.9895,ahead,0.3099,0.2632,ahead,25 December version,PROVEN AHEAD (100% of redraws)
+Humidity,1,2022-2024,NOAA National Blend,0.6481,0.6336,ahead,0.9918,0.991,ahead,0.8114,0.8032,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Humidity,1,2025,NOAA National Blend,0.7109,0.6986,ahead,0.9934,0.9928,ahead,0.8431,0.8395,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Severe wind 58 mph,1,2025,NOAA Storm Prediction Center,0.1989,0.1551,ahead,0.94,0.9345,ahead,0.2493,0.2132,ahead,ours uses the Center's own earlier outlook as an input,PROVEN AHEAD (100% of redraws)
+Severe wind 58 mph,1,Jan-Nov 2026,NOAA Storm Prediction Center,0.2205,0.175,ahead,0.9438,0.9369,ahead,0.2717,0.2355,ahead,ours uses the Center's own earlier outlook as an input,PROVEN AHEAD (100% of redraws)
+Severe wind 75 mph,1,2025,NOAA Storm Prediction Center,0.037,0.0467,BEHIND,0.9552,0.952,ahead,0.0933,0.0906,ahead,ours uses the Center's own earlier outlook as an input,TIE (within chance) (14% of redraws)
+Snow,1,2022-2024,NOAA National Blend,0.382,0.2753,ahead,0.9925,0.9863,ahead,0.3983,0.3292,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Snow,1,2025,NOAA National Blend,0.417,0.2794,ahead,0.9942,0.987,ahead,0.4108,0.3264,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Snow (Europe),1,2022-2024,ECMWF,0.3256,0.1957,ahead,0.9916,0.9771,ahead,0.3074,0.2218,ahead,,not resampled
+Snow (Europe),1,2025,ECMWF,0.3493,0.2093,ahead,0.9917,0.9739,ahead,0.3201,0.2174,ahead,,not resampled
+Snow (U.S.),1,2022-2024,ECMWF,0.382,0.2401,ahead,0.9925,0.9784,ahead,0.3983,0.2833,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Snow (U.S.),1,2025,ECMWF,0.417,0.3083,ahead,0.9942,0.9866,ahead,0.4108,0.3373,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Thunderstorms,1,2022-2024,NOAA LAMP,0.3701,0.3071,ahead,0.9372,0.9188,ahead,0.4443,0.4028,ahead,,PROVEN AHEAD (100% of redraws)
+Thunderstorms,1,2022-2024,NOAA National Blend,0.374,0.2773,ahead,0.9368,0.9151,ahead,0.4488,0.3824,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Thunderstorms,1,2025,NOAA LAMP,0.3801,0.3135,ahead,0.9365,0.9177,ahead,0.4625,0.4188,ahead,,PROVEN AHEAD (100% of redraws)
+Thunderstorms,1,2025,NOAA National Blend,0.386,0.2633,ahead,0.9378,0.9117,ahead,0.4705,0.4001,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Tornado,1,2023-2024,Nadocast (our starting point),0.0102,0,ahead,0.9786,0.9779,ahead,,,,accuracy columns here are the total squared error turned into % better than Nadocast (theirs = 0); warnings not worked out,PROVEN AHEAD (99% of redraws)
+Tornado,1,2025,NOAA Storm Prediction Center,0.114,0.0986,ahead,0.9567,0.9478,ahead,0.1624,0.1518,ahead,ours uses the Center's own earlier outlook as an input,PROVEN AHEAD (100% of redraws)
+Tornado,1,2025,Nadocast (our starting point),0.012,0,ahead,0.9794,0.9785,ahead,,,,accuracy columns here are the total squared error turned into % better than Nadocast (theirs = 0); warnings not worked out,PROVEN AHEAD (99% of redraws)
+Tornado,1,Jan-Nov 2026,NOAA Storm Prediction Center,0.0852,0.0649,ahead,0.948,0.939,ahead,0.127,0.1065,ahead,ours uses the Center's own earlier outlook as an input,PROVEN AHEAD (100% of redraws)
+"Tornado, EF2 and stronger",1,2023-2024,NOAA Storm Prediction Center,0.0249,0.0368,BEHIND,0.9929,0.973,ahead,0.0742,0.0743,BEHIND,"version A, which uses Nadocast; work years for 2023-2024",TIE (within chance) (19% of redraws)
+"Tornado, EF2 and stronger",1,2023-2024,Nadocast (our starting point),0.0249,0.0448,BEHIND,0.9929,0.9926,ahead,,,,version A; warnings not worked out,not resampled
+"Tornado, EF2 and stronger",1,2025,NOAA Storm Prediction Center,0.0979,0.0697,ahead,0.9901,0.9855,ahead,0.1343,0.1075,ahead,"version A, which uses Nadocast; work years for 2023-2024",TIE (within chance) (86% of redraws)
+"Tornado, EF2 and stronger",1,2025,Nadocast (our starting point),0.0979,0.0776,ahead,0.9901,0.99,ahead,,,,version A; warnings not worked out,not resampled
+Heavy rain,2,2022-2024,NOAA GFS MOS,0.1772,0.1357,ahead,0.9608,0.9432,ahead,0.2145,0.1926,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Heavy rain,2,2022-2024,NOAA HRRR,0.1772,0.0965,ahead,0.9608,0.8789,ahead,0.2145,0.162,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Heavy rain,2,2022-2024,NOAA National Blend,0.2105,0.1656,ahead,0.9678,0.963,ahead,0.2365,0.2172,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heavy rain,2,2025,NOAA GFS MOS,0.1493,0.1123,ahead,0.959,0.9356,ahead,0.1895,0.1699,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Heavy rain,2,2025,NOAA HRRR,0.1493,0.066,ahead,0.959,0.87,ahead,0.1895,0.1395,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Heavy rain,2,2025,NOAA National Blend,0.1773,0.1258,ahead,0.9667,0.9585,ahead,0.1968,0.1761,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heavy rain (Europe),2,2022-2024,ECMWF,0.1673,0.1384,ahead,0.9648,0.9562,ahead,0.197,0.179,ahead,,not resampled
+Heavy rain (Europe),2,2025,ECMWF,0.2033,0.1758,ahead,0.9709,0.9616,ahead,0.228,0.2098,ahead,,not resampled
+Heavy rain (U.S.),2,2022-2024,ECMWF,0.2101,0.1631,ahead,0.9677,0.9535,ahead,0.2361,0.2069,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heavy rain (U.S.),2,2025,ECMWF,0.1773,0.1312,ahead,0.9667,0.9525,ahead,0.1968,0.1736,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heavy snow (0.25 in melted),2,2022-2024,NOAA GFS MOS,0.2097,0.1219,ahead,0.9874,0.9765,ahead,0.2192,0.197,ahead,25 December touch-up version of ours; their warnings: better of re-tuned and as issued,PROVEN AHEAD (100% of redraws)
+Heavy snow (0.25 in melted),2,2022-2024,NOAA National Blend,0.2097,0.118,ahead,0.9874,0.98,ahead,0.2192,0.17,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heavy snow (0.25 in melted),2,2025,NOAA GFS MOS,0.196,0.0762,ahead,0.9844,0.9696,ahead,0.2204,0.1647,ahead,25 December touch-up version of ours; their warnings: better of re-tuned and as issued,PROVEN AHEAD (100% of redraws)
+Heavy snow (0.25 in melted),2,2025,NOAA National Blend,0.196,0.1141,ahead,0.9844,0.9814,ahead,0.2204,0.1708,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Snow,2,2022-2024,NOAA GFS MOS,0.2444,0.1644,ahead,0.9823,0.9722,ahead,0.2713,0.2393,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Snow,2,2022-2024,NOAA HRRR,0.2444,0.0992,ahead,0.9823,0.885,ahead,0.2713,0.1803,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Snow,2,2022-2024,NOAA National Blend,0.2935,0.1868,ahead,0.9879,0.9758,ahead,0.3279,0.2463,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Snow,2,2025,NOAA GFS MOS,0.2514,0.1727,ahead,0.9822,0.9733,ahead,0.2846,0.2451,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Snow,2,2025,NOAA HRRR,0.2514,0.0995,ahead,0.9822,0.9194,ahead,0.2846,0.1979,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Snow,2,2025,NOAA National Blend,0.3214,0.1957,ahead,0.9898,0.9773,ahead,0.3284,0.2489,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Snow (Europe),2,2022-2024,ECMWF,0.2712,0.1728,ahead,0.9891,0.9734,ahead,0.276,0.1934,ahead,,not resampled
+Snow (Europe),2,2025,ECMWF,0.302,0.1673,ahead,0.9883,0.9709,ahead,0.2654,0.176,ahead,,not resampled
+Snow (U.S.),2,2022-2024,ECMWF,0.2935,0.2024,ahead,0.9879,0.9778,ahead,0.3279,0.2412,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Snow (U.S.),2,2025,ECMWF,0.3214,0.2583,ahead,0.9898,0.9863,ahead,0.3284,0.288,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heavy rain,3,2022-2024,NOAA GFS,0.1327,0.0771,ahead,0.9516,0.9009,ahead,0.1761,0.1379,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Heavy rain,3,2022-2024,NOAA GFS MOS,0.1327,0.1051,ahead,0.9516,0.9271,ahead,0.1761,0.1542,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Heavy rain,3,2022-2024,NOAA National Blend,0.166,0.1225,ahead,0.9595,0.9312,ahead,0.2002,0.1643,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heavy rain,3,2025,NOAA GFS,0.1236,0.0642,ahead,0.9496,0.8894,ahead,0.1667,0.1258,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Heavy rain,3,2025,NOAA GFS MOS,0.1236,0.0874,ahead,0.9496,0.9221,ahead,0.1667,0.1407,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Heavy rain,3,2025,NOAA National Blend,0.1564,0.1074,ahead,0.9591,0.9288,ahead,0.1811,0.1498,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heavy rain (Europe),3,2022-2024,ECMWF,0.1159,0.1094,ahead,0.9517,0.9475,ahead,0.1542,0.1506,ahead,,not resampled
+Heavy rain (Europe),3,2025,ECMWF,0.1553,0.1474,ahead,0.9556,0.9522,ahead,0.1917,0.1816,ahead,,not resampled
+Heavy rain (U.S.),3,2022-2024,ECMWF,0.1656,0.1324,ahead,0.9595,0.9447,ahead,0.1995,0.1762,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heavy rain (U.S.),3,2025,ECMWF,0.1564,0.1217,ahead,0.9591,0.9431,ahead,0.1812,0.1609,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Snow,3,2022-2024,NOAA GFS,0.1887,0.082,ahead,0.9752,0.8467,ahead,0.2287,0.1685,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Snow,3,2022-2024,NOAA GFS MOS,0.1887,0.0928,ahead,0.9752,0.9585,ahead,0.2287,0.1737,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Snow,3,2022-2024,NOAA National Blend,0.2404,0.1257,ahead,0.9827,0.96,ahead,0.2951,0.1981,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Snow,3,2025,NOAA GFS,0.2221,0.0838,ahead,0.9766,0.8638,ahead,0.2708,0.1771,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Snow,3,2025,NOAA GFS MOS,0.2221,0.0973,ahead,0.9766,0.9612,ahead,0.2708,0.2138,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Snow,3,2025,NOAA National Blend,0.2679,0.1171,ahead,0.9855,0.9621,ahead,0.2952,0.2023,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Snow (Europe),3,2022-2024,ECMWF,0.2272,0.1369,ahead,0.9845,0.9693,ahead,0.2376,0.1628,ahead,,not resampled
+Snow (Europe),3,2025,ECMWF,0.2432,0.1335,ahead,0.9865,0.9656,ahead,0.2245,0.1303,ahead,,not resampled
+Snow (U.S.),3,2022-2024,ECMWF,0.2404,0.1627,ahead,0.9827,0.9718,ahead,0.2951,0.219,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Snow (U.S.),3,2025,ECMWF,0.2679,0.1918,ahead,0.9855,0.9816,ahead,0.2952,0.2437,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Dangerous cold,4,2022-2024,NOAA GFS,0.573,0.4689,ahead,0.9877,0.979,ahead,0.6287,0.5637,ahead,latest version; NOAA data only,not resampled
+Dangerous cold,4,2022-2024,NOAA National Blend,0.5972,0.6074,BEHIND,0.9891,0.99,BEHIND,0.6425,0.6484,BEHIND,25 December version; uses the Blend of the day before,PROVEN BEHIND (1% of redraws)
+Dangerous cold,4,2022-2024,NOAA extended MOS,0.5728,0.5265,ahead,0.9877,0.9847,ahead,0.6291,0.5962,ahead,latest version; NOAA data only,not resampled
+Dangerous cold,4,2025,NOAA GFS,0.5993,0.4853,ahead,0.9912,0.9843,ahead,0.6833,0.6226,ahead,latest version; NOAA data only,not resampled
+Dangerous cold,4,2025,NOAA National Blend,0.6412,0.6265,ahead,0.993,0.9927,ahead,0.7156,0.7114,ahead,25 December version; uses the Blend of the day before,PROVEN AHEAD (98% of redraws)
+Dangerous cold,4,2025,NOAA extended MOS,0.5985,0.5591,ahead,0.9911,0.9895,ahead,0.6833,0.6641,ahead,latest version; NOAA data only,not resampled
+Heat,4,2022-2024,NOAA GFS,0.5586,0.4156,ahead,0.9855,0.9729,ahead,0.697,0.6245,ahead,latest version; NOAA data only,not resampled
+Heat,4,2022-2024,NOAA National Blend,0.5702,0.5645,ahead,0.9869,0.9863,ahead,0.7071,0.7051,ahead,25 December version; uses the Blend of the day before,TIE (within chance) (92% of redraws)
+Heat,4,2022-2024,NOAA extended MOS,0.5476,0.4284,ahead,0.9854,0.9768,ahead,0.6939,0.6341,ahead,latest version; NOAA data only,not resampled
+Heat,4,2025,NOAA GFS,0.5059,0.3312,ahead,0.9835,0.9676,ahead,0.6611,0.571,ahead,latest version; NOAA data only,not resampled
+Heat,4,2025,NOAA National Blend,0.523,0.5053,ahead,0.9854,0.9845,ahead,0.6723,0.6644,ahead,25 December version; uses the Blend of the day before,PROVEN AHEAD (100% of redraws)
+Heat,4,2025,NOAA extended MOS,0.496,0.3905,ahead,0.9837,0.9756,ahead,0.6594,0.603,ahead,latest version; NOAA data only,not resampled
+Heavy rain,4,2022-2024,NOAA GFS,0.0921,0.0521,ahead,0.9351,0.871,ahead,0.1412,0.109,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Heavy rain,4,2022-2024,NOAA National Blend,0.1371,0.0813,ahead,0.9506,0.9135,ahead,0.1757,0.1405,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heavy rain,4,2022-2024,NOAA extended MOS,0.0925,0.0609,ahead,0.9356,0.8983,ahead,0.1418,0.1222,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Heavy rain,4,2025,NOAA GFS,0.0895,0.0479,ahead,0.9317,0.855,ahead,0.1337,0.1022,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Heavy rain,4,2025,NOAA National Blend,0.1277,0.0808,ahead,0.9494,0.8782,ahead,0.1569,0.1274,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heavy rain,4,2025,NOAA extended MOS,0.0907,0.0549,ahead,0.9319,0.8894,ahead,0.135,0.112,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Heavy rain (Europe),4,2022-2024,ECMWF,0.0892,0.084,ahead,0.9376,0.9324,ahead,0.1272,0.1261,ahead,,not resampled
+Heavy rain (Europe),4,2025,ECMWF,0.1164,0.1117,ahead,0.9435,0.9415,ahead,0.1446,0.1439,ahead,,not resampled
+Heavy rain (U.S.),4,2022-2024,ECMWF,0.1363,0.1092,ahead,0.9504,0.935,ahead,0.1752,0.16,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heavy rain (U.S.),4,2025,ECMWF,0.1274,0.1013,ahead,0.9494,0.9335,ahead,0.1565,0.1487,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Humidity,4,2022-2024,NOAA GFS,0.4624,0.211,ahead,0.9803,0.9554,ahead,0.7187,0.6175,ahead,latest version; NOAA data only,not resampled
+Humidity,4,2022-2024,NOAA National Blend,0.4842,0.4864,BEHIND,0.9825,0.9821,ahead,0.7343,0.7376,BEHIND,25 December version; uses the Blend of the day before,TIE (within chance) (33% of redraws)
+Humidity,4,2022-2024,NOAA extended MOS,0.4458,0.3734,ahead,0.9799,0.974,ahead,0.7157,0.6919,ahead,latest version; NOAA data only,not resampled
+Humidity,4,2025,NOAA GFS,0.5682,0.3397,ahead,0.9851,0.965,ahead,0.7744,0.677,ahead,latest version; NOAA data only,not resampled
+Humidity,4,2025,NOAA National Blend,0.5728,0.5572,ahead,0.9859,0.9848,ahead,0.7793,0.7684,ahead,25 December version; uses the Blend of the day before,PROVEN AHEAD (100% of redraws)
+Humidity,4,2025,NOAA extended MOS,0.5545,0.4861,ahead,0.9848,0.9797,ahead,0.7717,0.7389,ahead,latest version; NOAA data only,not resampled
+Snow,4,2022-2024,NOAA GFS,0.1391,0.0571,ahead,0.9635,0.8069,ahead,0.1868,0.1446,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Snow,4,2022-2024,NOAA National Blend,0.1802,0.08,ahead,0.9757,0.9393,ahead,0.2374,0.1576,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Snow,4,2022-2024,NOAA extended MOS,0.14,0.0388,ahead,0.9634,0.9286,ahead,0.1876,0.124,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Snow,4,2025,NOAA GFS,0.1553,0.0613,ahead,0.9627,0.8213,ahead,0.2131,0.1511,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Snow,4,2025,NOAA National Blend,0.2098,0.1162,ahead,0.9792,0.9609,ahead,0.2515,0.1838,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Snow,4,2025,NOAA extended MOS,0.1555,0.0504,ahead,0.9624,0.9376,ahead,0.2127,0.1307,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Snow (Europe),4,2022-2024,ECMWF,0.194,0.118,ahead,0.9756,0.9573,ahead,0.1985,0.1497,ahead,,not resampled
+Snow (Europe),4,2025,ECMWF,0.1908,0.1111,ahead,0.9819,0.9579,ahead,0.188,0.1102,ahead,,not resampled
+Snow (U.S.),4,2022-2024,ECMWF,0.1802,0.1189,ahead,0.9758,0.9627,ahead,0.2374,0.1826,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Snow (U.S.),4,2025,ECMWF,0.2098,0.1643,ahead,0.9793,0.9763,ahead,0.2512,0.2071,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Dangerous cold,5,2022-2024,NOAA GFS,0.5009,0.4159,ahead,0.9826,0.9739,ahead,0.5766,0.526,ahead,latest version; NOAA data only,not resampled
+Dangerous cold,5,2022-2024,NOAA National Blend,0.538,0.5551,BEHIND,0.9852,0.9865,BEHIND,0.6009,0.609,BEHIND,25 December version; uses the Blend of the day before,PROVEN BEHIND (1% of redraws)
+Dangerous cold,5,2022-2024,NOAA extended MOS,0.5009,0.4648,ahead,0.9826,0.9795,ahead,0.5771,0.5592,ahead,latest version; NOAA data only,not resampled
+Dangerous cold,5,2025,NOAA GFS,0.5393,0.4364,ahead,0.9879,0.9811,ahead,0.6487,0.5927,ahead,latest version; NOAA data only,not resampled
+Dangerous cold,5,2025,NOAA National Blend,0.5875,0.5659,ahead,0.9904,0.9898,ahead,0.6815,0.6716,ahead,25 December version; uses the Blend of the day before,PROVEN AHEAD (100% of redraws)
+Dangerous cold,5,2025,NOAA extended MOS,0.5392,0.4894,ahead,0.9878,0.9852,ahead,0.65,0.6286,ahead,latest version; NOAA data only,not resampled
+Heat,5,2022-2024,NOAA GFS,0.5127,0.3675,ahead,0.9822,0.9677,ahead,0.671,0.5999,ahead,latest version; NOAA data only,not resampled
+Heat,5,2022-2024,NOAA National Blend,0.5267,0.5241,ahead,0.9841,0.9834,ahead,0.6818,0.6853,BEHIND,25 December version; uses the Blend of the day before,TIE (within chance) (72% of redraws)
+Heat,5,2022-2024,NOAA extended MOS,0.501,0.3957,ahead,0.9821,0.9732,ahead,0.6676,0.61,ahead,latest version; NOAA data only,not resampled
+Heat,5,2025,NOAA GFS,0.458,0.2865,ahead,0.9802,0.9631,ahead,0.6342,0.5405,ahead,latest version; NOAA data only,not resampled
+Heat,5,2025,NOAA National Blend,0.4806,0.469,ahead,0.9826,0.982,ahead,0.6509,0.6395,ahead,25 December version; uses the Blend of the day before,PROVEN AHEAD (99% of redraws)
+Heat,5,2025,NOAA extended MOS,0.448,0.3481,ahead,0.9805,0.972,ahead,0.6331,0.5799,ahead,latest version; NOAA data only,not resampled
+Heavy rain,5,2022-2024,NOAA GFS,0.0644,0.0342,ahead,0.9122,0.8305,ahead,0.1134,0.0844,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Heavy rain,5,2022-2024,NOAA National Blend,0.1011,0.0601,ahead,0.9358,0.899,ahead,0.15,0.1119,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heavy rain,5,2022-2024,NOAA extended MOS,0.0645,0.0444,ahead,0.9123,0.8707,ahead,0.1137,0.0965,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Heavy rain,5,2025,NOAA GFS,0.0605,0.0279,ahead,0.91,0.8229,ahead,0.1102,0.079,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Heavy rain,5,2025,NOAA National Blend,0.0904,0.0589,ahead,0.9319,0.8997,ahead,0.1346,0.1117,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heavy rain,5,2025,NOAA extended MOS,0.0617,0.0387,ahead,0.9107,0.8594,ahead,0.1113,0.091,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Heavy rain (Europe),5,2022-2024,ECMWF,0.0754,0.0636,ahead,0.9237,0.9101,ahead,0.1117,0.1018,ahead,,not resampled
+Heavy rain (Europe),5,2025,ECMWF,0.0917,0.0821,ahead,0.9358,0.9228,ahead,0.1283,0.123,ahead,,not resampled
+Heavy rain (U.S.),5,2022-2024,ECMWF,0.1008,0.081,ahead,0.9354,0.9181,ahead,0.1504,0.1312,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Heavy rain (U.S.),5,2025,ECMWF,0.0903,0.0771,ahead,0.9319,0.9161,ahead,0.1345,0.1231,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Humidity,5,2022-2024,NOAA GFS,0.413,0.1674,ahead,0.9765,0.9506,ahead,0.6976,0.6014,ahead,latest version; NOAA data only,not resampled
+Humidity,5,2022-2024,NOAA National Blend,0.4376,0.43,ahead,0.9792,0.9783,ahead,0.7127,0.7115,ahead,25 December version; uses the Blend of the day before,TIE (within chance) (91% of redraws)
+Humidity,5,2022-2024,NOAA extended MOS,0.3952,0.3303,ahead,0.976,0.9703,ahead,0.6947,0.6697,ahead,latest version; NOAA data only,not resampled
+Humidity,5,2025,NOAA GFS,0.5177,0.295,ahead,0.9817,0.9602,ahead,0.7476,0.6585,ahead,latest version; NOAA data only,not resampled
+Humidity,5,2025,NOAA National Blend,0.5246,0.5161,ahead,0.9828,0.9819,ahead,0.7529,0.7483,ahead,25 December version; uses the Blend of the day before,TIE (within chance) (90% of redraws)
+Humidity,5,2025,NOAA extended MOS,0.5025,0.439,ahead,0.9813,0.9757,ahead,0.7444,0.7196,ahead,latest version; NOAA data only,not resampled
+Snow,5,2022-2024,NOAA GFS,0.0978,0.0236,ahead,0.9445,0.7555,ahead,0.1484,0.1078,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Snow,5,2022-2024,NOAA National Blend,0.1457,0.0622,ahead,0.964,0.921,ahead,0.1998,0.1401,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Snow,5,2022-2024,NOAA extended MOS,0.0984,0.0278,ahead,0.9442,0.9004,ahead,0.149,0.0907,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Snow,5,2025,NOAA GFS,0.1117,0.0417,ahead,0.9513,0.7831,ahead,0.1767,0.1279,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Snow,5,2025,NOAA National Blend,0.1725,0.0932,ahead,0.9715,0.9548,ahead,0.2185,0.1445,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Snow,5,2025,NOAA extended MOS,0.1121,0.0275,ahead,0.9509,0.9157,ahead,0.1771,0.1079,ahead,ours from the 23 Dec version (NOAA data only),not resampled
+Snow (Europe),5,2022-2024,ECMWF,0.1481,0.0925,ahead,0.9681,0.9503,ahead,0.1757,0.1187,ahead,,not resampled
+Snow (Europe),5,2025,ECMWF,0.1767,0.0914,ahead,0.9784,0.9463,ahead,0.1737,0.0885,ahead,,not resampled
+Snow (U.S.),5,2022-2024,ECMWF,0.1457,0.1075,ahead,0.9641,0.9533,ahead,0.1997,0.1557,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Snow (U.S.),5,2025,ECMWF,0.1725,0.14,ahead,0.9716,0.9671,ahead,0.2182,0.1824,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024",PROVEN AHEAD (100% of redraws)
+Snow,6,2019-2024,ECMWF,0.0908,0.083,ahead,0.9437,0.9377,ahead,0.1408,0.1281,ahead,"snow round 2, 25 December; search years",PROVEN AHEAD (100% of redraws)
+Snow,6,2022-2024,NOAA GEFS ensemble,0.08537690862245761,0.049671716591597526,ahead,0.944995178574799,0.9231551329334746,ahead,0.14053047929269427,0.11379310344827587,ahead,ours here is the 24 December version; not re-scored with the 25 December version,PROVEN AHEAD (100% of redraws)
+Snow,6,2022-2024,NOAA National Blend,0.086,0.0516,ahead,0.9456,0.9006,ahead,0.1402,0.1154,ahead,ours here is the afternoon version of 25 December (before snow round 2); 2025 not run,PROVEN AHEAD (100% of redraws)
+Snow,6,2025,ECMWF,0.1183,0.1018,ahead,0.96,0.9517,ahead,0.1574,0.1512,ahead,"snow round 2, 25 December; one sealed test",PROVEN AHEAD (100% of redraws)
+Snow,7,2019-2024,ECMWF,0.0659,0.0598,ahead,0.9251,0.9197,ahead,0.1158,0.1112,ahead,"snow round 2, 25 December; search years",PROVEN AHEAD (100% of redraws)
+Snow,7,2022-2024,NOAA GEFS ensemble,0.061004626080121804,0.03946687434681817,ahead,0.9277047531763609,0.8980800013230806,ahead,0.11657559198542805,0.10048266783677051,ahead,ours here is the 24 December version; not re-scored with the 25 December version,PROVEN AHEAD (100% of redraws)
+Snow,7,2022-2024,NOAA National Blend,0.0619,0.0322,ahead,0.9271,0.8706,ahead,0.1174,0.0947,ahead,ours here is the afternoon version of 25 December (before snow round 2); 2025 not run,PROVEN AHEAD (100% of redraws)
+Snow,7,2025,ECMWF,0.065,0.0535,ahead,0.94,0.9318,ahead,0.1206,0.1124,ahead,"snow round 2, 25 December; one sealed test",PROVEN AHEAD (100% of redraws)
+Snow,8,2019-2024,ECMWF,0.0433,0.0387,ahead,0.9051,0.894,ahead,0.0918,0.0883,ahead,"snow round 2, 25 December; search years",PROVEN AHEAD (100% of redraws)
+Snow,8,2022-2024,NOAA GEFS ensemble,0.040894372985308514,0.02714830226464937,ahead,0.9044634111607075,0.8787528367350852,ahead,0.09326047358834244,0.07644151565074135,ahead,ours here is the 24 December version; not re-scored with the 25 December version,PROVEN AHEAD (100% of redraws)
+Snow,8,2022-2024,NOAA National Blend,0.0393,0.018,ahead,0.9044,0.8543,ahead,0.0879,0.0777,ahead,ours here is the afternoon version of 25 December (before snow round 2); 2025 not run,PROVEN AHEAD (100% of redraws)
+Snow,8,2025,ECMWF,0.0458,0.0396,ahead,0.9165,0.9041,ahead,0.0989,0.0847,ahead,"snow round 2, 25 December; one sealed test",PROVEN AHEAD (97% of redraws)
+Heavy rain,9,2019-2024,ECMWF,0.0316,0.0277,ahead,0.884,0.8717,ahead,0.0764,0.074,ahead,"October to April only; 25 December engine (sizes, ladder, station memory); search years",PROVEN AHEAD (100% of redraws)
+Heavy rain,9,2025,ECMWF,0.0421,0.0427,BEHIND,0.8864,0.8736,ahead,0.0922,0.0883,ahead,"October to April only; 25 December engine (sizes, ladder, station memory); one test on 2025",TIE (within chance) (42% of redraws)
+Snow,9,2019-2024,ECMWF,0.0342,0.0302,ahead,0.8914,0.8811,ahead,0.0825,0.0785,ahead,"snow round 2, 25 December; search years",PROVEN AHEAD (100% of redraws)
+Snow,9,2022-2024,NOAA GEFS ensemble,0.021146164427755743,0.018769960020692866,ahead,0.8657575036156504,0.855428221135476,ahead,0.06716417910447761,0.067067383739323,ahead,ours here is the 24 December version; not re-scored with the 25 December version,not resampled
+Snow,9,2025,ECMWF,0.0324,0.0251,ahead,0.9022,0.8872,ahead,0.0944,0.0839,ahead,"snow round 2, 25 December; one sealed test",PROVEN AHEAD (99% of redraws)
+Snow,9,2025,NOAA GEFS ensemble,0.016958794592895177,0.006551144757920624,ahead,0.8696692666607021,0.8590261002529505,ahead,0.07384230287859825,0.06417546709991877,ahead,ours here is the 24 December version; not re-scored with the 25 December version,not resampled
+Dangerous cold,10,2022-2024,ECMWF,0.258,0.2415,ahead,0.9601,0.9575,ahead,0.4218,0.41,ahead,best of several versions tried on these same years,PROVEN AHEAD (100% of redraws)
+Dangerous cold,10,2022-2024,NOAA GEFS ensemble,0.258,0.1972,ahead,0.9601,0.9427,ahead,0.4218,0.3979,ahead,best of several versions tried on these same years,not resampled
+Heat,10,2022-2024,ECMWF,0.2894,0.143,ahead,0.9599,0.9395,ahead,0.546,0.4767,ahead,"12 days: our run was stopped, no score",not resampled
+Heat,10,2022-2024,NOAA GEFS ensemble,0.2894,0.2271,ahead,0.9599,0.9521,ahead,0.546,0.5222,ahead,"12 days: our run was stopped, no score",not resampled
+Heavy rain,10,2019-2024,ECMWF,0.0239,0.0213,ahead,0.8581,0.8459,ahead,0.0666,0.0618,ahead,"October to April only; 25 December engine (sizes, ladder, station memory); search years",PROVEN AHEAD (100% of redraws)
+Heavy rain,10,2022-2024,NOAA GEFS ensemble,0.0234,0.0139,ahead,0.8723,0.8326,ahead,0.0664,0.0542,ahead,October to April only,not resampled
+Heavy rain,10,2025,ECMWF,0.0202,0.0155,ahead,0.86,0.8437,ahead,0.0623,0.0528,ahead,"October to April only; 25 December engine (sizes, ladder, station memory); one test on 2025",PROVEN AHEAD (98% of redraws)
+Snow,10,2019-2024,ECMWF,0.0218,0.0185,ahead,0.8708,0.8606,ahead,0.071,0.0667,ahead,"snow round 2, 25 December; search years",PROVEN AHEAD (100% of redraws)
+Snow,10,2022-2024,NOAA GEFS ensemble,0.019066297190627024,0.01359747313814963,ahead,0.8690820177128982,0.8505688829200906,ahead,0.07221976074435091,0.06013021830716201,ahead,ours here is the 24 December version; not re-scored with the 25 December version,PROVEN AHEAD (100% of redraws)
+Snow,10,2025,ECMWF,0.027,0.0243,ahead,0.8974,0.8838,ahead,0.0721,0.0737,BEHIND,"snow round 2, 25 December; one sealed test",TIE (within chance) (86% of redraws)
+Thunderstorms,10,2022-2024,ECMWF,0.0705,0.0468,ahead,0.7798,0.7532,ahead,0.2118,0.1897,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024; their rows are built from rain and temperature only",PROVEN AHEAD (100% of redraws)
+Thunderstorms,10,2022-2024,NOAA GEFS ensemble,0.0705,0.0302,ahead,0.7798,0.7291,ahead,0.2118,0.178,ahead,25 December touch-up version of ours; their row is built from rain and temperature only,PROVEN AHEAD (100% of redraws)
+Thunderstorms,10,2025,ECMWF,0.085,0.0625,ahead,0.7897,0.7723,ahead,0.2494,0.2333,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024; their rows are built from rain and temperature only",PROVEN AHEAD (100% of redraws)
+Thunderstorms,10,2025,NOAA GEFS ensemble,0.085,0.0353,ahead,0.7897,0.7458,ahead,0.2494,0.2233,ahead,25 December touch-up version of ours; their row is built from rain and temperature only,PROVEN AHEAD (100% of redraws)
+Heavy rain,11,2019-2024,ECMWF,0.0148,0.0142,ahead,0.8348,0.8194,ahead,0.0509,0.0561,BEHIND,"October to April only; 25 December engine (sizes, ladder, station memory); search years",TIE (within chance) (80% of redraws)
+Heavy rain,11,2025,ECMWF,0.0171,0.0155,ahead,0.8403,0.8257,ahead,0.0638,0.0586,ahead,"October to April only; 25 December engine (sizes, ladder, station memory); one test on 2025",TIE (within chance) (83% of redraws)
+Snow,11,2019-2024,ECMWF,0.0159,0.0136,ahead,0.8562,0.846,ahead,0.0626,0.0604,ahead,"snow round 2, 25 December; search years",PROVEN AHEAD (100% of redraws)
+Snow,11,2022-2024,NOAA GEFS ensemble,0.011331816160785935,0.009111553298204234,ahead,0.8366273345994114,0.827434254526997,ahead,0.06014823261117446,0.05532666274278988,ahead,ours here is the 24 December version; not re-scored with the 25 December version,not resampled
+Snow,11,2025,ECMWF,0.0154,0.0153,ahead,0.8814,0.867,ahead,0.0591,0.0615,BEHIND,"snow round 2, 25 December; one sealed test",TIE (within chance) (52% of redraws)
+Snow,11,2025,NOAA GEFS ensemble,0.007876524201399282,0.0004449900345406821,ahead,0.8511826312807207,0.8416000672365507,ahead,0.056056056056056056,0.045989304812834225,ahead,ours here is the 24 December version; not re-scored with the 25 December version,not resampled
+Dangerous cold,12,2022-2024,ECMWF,0.1966,0.187,ahead,0.9474,0.9454,ahead,0.3732,0.366,ahead,best of several versions tried on these same years,PROVEN AHEAD (96% of redraws)
+Dangerous cold,12,2022-2024,NOAA GEFS ensemble,0.1966,0.1404,ahead,0.9474,0.9281,ahead,0.3732,0.3475,ahead,best of several versions tried on these same years,not resampled
+Heavy rain,12,2019-2024,ECMWF,0.0114,0.0091,ahead,0.8171,0.7996,ahead,0.0491,0.0452,ahead,"October to April only; 25 December engine (sizes, ladder, station memory); search years",PROVEN AHEAD (100% of redraws)
+Heavy rain,12,2022-2024,NOAA GEFS ensemble,0.0106,0.0047,ahead,0.8311,0.79,ahead,0.0498,0.0414,ahead,October to April only,not resampled
+Heavy rain,12,2025,ECMWF,0.0145,0.0122,ahead,0.8256,0.811,ahead,0.0621,0.0502,ahead,"October to April only; 25 December engine (sizes, ladder, station memory); one test on 2025",TIE (within chance) (89% of redraws)
+Snow,12,2019-2024,ECMWF,0.0118,0.011,ahead,0.8452,0.8368,ahead,0.0553,0.0551,ahead,"snow round 2, 25 December; search years",TIE (within chance) (89% of redraws)
+Snow,12,2022-2024,NOAA GEFS ensemble,0.014076406124128416,0.004667122994141848,ahead,0.8414192803971048,0.8196144104907463,ahead,0.06698795180722891,0.05391953546246371,ahead,ours here is the 24 December version; not re-scored with the 25 December version,PROVEN AHEAD (100% of redraws)
+Snow,12,2025,ECMWF,0.0104,0.0069,ahead,0.8697,0.8543,ahead,0.063,0.049,ahead,"snow round 2, 25 December; one sealed test",PROVEN AHEAD (96% of redraws)
+Thunderstorms,12,2022-2024,ECMWF,0.0531,0.0344,ahead,0.7597,0.7377,ahead,0.201,0.1806,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024; their rows are built from rain and temperature only",PROVEN AHEAD (100% of redraws)
+Thunderstorms,12,2022-2024,NOAA GEFS ensemble,0.0531,0.0218,ahead,0.7597,0.7169,ahead,0.201,0.1738,ahead,25 December touch-up version of ours; their row is built from rain and temperature only,PROVEN AHEAD (100% of redraws)
+Thunderstorms,12,2025,ECMWF,0.066,0.0477,ahead,0.7691,0.7514,ahead,0.2417,0.2205,ahead,"25 December touch-up (station memory layer), chosen on 2023-2024; their rows are built from rain and temperature only",PROVEN AHEAD (100% of redraws)
+Thunderstorms,12,2025,NOAA GEFS ensemble,0.066,0.0296,ahead,0.7691,0.7399,ahead,0.2417,0.2196,ahead,25 December touch-up version of ours; their row is built from rain and temperature only,PROVEN AHEAD (100% of redraws)
+Heavy rain,13,2019-2024,ECMWF,0.008,0.0067,ahead,0.8039,0.786,ahead,0.0411,0.0418,BEHIND,"October to April only; 25 December engine (sizes, ladder, station memory); search years",PROVEN AHEAD (99% of redraws)
+Heavy rain,13,2025,ECMWF,0.0095,0.0069,ahead,0.8149,0.8017,ahead,0.0511,0.0479,ahead,"October to April only; 25 December engine (sizes, ladder, station memory); one test on 2025",PROVEN AHEAD (100% of redraws)
+Snow,13,2019-2024,ECMWF,0.0108,0.0084,ahead,0.8365,0.8254,ahead,0.0618,0.0599,ahead,"25 December engine (sizes, ladder, station memory, NOAA's ensemble); search years",PROVEN AHEAD (100% of redraws)
+Snow,13,2022-2024,NOAA GEFS ensemble,0.00662071452038504,0.005448074077203491,ahead,0.82500776209933,0.8183045675155353,ahead,0.059496567505720827,0.05677097756854057,ahead,ours here is the 24 December version; not re-scored with the 25 December version,not resampled
+Snow,13,2025,ECMWF,0.0088,0.0076,ahead,0.8612,0.8504,ahead,0.0587,0.0617,BEHIND,"25 December engine (sizes, ladder, station memory, NOAA's ensemble); one test on 2025",TIE (within chance) (75% of redraws)
+Snow,13,2025,NOAA GEFS ensemble,0.0014648681923071782,0.0003432776041047969,ahead,0.832297958232004,0.828777745243963,ahead,0.05411255411255411,0.05314009661835749,ahead,ours here is the 24 December version; not re-scored with the 25 December version,not resampled
+Heavy rain,14,2019-2024,ECMWF,0.0047,0.0042,ahead,0.7867,0.7705,ahead,0.0317,0.0302,ahead,"October to April only; 25 December engine (sizes, ladder, station memory); search years",TIE (within chance) (85% of redraws)
+Heavy rain,14,2022-2024,NOAA GEFS ensemble,0.0055,0.0016,ahead,0.8016,0.7765,ahead,0.0368,0.0275,ahead,October to April only,not resampled
+Heavy rain,14,2025,ECMWF,0.0057,0.0035,ahead,0.7962,0.7817,ahead,0.0422,0.0367,ahead,"October to April only; 25 December engine (sizes, ladder, station memory); one test on 2025",PROVEN AHEAD (100% of redraws)
+Heavy rain,14,2025,NOAA GEFS ensemble,0.0068,0.0028,ahead,0.8052,0.7843,ahead,0.0342,0.0299,ahead,October to April only,not resampled
+Snow,14,2022-2024,NOAA GEFS ensemble,0.004070711845276964,0.0024203929953859893,ahead,0.8167796963148649,0.8113097838237167,ahead,0.055590256089943786,0.057678697806086345,BEHIND,ours here is the 24 December version; not re-scored with the 25 December version,not resampled
+Snow,14,2025,NOAA GEFS ensemble,0.0005378629496526344,0.0005316760160143374,level,0.829416058691002,0.8289508658061473,ahead,0.052941176470588235,0.04611923509561305,ahead,ours here is the 24 December version; not re-scored with the 25 December version,not resampled
+Thunderstorms,14,2023-2024,ECMWF,0.0354,0.0228,ahead,0.7333,0.7179,ahead,0.1817,0.1744,ahead,their rows are built from rain and temperature only,PROVEN AHEAD (100% of redraws)
+Thunderstorms,14,2023-2024,NOAA GEFS ensemble,0.0354,0.0177,ahead,0.7333,0.7117,ahead,0.1817,0.1694,ahead,their rows are built from rain and temperature only,PROVEN AHEAD (100% of redraws)
+Thunderstorms,14,2025,ECMWF,0.0512,0.0391,ahead,0.7543,0.744,ahead,0.235,0.2209,ahead,their rows are built from rain and temperature only,PROVEN AHEAD (100% of redraws)
+Thunderstorms,14,2025,NOAA GEFS ensemble,0.0512,0.0297,ahead,0.7543,0.7373,ahead,0.235,0.2131,ahead,their rows are built from rain and temperature only,PROVEN AHEAD (100% of redraws)

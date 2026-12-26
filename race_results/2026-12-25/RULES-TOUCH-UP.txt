@@ -1,0 +1,27 @@
+FINAL TOUCH-UP: TODAY'S METHODS ON EVERY WEATHER TYPE AND DAY, 1 TO 14. Michael Hugh Harrington. Patent Pending. AI-assisted. Written 25 December 2026, 18:55, before any result.
+ORDER (18:45): apply all current methods to the days that have not had them, correct what needs correcting, and use a different method per day where that is best.
+1. METHODS OFFERED TO EVERY RACE, on top of its present best forecast: station memory (seen against expected at the station), the same from all days of that weather type together (Multi-Line), recent
+   memory (last weeks and last year), neighbours' memory (within about 130 miles), recent climatology (seen against the old long-term average), the ladder (our own forecast of the day before).
+   Heavy rain at 10 to 14 days gets the full snow engine: six sizes, days learned together, the ladder, newer winters count more, NOAA's ensemble averaged in.
+2. ONLY WHAT WAS KNOWN: at K days, the memory of a station ends with the last evening that was over before the run (K evenings back). Learning on earlier years only.
+3. CHOICE, per weather type and day: on 2023 and 2024 only. The method with the largest gain is taken if it is ahead of the present version in at least 80% of redraws of whole weeks there; otherwise the
+   present version stays. 2025 is then scored once per race and reported, whatever it shows. If 2025 gets worse, the present version stays in use and that is said.
+4. 2025 is NOT a blind year for days 1 to 5: earlier versions were scored on it. The change itself is chosen without it.
+5. Opponents are not touched: their saved, re-tuned forecasts are used as they are. All forecasts are saved.
+RESULT, heat, cold, humidity at 4 and 5 days (18:56): memory methods helped 2023-2024 for heat 4 d (+0.64%) and humidity (+0.76%, +0.68%) but made 2025 worse (-0.90%, -0.17%, -0.26%); cold got worse in
+  both. By rule 3 the present versions stay for all six. No change.
+HEAVY RAIN 9 TO 14 DAYS, search on 2019-2024 (2025 not read): error saved against ECMWF, mean of six days: sizes only +0.153%; + ladder +0.171%; + station memory +0.179%; + NOAA's ensemble +0.011%
+  (worse); average with NOAA +0.139%; memory without ladder +0.166%; sizes + ladder + memory with penalty 30: +0.190% (best). FROZEN (19:00, before any 2025 score of this design): the last one.
+  Known before: 10 days on 2025 was scored today with an older design (ahead, 74% of redraws); 14 days on 2025 was scored on 24 December with an older design (ahead). 9, 11, 12, 13 days on 2025: never scored.
+SHA-256 of the frozen rain code: 68d0c946288bd6fc527fe7022392376af07b52d5f48a88a85bad02477a7c1c43
+RESULTS (25 December, evening). Accuracy before > after, 2022-2024 and 2025. "Adopted" = better on 2023-2024 (80% of redraws or more) and not worse on 2025.
+  ADOPTED: snow 1-5 d, heavy rain 1-5 d, cold, heat, humidity, thunderstorms at 1 d, heavy snow 2 d, thunderstorms 10 and 12 d. Still ahead of ECMWF and of the National Blend on accuracy, ranking and warnings
+           at snow and heavy rain 1-5 d (touch_vs_blend.csv), which also clears the two old losses there (snow 5 d ranking 2025, heavy rain 5 d warnings 2025).
+  KEPT OLD: heat, cold, humidity 4 and 5 d (better 2023-2024, worse 2025; cold worse in both), heavy snow 1 d, freezing rain 1 d, thunderstorms 14 d (no gain).
+  HEAVY RAIN 9-14 d, frozen engine, one test on 2025 (October-April, evenings with ECMWF data). Error saved against ECMWF, search years / 2025 / share of redraws ahead over all years:
+     9 d +0.41% / -0.07% / 99.6% (2025 a hair behind: not a win)   10 d +0.27% / +0.48% / 100% WIN   11 d +0.06% / +0.16% / 86.9% (ahead, not proven)
+     12 d +0.23% / +0.23% / 100% WIN   13 d +0.13% / +0.26% / 100% WIN   14 d +0.05% / +0.23% / 97.0% WIN
+  SNOW 13 d, the frozen snow design E unchanged, against ECMWF (first race there): 2019-2024 .0108 / .0084, 2025 .0088 / .0076, ahead in 100% of redraws over all years (2025 alone 75%): WIN.
+     Warnings on 2025 behind (.0587 / .0617). Snow at 14 d against ECMWF cannot be raced: ECMWF's snow fields at 14 days were never downloaded.
+  NOT TOUCHED: fog, hail, severe wind, tornado (no station forecasts of the kind the memory needs were saved, or they are area forecasts); cold at 10 and 12 d and heat at 10 d (no 2025 data fetched for them);
+     snow 14 d (see above). Their present versions stand.
