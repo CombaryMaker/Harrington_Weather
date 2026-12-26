@@ -384,31 +384,31 @@ day,target,sid,window_from,window_to,made_utc,ours_p,ours_cut,ours_call,mos_run,
 2026-12-24,ice,SLC,2026-12-25T00:00Z,2026-12-25T06:00Z,2026-12-24T19:54Z,0.0022,0.3429,0,2026-12-24T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-25T07:37Z
 2026-12-24,ice,TCM,2026-12-25T00:00Z,2026-12-25T06:00Z,2026-12-24T19:54Z,0.0137,0.3429,0,2026-12-24T18:00Z,0,"amount category 1, freezing type no",0,"freezing rain not reported, 8 reports",scored,2026-12-25T07:37Z
 2026-12-24,ice,TTN,2026-12-25T00:00Z,2026-12-25T06:00Z,2026-12-24T19:54Z,0.0033,0.3429,0,2026-12-24T18:00Z,0,"amount category 4, freezing type no",0,"freezing rain not reported, 14 reports",scored,2026-12-25T07:37Z
-2026-12-25,fog,ABE,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0035,0.1772,0,,,,,,open,
-2026-12-25,fog,ACT,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0018,0.1772,0,,,,,,open,
-2026-12-25,fog,AKO,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0002,0.1772,0,,,,,,open,
-2026-12-25,fog,ATL,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0080,0.1772,0,,,,,,open,
-2026-12-25,fog,BKF,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.1772,0,,,,,,open,
-2026-12-25,fog,BLI,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0174,0.1772,0,,,,,,open,
-2026-12-25,fog,COS,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.1772,0,,,,,,open,
-2026-12-25,fog,CYS,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.1772,0,,,,,,open,
-2026-12-25,fog,EWR,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0010,0.1772,0,,,,,,open,
-2026-12-25,fog,GVT,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0003,0.1772,0,,,,,,open,
-2026-12-25,fog,HQM,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0063,0.1772,0,,,,,,open,
-2026-12-25,fog,LNR,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0045,0.1772,0,,,,,,open,
-2026-12-25,fog,LXV,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0793,0.1772,0,,,,,,open,
-2026-12-25,fog,MCN,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0215,0.1772,0,,,,,,open,
-2026-12-25,fog,MDW,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0002,0.1772,0,,,,,,open,
-2026-12-25,fog,MKE,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0004,0.1772,0,,,,,,open,
-2026-12-25,fog,MSN,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0007,0.1772,0,,,,,,open,
-2026-12-25,fog,NOW,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0070,0.1772,0,,,,,,open,
-2026-12-25,fog,PHL,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0008,0.1772,0,,,,,,open,
-2026-12-25,fog,PVU,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0470,0.1772,0,,,,,,open,
-2026-12-25,fog,SBN,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0003,0.1772,0,,,,,,open,
-2026-12-25,fog,SEP,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.1772,0,,,,,,open,
-2026-12-25,fog,SLC,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0483,0.1772,0,,,,,,open,
-2026-12-25,fog,TCM,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0933,0.1772,0,,,,,,open,
-2026-12-25,fog,TTN,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0025,0.1772,0,,,,,,open,
+2026-12-25,fog,ABE,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0035,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,ACT,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0018,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,AKO,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0002,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,ATL,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0080,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,BKF,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,BLI,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0174,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,COS,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 8 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,CYS,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 7 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,EWR,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0010,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,GVT,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0003,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 9 mi, 18 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,HQM,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0063,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,LNR,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0045,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,LXV,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0793,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 2.5 mi, 12 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,MCN,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0215,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 7 mi, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,MDW,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0002,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,MKE,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0004,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,MSN,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0007,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,NOW,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0070,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 18 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,PHL,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0008,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,PVU,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0470,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,SBN,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0003,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,SEP,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 18 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,SLC,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0483,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,TCM,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0933,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 7 reports",scored,2026-12-26T16:29Z
+2026-12-25,fog,TTN,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0025,0.1772,0,2026-12-25T18:00Z,0,visibility category 7/7/7 at 06/09/12 UTC (1 = below 1/2 mile),0,"lowest visibility 10 mi, 6 reports",scored,2026-12-26T16:29Z
 2026-12-25,snow,ABE,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 93%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
 2026-12-25,snow,ACT,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 0%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
 2026-12-25,snow,AKO,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.2036,0,2026-12-25T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 82%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2026-12-26T10:15Z
@@ -459,31 +459,31 @@ day,target,sid,window_from,window_to,made_utc,ours_p,ours_cut,ours_call,mos_run,
 2026-12-25,rain,SLC,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0002,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 18%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
 2026-12-25,rain,TCM,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0001,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 7%",,,open,
 2026-12-25,rain,TTN,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.2100,0,2026-12-25T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2026-12-26T10:15Z
-2026-12-25,cold,ABE,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,,,,,,open,
-2026-12-25,cold,ACT,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,,,,,,open,
-2026-12-25,cold,AKO,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0016,0.4794,0,,,,,,open,
-2026-12-25,cold,ATL,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0000,0.4794,0,,,,,,open,
-2026-12-25,cold,BKF,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0025,0.4794,0,,,,,,open,
-2026-12-25,cold,BLI,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,,,,,,open,
-2026-12-25,cold,COS,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0027,0.4794,0,,,,,,open,
-2026-12-25,cold,CYS,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0022,0.4794,0,,,,,,open,
-2026-12-25,cold,EWR,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,,,,,,open,
-2026-12-25,cold,GVT,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,,,,,,open,
-2026-12-25,cold,HQM,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,,,,,,open,
-2026-12-25,cold,LNR,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0003,0.4794,0,,,,,,open,
-2026-12-25,cold,LXV,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.8044,0.4794,1,,,,,,open,
-2026-12-25,cold,MCN,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,,,,,,open,
-2026-12-25,cold,MDW,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,,,,,,open,
-2026-12-25,cold,MKE,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,,,,,,open,
-2026-12-25,cold,MSN,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,,,,,,open,
-2026-12-25,cold,NOW,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,,,,,,open,
-2026-12-25,cold,PHL,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,,,,,,open,
-2026-12-25,cold,PVU,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0018,0.4794,0,,,,,,open,
-2026-12-25,cold,SBN,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0003,0.4794,0,,,,,,open,
-2026-12-25,cold,SEP,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0000,0.4794,0,,,,,,open,
-2026-12-25,cold,SLC,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0010,0.4794,0,,,,,,open,
-2026-12-25,cold,TCM,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,,,,,,open,
-2026-12-25,cold,TTN,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,,,,,,open,
+2026-12-25,cold,ABE,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 18 F (from MOS temperature and wind),0,"lowest wind chill 19 F, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,ACT,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 33 F (from MOS temperature and wind),0,"lowest wind chill 34 F, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,AKO,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0016,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 10 F (from MOS temperature and wind),0,"lowest wind chill 19 F, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,ATL,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0000,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 26 F (from MOS temperature and wind),0,"lowest wind chill 24 F, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,BKF,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0025,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 10 F (from MOS temperature and wind),0,"lowest wind chill 24 F, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,BLI,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 29 F (from MOS temperature and wind),0,"lowest wind chill 33 F, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,COS,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0027,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 12 F (from MOS temperature and wind),0,"lowest wind chill 19 F, 8 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,CYS,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0022,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 9 F (from MOS temperature and wind),0,"lowest wind chill 16 F, 7 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,EWR,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 19 F (from MOS temperature and wind),0,"lowest wind chill 21 F, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,GVT,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 38 F (from MOS temperature and wind),0,"lowest wind chill 37 F, 18 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,HQM,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 33 F (from MOS temperature and wind),0,"lowest wind chill 34 F, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,LNR,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0003,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 16 F (from MOS temperature and wind),0,"lowest wind chill 28 F, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,LXV,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.8044,0.4794,1,2026-12-25T18:00Z,1,lowest wind chill -8 F (from MOS temperature and wind),1,"lowest wind chill -1 F, 11 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,MCN,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 25 F (from MOS temperature and wind),0,"lowest wind chill 22 F, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,MDW,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 21 F (from MOS temperature and wind),0,"lowest wind chill 29 F, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,MKE,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 16 F (from MOS temperature and wind),0,"lowest wind chill 27 F, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,MSN,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 15 F (from MOS temperature and wind),0,"lowest wind chill 27 F, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,NOW,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 34 F (from MOS temperature and wind),0,"lowest wind chill 37 F, 18 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,PHL,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 20 F (from MOS temperature and wind),0,"lowest wind chill 26 F, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,PVU,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0018,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 11 F (from MOS temperature and wind),0,"lowest wind chill 20 F, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,SBN,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0003,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 17 F (from MOS temperature and wind),0,"lowest wind chill 25 F, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,SEP,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0000,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 34 F (from MOS temperature and wind),0,"lowest wind chill 29 F, 18 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,SLC,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0010,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 16 F (from MOS temperature and wind),0,"lowest wind chill 18 F, 6 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,TCM,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 29 F (from MOS temperature and wind),0,"lowest wind chill 33 F, 7 reports",scored,2026-12-26T16:29Z
+2026-12-25,cold,TTN,2026-12-26T06:00Z,2026-12-26T12:00Z,2026-12-25T20:25Z,0.0001,0.4794,0,2026-12-25T18:00Z,0,lowest wind chill 20 F (from MOS temperature and wind),0,"lowest wind chill 25 F, 6 reports",scored,2026-12-26T16:29Z
 2026-12-25,ice,ABE,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0005,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
 2026-12-25,ice,ACT,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0000,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
 2026-12-25,ice,AKO,2026-12-26T00:00Z,2026-12-26T06:00Z,2026-12-25T20:25Z,0.0002,0.3429,0,2026-12-25T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2026-12-26T10:15Z
