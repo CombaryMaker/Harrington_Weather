@@ -1182,7 +1182,7 @@ day,target,sid,window_from,window_to,made_utc,ours_p,ours_cut,ours_call,mos_run,
 2026-12-31,snow,SBN,2027-01-01T00:00Z,2027-01-01T06:00Z,2026-12-31T20:26Z,0.0000,0.2036,0,2026-12-31T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 63%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-01T11:21Z
 2026-12-31,snow,SEP,2027-01-01T00:00Z,2027-01-01T06:00Z,2026-12-31T20:26Z,0.0000,0.2036,0,2026-12-31T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 0%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-01T11:21Z
 2026-12-31,snow,SLC,2027-01-01T00:00Z,2027-01-01T06:00Z,2026-12-31T20:26Z,0.0055,0.2036,0,2026-12-31T18:00Z,0,"amount category 1 (2 = 0.10 in or more), snow chance 19%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-01T11:21Z
-2026-12-31,snow,TCM,2027-01-01T00:00Z,2027-01-01T06:00Z,2026-12-31T20:26Z,0.0005,0.2036,0,2026-12-31T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 11%, type S no",,,open,
+2026-12-31,snow,TCM,2027-01-01T00:00Z,2027-01-01T06:00Z,2026-12-31T20:26Z,0.0005,0.2036,0,2026-12-31T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 11%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
 2026-12-31,snow,TTN,2027-01-01T00:00Z,2027-01-01T06:00Z,2026-12-31T20:26Z,0.0000,0.2036,0,2026-12-31T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 17%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-01T11:21Z
 2026-12-31,rain,ABE,2027-01-01T00:00Z,2027-01-01T06:00Z,2026-12-31T20:26Z,0.0000,0.2100,0,2026-12-31T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-01T11:21Z
 2026-12-31,rain,ACT,2027-01-01T00:00Z,2027-01-01T06:00Z,2026-12-31T20:26Z,0.0000,0.2100,0,2026-12-31T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-01T11:21Z
@@ -1207,7 +1207,7 @@ day,target,sid,window_from,window_to,made_utc,ours_p,ours_cut,ours_call,mos_run,
 2026-12-31,rain,SBN,2027-01-01T00:00Z,2027-01-01T06:00Z,2026-12-31T20:26Z,0.0000,0.2100,0,2026-12-31T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-01T11:21Z
 2026-12-31,rain,SEP,2027-01-01T00:00Z,2027-01-01T06:00Z,2026-12-31T20:26Z,0.0000,0.2100,0,2026-12-31T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-01T11:21Z
 2026-12-31,rain,SLC,2027-01-01T00:00Z,2027-01-01T06:00Z,2026-12-31T20:26Z,0.0027,0.2100,0,2026-12-31T18:00Z,0,"amount category 1 (4 = 0.50 in or more), chance of precipitation 46%",0,"0.00 in, 6 reports",scored,2027-01-01T11:21Z
-2026-12-31,rain,TCM,2027-01-01T00:00Z,2027-01-01T06:00Z,2026-12-31T20:26Z,0.0002,0.2100,0,2026-12-31T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 39%",,,open,
+2026-12-31,rain,TCM,2027-01-01T00:00Z,2027-01-01T06:00Z,2026-12-31T20:26Z,0.0002,0.2100,0,2026-12-31T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 39%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
 2026-12-31,rain,TTN,2027-01-01T00:00Z,2027-01-01T06:00Z,2026-12-31T20:26Z,0.0000,0.2100,0,2026-12-31T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-01T11:21Z
 2026-12-31,cold,ABE,2027-01-01T06:00Z,2027-01-01T12:00Z,2026-12-31T20:26Z,0.0001,0.4794,0,2026-12-31T18:00Z,0,lowest wind chill 24 F (from MOS temperature and wind),0,"lowest wind chill 21 F, 6 reports",scored,2027-01-01T18:20Z
 2026-12-31,cold,ACT,2027-01-01T06:00Z,2027-01-01T12:00Z,2026-12-31T20:26Z,0.0001,0.4794,0,2026-12-31T18:00Z,0,lowest wind chill 56 F (from MOS temperature and wind),0,"lowest wind chill 52 F, 7 reports",scored,2027-01-01T18:20Z
@@ -1284,56 +1284,56 @@ day,target,sid,window_from,window_to,made_utc,ours_p,ours_cut,ours_call,mos_run,
 2027-01-01,fog,SLC,2027-01-02T06:00Z,2027-01-02T12:00Z,2027-01-01T20:45Z,0.0310,0.1772,0,,,,,,open,
 2027-01-01,fog,TCM,2027-01-02T06:00Z,2027-01-02T12:00Z,2027-01-01T20:45Z,0.2334,0.1772,1,,,,,,open,
 2027-01-01,fog,TTN,2027-01-02T06:00Z,2027-01-02T12:00Z,2027-01-01T20:45Z,0.0143,0.1772,0,,,,,,open,
-2027-01-01,snow,ABE,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2036,0,,,,,,open,
-2027-01-01,snow,ACT,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,snow,AKO,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,snow,ATL,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,snow,BKF,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,snow,BLI,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2036,0,,,,,,open,
-2027-01-01,snow,COS,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,snow,CYS,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,snow,EWR,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,snow,GVT,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,snow,HQM,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0002,0.2036,0,,,,,,open,
-2027-01-01,snow,LNR,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,snow,LXV,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,snow,MCN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,snow,MDW,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,snow,MKE,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,snow,MSN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,snow,NOW,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2036,0,,,,,,open,
-2027-01-01,snow,PHL,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,snow,PVU,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,snow,SBN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,snow,SEP,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,snow,SLC,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,snow,TCM,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,snow,TTN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,,,,,,open,
-2027-01-01,rain,ABE,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2100,0,,,,,,open,
-2027-01-01,rain,ACT,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2100,0,,,,,,open,
-2027-01-01,rain,AKO,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,,,,,,open,
-2027-01-01,rain,ATL,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2100,0,,,,,,open,
-2027-01-01,rain,BKF,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,,,,,,open,
-2027-01-01,rain,BLI,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2100,0,,,,,,open,
-2027-01-01,rain,COS,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,,,,,,open,
-2027-01-01,rain,CYS,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,,,,,,open,
-2027-01-01,rain,EWR,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,,,,,,open,
-2027-01-01,rain,GVT,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,,,,,,open,
-2027-01-01,rain,HQM,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0003,0.2100,0,,,,,,open,
-2027-01-01,rain,LNR,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,,,,,,open,
-2027-01-01,rain,LXV,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,,,,,,open,
-2027-01-01,rain,MCN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,,,,,,open,
-2027-01-01,rain,MDW,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,,,,,,open,
-2027-01-01,rain,MKE,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,,,,,,open,
-2027-01-01,rain,MSN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,,,,,,open,
-2027-01-01,rain,NOW,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2100,0,,,,,,open,
-2027-01-01,rain,PHL,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2100,0,,,,,,open,
-2027-01-01,rain,PVU,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2100,0,,,,,,open,
-2027-01-01,rain,SBN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,,,,,,open,
-2027-01-01,rain,SEP,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,,,,,,open,
-2027-01-01,rain,SLC,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2100,0,,,,,,open,
-2027-01-01,rain,TCM,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2100,0,,,,,,open,
-2027-01-01,rain,TTN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2100,0,,,,,,open,
+2027-01-01,snow,ABE,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 53%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,ACT,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 0%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,AKO,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 33%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,ATL,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 0%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,BKF,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 77%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,BLI,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 13%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,COS,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 90%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,CYS,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 77%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,EWR,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 51%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,GVT,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 0%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,HQM,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0002,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 3%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,LNR,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 75%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,LXV,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 98%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,MCN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 0%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,MDW,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 33%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,MKE,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 68%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,MSN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 85%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,NOW,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 4%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,PHL,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 29%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,PVU,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 22%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,SBN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 57%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,SEP,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 0%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,SLC,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 19%, type S no",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,snow,TCM,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 14%, type S no",,,open,
+2027-01-01,snow,TTN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2036,0,2027-01-01T18:00Z,0,"amount category 0 (2 = 0.10 in or more), snow chance 40%, type S yes",0,"0.00 in melted, snow not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,ABE,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 8%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,ACT,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,AKO,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,ATL,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,BKF,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,BLI,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 3%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,COS,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,CYS,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,EWR,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,GVT,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,HQM,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0003,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 27%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,LNR,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,LXV,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,MCN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,MDW,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 1%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,MKE,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,MSN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,NOW,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 19%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,PHL,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,PVU,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,SBN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 1%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,SEP,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,SLC,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,rain,TCM,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 4%",,,open,
+2027-01-01,rain,TTN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.2100,0,2027-01-01T18:00Z,0,"amount category 0 (4 = 0.50 in or more), chance of precipitation 0%",0,"0.00 in, 6 reports",scored,2027-01-02T10:34Z
 2027-01-01,cold,ABE,2027-01-02T06:00Z,2027-01-02T12:00Z,2027-01-01T20:45Z,0.0002,0.4794,0,,,,,,open,
 2027-01-01,cold,ACT,2027-01-02T06:00Z,2027-01-02T12:00Z,2027-01-01T20:45Z,0.0001,0.4794,0,,,,,,open,
 2027-01-01,cold,AKO,2027-01-02T06:00Z,2027-01-02T12:00Z,2027-01-01T20:45Z,0.0004,0.4794,0,,,,,,open,
@@ -1359,28 +1359,28 @@ day,target,sid,window_from,window_to,made_utc,ours_p,ours_cut,ours_call,mos_run,
 2027-01-01,cold,SLC,2027-01-02T06:00Z,2027-01-02T12:00Z,2027-01-01T20:45Z,0.0002,0.4794,0,,,,,,open,
 2027-01-01,cold,TCM,2027-01-02T06:00Z,2027-01-02T12:00Z,2027-01-01T20:45Z,0.0001,0.4794,0,,,,,,open,
 2027-01-01,cold,TTN,2027-01-02T06:00Z,2027-01-02T12:00Z,2027-01-01T20:45Z,0.0001,0.4794,0,,,,,,open,
-2027-01-01,ice,ABE,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0029,0.3429,0,,,,,,open,
-2027-01-01,ice,ACT,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.3429,0,,,,,,open,
-2027-01-01,ice,AKO,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.3429,0,,,,,,open,
-2027-01-01,ice,ATL,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.3429,0,,,,,,open,
-2027-01-01,ice,BKF,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.3429,0,,,,,,open,
-2027-01-01,ice,BLI,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0015,0.3429,0,,,,,,open,
-2027-01-01,ice,COS,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.3429,0,,,,,,open,
-2027-01-01,ice,CYS,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.3429,0,,,,,,open,
-2027-01-01,ice,EWR,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0004,0.3429,0,,,,,,open,
-2027-01-01,ice,GVT,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.3429,0,,,,,,open,
-2027-01-01,ice,HQM,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0002,0.3429,0,,,,,,open,
-2027-01-01,ice,LNR,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0012,0.3429,0,,,,,,open,
-2027-01-01,ice,LXV,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.3429,0,,,,,,open,
-2027-01-01,ice,MCN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.3429,0,,,,,,open,
-2027-01-01,ice,MDW,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.3429,0,,,,,,open,
-2027-01-01,ice,MKE,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0006,0.3429,0,,,,,,open,
-2027-01-01,ice,MSN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0050,0.3429,0,,,,,,open,
-2027-01-01,ice,NOW,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0004,0.3429,0,,,,,,open,
-2027-01-01,ice,PHL,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0006,0.3429,0,,,,,,open,
-2027-01-01,ice,PVU,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.3429,0,,,,,,open,
-2027-01-01,ice,SBN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0002,0.3429,0,,,,,,open,
-2027-01-01,ice,SEP,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.3429,0,,,,,,open,
-2027-01-01,ice,SLC,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.3429,0,,,,,,open,
-2027-01-01,ice,TCM,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0216,0.3429,0,,,,,,open,
-2027-01-01,ice,TTN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0004,0.3429,0,,,,,,open,
+2027-01-01,ice,ABE,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0029,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,ACT,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 8 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,AKO,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,ATL,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,BKF,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,BLI,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0015,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,COS,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,CYS,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,EWR,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0004,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,GVT,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 18 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,HQM,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0002,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,LNR,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0012,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 7 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,LXV,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,MCN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,MDW,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 7 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,MKE,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0006,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,MSN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0050,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,NOW,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0004,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 18 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,PHL,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0006,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,PVU,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,SBN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0002,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 7 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,SEP,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0000,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 18 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,SLC,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0001,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,TCM,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0216,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 14 reports",scored,2027-01-02T10:34Z
+2027-01-01,ice,TTN,2027-01-02T00:00Z,2027-01-02T06:00Z,2027-01-01T20:45Z,0.0004,0.3429,0,2027-01-01T18:00Z,0,"amount category 0, freezing type no",0,"freezing rain not reported, 6 reports",scored,2027-01-02T10:34Z
